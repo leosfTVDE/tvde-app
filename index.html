@@ -647,6 +647,42 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .pn-tot{display:flex;gap:8px;margin:8px 0 6px}.pn-tot input{flex:1;min-width:0;padding:10px;border:1.5px solid var(--border);border-radius:10px;font-size:15px}.pn-tot .btn{width:auto;margin:0;padding:10px 14px}
 .pn-nota{display:block;font-size:11.5px;color:var(--sub);line-height:1.45}
 #painelBox .btn{margin-top:10px}
+/* ===== v3.25: Registo de condução ===== */
+.tn-card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px}
+.tn-card b{font-family:var(--fd-head);font-size:16px;color:var(--text)}
+.tn-sub{font-size:12px;color:var(--sub);line-height:1.45}
+.tn-play{width:46px;height:46px;flex-shrink:0;border-radius:50%;border:none;background:var(--green);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer}
+.tn-play-off{background:#C9D3DE}
+.tn-lock{cursor:pointer}
+.tn-mini{border:1.5px solid var(--border);background:transparent;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;flex-shrink:0}
+.tn-limite{background:#7a1f1f}.tn-limite b,.tn-limite .tn-sub{color:#fff}
+.tn-on{display:flex;align-items:center;gap:10px;background:var(--navy,#0B1F3A);color:#fff;border-radius:18px;padding:10px 12px;margin-bottom:12px}
+.tn-on b{font-family:var(--fd-head);font-size:17px;color:#fff}.tn-on-s{font-size:12px;color:#9fb2c8}.tn-on-s2{font-size:11px;color:#9fb2c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-on-lim{background:#7a1f1f}
+.tn-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tn-bar{height:6px;border-radius:4px;background:#26405f;margin-top:5px;overflow:hidden}.tn-bar i{display:block;height:100%;border-radius:4px}
+.tn-b{border:none;border-radius:12px;padding:9px 11px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0}
+.tn-b-w{background:#fff;color:#0B1F3A}.tn-b-r{background:#e05252;color:#fff}
+.tn-dockbar{margin:0 0 8px}.tn-dockbar .tn-on{margin:0}
+body.on-hoje .tn-dockbar{display:none!important}
+.tn-modal{max-height:88vh;overflow-y:auto}
+.tn-lbl{font-size:13px;font-weight:700;margin:4px 0 8px;color:var(--text)}
+.tn-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tn-chip{border:1.5px solid var(--border);background:transparent;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
+.tn-chip.on{background:var(--navy,#0B1F3A);border-color:var(--navy,#0B1F3A);color:#fff}
+.tn-aviso{background:#FFF3CD;color:#5a3c00;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:10px 0}
+.tn-aviso-r{background:#fde2e0;color:#7a1f1f}
+.tn-det{margin:10px 0;font-size:13px;color:var(--sub)}.tn-det summary{cursor:pointer;font-weight:600}
+.tn-btn-r{background:#e05252;color:#fff;border:none}
+.tn-grande{text-align:center;margin:4px 0 14px}.tn-grande b{display:block;font:800 40px var(--fd-head);color:var(--text)}.tn-grande span{font-size:12.5px;color:var(--sub)}
+.tn-res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tn-res div{background:var(--card2,#F5F7F9);border-radius:14px;padding:10px 12px}.tn-res b{display:block;font:800 24px var(--fd-head);color:var(--text)}.tn-res span{font-size:11.5px;color:var(--sub)}
+.tn-r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.tn-r-g{font-size:16px;padding:11px 0}
+.tn-disco{display:flex;align-items:center;gap:8px;margin-bottom:6px}.tn-leg{font-size:11px;color:var(--sub);line-height:2}.tn-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tn-ev{display:flex;align-items:center;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--border)}.tn-ev b{width:44px;flex-shrink:0}.tn-ev span{flex:1;min-width:0}
+.tn-ed{font-style:normal;color:#8a5a00;font-size:11.5px}
+.tn-fk{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;margin:4px 0 12px}.tn-fk i{font-style:normal;color:var(--sub)}
+.tn-fisc{background:var(--navy,#0B1F3A);color:#fff;border-radius:16px;padding:14px;text-align:center;margin-bottom:8px}.tn-fisc b{display:block;font:800 52px var(--fd-head);line-height:1.1}.tn-fisc span{font-size:12px;color:#9fb2c8}
 /* ===== v3.15: PRO, relatório e acessos ===== */
 .imp-bloq{position:relative;margin:4px 0 8px}
 .imp-bloq-linhas{filter:blur(4px);opacity:.6;pointer-events:none;user-select:none}
@@ -835,6 +871,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 
     <!-- HOJE -->
     <div class="pg on" id="pg-hoje">
+      <div id="turnoBox"></div>
       <div id="kpiGrid"></div>
       <div id="metaDiariaBox"></div>
       <div id="cofreHoje"></div>
@@ -981,8 +1018,8 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
       <div class="stit">Configura&ccedil;&otilde;es</div>
 
       <div class="hist-acc cfg-acc" id="cfgPainel" style="display:none">
-        <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgPainel');painelCarregar()"><span>&#128202; Painel do dono</span><span class="hist-acc-arrow">&#8964;</span></button>
-        <div class="hist-acc-body"><div class="card" id="painelBox"></div></div>
+        <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgPainel');painelCarregar();tnFlagsRender()"><span>&#128202; Painel do dono</span><span class="hist-acc-arrow">&#8964;</span></button>
+        <div class="hist-acc-body"><div class="card" id="flagsBox"></div><div class="card" id="painelBox"></div></div>
       </div>
 
       <div class="hist-acc cfg-acc open" id="cfgConta" style="display:none">
@@ -1230,7 +1267,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.24.0 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.25.0 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1243,6 +1280,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
     <div class="savebar" id="saveBar">
       <button class="btn-save" id="btnGuardar" type="button"><span>Guardar dia</span><span class="save-total" id="gTotal">&euro;0,00</span></button>
     </div>
+    <div id="turnoBar" class="tn-dockbar" style="display:none"></div>
     <nav class="nav" id="navBar">
       <button class="nb on" id="nb-hoje" type="button" aria-label="Hoje"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nb-t">Hoje</span></button>
       <button class="nb" id="nb-semana" type="button" aria-label="Semana"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="nb-t">Semana</span></button>
@@ -1254,6 +1292,9 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 </div>
 
 <!-- Modal Editar -->
+<div class="modal-overlay" id="tnOverlay" onclick="if(event.target===this)tnFecharModal()">
+  <div class="modal tn-modal" id="tnModal"></div>
+</div>
 <div class="modal-overlay" id="relOverlay">
   <div class="modal rel-modal">
     <div class="modal-hdr"><div class="modal-title">&#128202; Relat&oacute;rio <span class="pro-tag">PRO</span></div><button class="modal-close" type="button" onclick="fecharRelatorio()" aria-label="Fechar">&#10005;</button></div>
@@ -1364,9 +1405,23 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.24.0</div>
+      <div class="nov-versao">Finance Drive v3.25.0</div>
     </div>
     <div class="nov-lista">
+      <div class="nov-item nov-tn">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Registo de condu&ccedil;&atilde;o <span class="pro-tag">PRO</span></strong>
+          <span>Novo bot&atilde;o &laquo;Iniciar turno&raquo; no ecr&atilde; Hoje: conta as 10 h de condu&ccedil;&atilde;o a somar Uber, Bolt e Transfers, avisa a 2 h, 1 h e 30 min do limite e cria um relat&oacute;rio em PDF para mostrar numa fiscaliza&ccedil;&atilde;o. &Eacute; um registo pessoal: o oficial &eacute; o das plataformas.</span>
+        </div>
+      </div>
+      <div class="nov-item nov-sem-tn">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Melhorias</strong>
+          <span>Pequenas melhorias de estabilidade e prepara&ccedil;&atilde;o de novas fun&ccedil;&otilde;es.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1504,7 +1559,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.24.0';
+var APP_VERSION='3.25.0';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3161,7 +3216,7 @@ function limpar(){
 }
 function mostrarOnboarding(){ trackEvent('mostrar_onboarding'); document.getElementById('onboardOverlay').classList.add('show'); }
 function fecharOnboarding(irConfig){ trackEvent('fechar_onboarding',{ir_config:!!irConfig}); document.getElementById('onboardOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); if(irConfig)navTo('cfg'); }
-function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
+function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); try{ var dsp=typeof tnDisponivel==='function'&&tnDisponivel(); document.querySelectorAll('#novidadesOverlay .nov-tn').forEach(function(e){ e.style.display=dsp?'':'none'; }); document.querySelectorAll('#novidadesOverlay .nov-sem-tn').forEach(function(e){ e.style.display=dsp?'none':''; }); }catch(e){} try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
 function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); }
 
 // ── Confirmação no estilo da app (substitui confirm/prompt) ───────────
@@ -3352,7 +3407,7 @@ function puxarNuvem(){
     try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(DB)); localStorage.setItem(CFG_KEY,JSON.stringify(CFG)); }catch(e){}
     _aplicandoNuvem=false; _syncPronto=true; _ultimoPull=Date.now(); marcarSync();
     redesenharDepoisDaNuvem((CFG.veiculo&&CFG.veiculo.tipo)!==tipoAntes||CFG.pais!==paisAntes);
-    return enviarAlteracoes().then(function(){ trajetoSincronizar(false); estatAgendar(); return true; });
+    return enviarAlteracoes().then(function(){ trajetoSincronizar(false); estatAgendar(); tnPuxar(); return true; });
   }).catch(function(e){
     _aplicandoNuvem=false; console.warn('pull:',e);
     toast('Sem ligação à nuvem. Os dados ficam neste telemóvel.','er');
@@ -3879,6 +3934,365 @@ function painelCartao(){
   },'image/png');
 }
 
+// ══ v3.25: Registo de condução (turno) ══════════════════════════════════
+// Regras iguais às do contador "Tempo de condução" da Uber em Portugal, mas a somar todas as apps:
+// conta o tempo online (início/retoma → pausa/fim); pausas curtas não põem a zero; só volta a zero
+// depois de 6 h seguidas sem conduzir; a meia-noite não conta. Limite: 10 h (art. 13.º Lei 45/2018).
+var TURNO_KEY='fd_turno_v1',FLAGS_KEY='fd_flags_v1';
+var TN_LIM=10*3600e3,TN_DESC=6*3600e3,TN_AV=[2*3600e3,3600e3,1800e3];
+var TN_APPS=[['U','Uber'],['B','Bolt'],['T','Transfer']];
+var _tn=null,FLAGS={},_tnTimer=null,_tnNuvemTimer=null,_tnSnap={},_tnModo='',_tnDia='',_tnHoraSrv=null;
+
+// ── Cálculo (funções puras, testadas) ──
+function tnOrdenar(ev){ return (ev||[]).filter(function(e){ return e&&!e.del&&typeof e.t==='number'; }).slice().sort(function(a,b){ return a.t-b.t||(a.c||0)-(b.c||0); }); }
+// Lê a lista de eventos e devolve estado, intervalos de condução e de paragem, e o contador.
+function tnCalc(evs,agora){
+  var ev=tnOrdenar(evs),st='off',ini=null,offIni=-Infinity,segs=[],gaps=[],pausas=[],apps='',ultimo=null;
+  ev.forEach(function(e){
+    if(e.k==='ini'&&st==='off'){ gaps.push([offIni,e.t]); st='on'; ini=e.t; apps=e.a||apps; }
+    else if(e.k==='pau'&&st==='on'){ segs.push([ini,e.t]); st='pau'; offIni=e.t; }
+    else if(e.k==='ret'&&st==='pau'){ gaps.push([offIni,e.t]); pausas.push([offIni,e.t]); st='on'; ini=e.t; }
+    else if(e.k==='fim'&&st!=='off'){ if(st==='on'){ segs.push([ini,e.t]); offIni=e.t; } else pausas.push([offIni,e.t]); st='off'; }
+    else if(e.k==='apps'&&st!=='off'){ apps=e.a||''; }
+    else return;
+    ultimo=e;
+  });
+  var aberto=null;
+  if(st==='on'){ aberto=[ini,Math.max(ini,agora)]; segs.push(aberto); }
+  else if(st==='pau'){ pausas.push([offIni,Math.max(offIni,agora)]); }
+  // ponto em que o contador voltou a zero = fim da última paragem com 6 h ou mais
+  var reset=-Infinity,descanso=null;
+  gaps.forEach(function(g){ if(g[1]-g[0]>=TN_DESC){ reset=g[1]; descanso=g; } });
+  var parado=st!=='on'?agora-offIni:0;
+  if(st!=='on'&&parado>=TN_DESC){ reset=agora; descanso=[offIni,agora]; }
+  var acc=0; segs.forEach(function(s){ var a=Math.max(s[0],reset),b=s[1]; if(b>a)acc+=b-a; });
+  var r={ estado:st, apps:st==='off'?'':apps, acc:acc, resta:TN_LIM-acc, reset:reset, descanso:descanso, segs:segs, pausas:pausas,
+    desde:st==='on'?ini:(st==='off'?null:offIni), parado:parado, ultimo:ultimo, limite:acc>=TN_LIM };
+  r.chegaAs=st==='on'&&acc<TN_LIM?agora+(TN_LIM-acc):null;
+  // quando pode voltar: 6 h depois de parar (só interessa se chegou ao limite)
+  r.voltaAs=st!=='on'&&acc>=TN_LIM?offIni+TN_DESC:null;
+  return r;
+}
+// Agrupa em turnos (início → fim) para o registo e o relatório.
+function tnTurnos(evs,agora){
+  var ev=tnOrdenar(evs),out=[],cur=null,st='off',ini=null,offIni=null,fimAnt=null;
+  function fechaSeg(t){ if(ini!==null&&t>ini)cur.cond+=t-ini; ini=null; }
+  ev.forEach(function(e){
+    if(e.k==='ini'&&st==='off'){
+      cur={ ini:e.t, fim:null, cond:0, pausas:0, nPausas:0, apps:{}, kmIni:e.km||null, kmFim:null, ed:!!e.ed, dr:0, descAntes:fimAnt===null?null:e.t-fimAnt, ev:[e] };
+      (e.a||'').split('').forEach(function(a){ cur.apps[a]=1; });
+      if(Math.abs(e.dr||0)>120)cur.dr=Math.max(cur.dr,Math.abs(e.dr));
+      out.push(cur); st='on'; ini=e.t; return;
+    }
+    if(!cur||st==='off')return;
+    cur.ev.push(e); if(e.ed)cur.ed=true; if(Math.abs(e.dr||0)>120)cur.dr=Math.max(cur.dr,Math.abs(e.dr));
+    if(e.k==='pau'&&st==='on'){ fechaSeg(e.t); st='pau'; offIni=e.t; cur.nPausas++; }
+    else if(e.k==='ret'&&st==='pau'){ cur.pausas+=e.t-offIni; st='on'; ini=e.t; }
+    else if(e.k==='apps'){ (e.a||'').split('').forEach(function(a){ cur.apps[a]=1; }); }
+    else if(e.k==='fim'){ if(st==='on')fechaSeg(e.t); else cur.pausas+=e.t-offIni; cur.fim=e.t; cur.kmFim=e.km||null; fimAnt=e.t; st='off'; }
+  });
+  if(cur&&st==='on'){ cur.cond+=Math.max(0,agora-ini); }
+  if(cur&&st==='pau'){ cur.pausas+=Math.max(0,agora-offIni); }
+  out.forEach(function(t){ t.km=t.kmIni&&t.kmFim&&t.kmFim>=t.kmIni?t.kmFim-t.kmIni:null; t.appsTxt=TN_APPS.filter(function(a){ return t.apps[a[0]]; }).map(function(a){ return a[1]; }).join(' · '); });
+  return out;
+}
+// Ciclos (entre descansos de 6 h) que passaram das 10 h
+function tnExcessos(evs,agora){
+  var c=tnCalc(evs,agora),n=0,acc=0,ult=-Infinity,marc=false;
+  var segs=c.segs.slice().sort(function(a,b){ return a[0]-b[0]; });
+  segs.forEach(function(s){ if(s[0]-ult>=TN_DESC){ acc=0; marc=false; } acc+=s[1]-s[0]; ult=s[1]; if(acc>TN_LIM&&!marc){ n++; marc=true; } });
+  return n;
+}
+// Uma nova marcação só é aceite se não for anterior à última (evita relógios mexidos para trás).
+function tnPodeMarcar(evs,t){ var ev=tnOrdenar(evs); return !ev.length||t>=ev[ev.length-1].t; }
+// Corrigir a hora de um evento: tem de ficar entre o anterior e o seguinte, e não no futuro.
+function tnPodeCorrigir(evs,id,t,agora){
+  var ev=tnOrdenar(evs),i=-1; ev.forEach(function(e,k){ if(e.id===id)i=k; });
+  if(i<0||t>agora)return false;
+  if(i>0&&t<ev[i-1].t)return false;
+  if(i<ev.length-1&&t>ev[i+1].t)return false;
+  return true;
+}
+function tnHash(evs){ var s=JSON.stringify(tnOrdenar(evs).map(function(e){ return [e.k,e.t,e.a||'',e.km||0,e.ed?1:0]; })),h=5381; for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0; var x=h.toString(36).toUpperCase(); while(x.length<7)x='0'+x; return 'FD-'+x.slice(0,4)+'-'+x.slice(4,7); }
+function tnDur(ms){ ms=Math.max(0,ms||0); var m=Math.floor(ms/60000),h=Math.floor(m/60); m=m%60; return h+'h '+(m<10?'0':'')+m; }
+function tnDurCurta(ms){ ms=Math.max(0,ms||0); var m=Math.round(ms/60000); if(m<60)return m+' min'; return tnDur(ms); }
+function tnHH(t){ var d=new Date(t); return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes(); }
+function tnIsoDia(t){ var d=new Date(t); return d.getFullYear()+'-'+(d.getMonth()<9?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate(); }
+function tnDiaTxt(iso){ var p=iso.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]); return ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]+' '+p[2]+'/'+p[1]; }
+
+// ── Estado, gravação e nuvem ──
+function tnLer(){ var o; try{ o=JSON.parse(localStorage.getItem(TURNO_KEY)||'{}'); }catch(e){ o={}; } if(!o||typeof o!=='object')o={}; if(!Array.isArray(o.ev))o.ev=[]; if(!o.cfg||typeof o.cfg!=='object')o.cfg={}; if(!o.av||typeof o.av!=='object')o.av={}; return o; }
+function tnGravar(){ try{ localStorage.setItem(TURNO_KEY,JSON.stringify(_tn)); }catch(e){} clearTimeout(_tnNuvemTimer); _tnNuvemTimer=setTimeout(tnEnviar,1500); }
+function tnFlagsLer(){ try{ FLAGS=JSON.parse(localStorage.getItem(FLAGS_KEY)||'{}')||{}; }catch(e){ FLAGS={}; } }
+function tnDisponivel(){ return isAdmin()||FLAGS.registoConducao===true; }
+function tnAtivo(){ return tnDisponivel()&&isPro(); }
+function tnMesDe(t){ return tnIsoDia(t).slice(0,7); }
+function tnEnviar(){
+  if(!fbUser||!fbDB||!_tn)return;
+  var meses={}; _tn.ev.forEach(function(e){ var m=tnMesDe(e.t); (meses[m]=meses[m]||[]).push(e); });
+  var base=refUser().collection('turnos');
+  Object.keys(meses).forEach(function(m){ var s=JSON.stringify(meses[m]); if(_tnSnap[m]===s)return; _tnSnap[m]=s; base.doc(m).set({ev:s,ts:Date.now()}).catch(function(e){ delete _tnSnap[m]; console.warn('turno:',e&&e.code); }); });
+  if(_tn.cfg&&JSON.stringify(_tn.cfg)!==_tnSnap._cfg){ var c=JSON.stringify(_tn.cfg); _tnSnap._cfg=c; base.doc('_cfg').set({c:c,ts:Date.now()}).catch(function(){ delete _tnSnap._cfg; }); }
+}
+// junta eventos locais e da nuvem: em cada id ganha a versão mais recente (u)
+function tnJuntar(a,b){ var m={}; (a||[]).concat(b||[]).forEach(function(e){ if(!e||!e.id)return; var x=m[e.id]; if(!x||(e.u||0)>(x.u||0))m[e.id]=e; }); return Object.keys(m).map(function(k){ return m[k]; }); }
+function tnPuxar(){
+  if(!fbUser||!fbDB)return;
+  fbDB.collection('config').doc('flags').get().then(function(d){ FLAGS=d.exists?(d.data()||{}):{}; try{ localStorage.setItem(FLAGS_KEY,JSON.stringify(FLAGS)); }catch(e){} tnRender(); }).catch(function(){});
+  if(!tnDisponivel())return;
+  refUser().collection('turnos').get().then(function(snap){
+    var nuv=[];
+    snap.forEach(function(d){ var x=d.data()||{}; if(d.id==='_cfg'){ try{ if(!_tn.cfg||!Object.keys(_tn.cfg).length)_tn.cfg=JSON.parse(x.c||'{}'); }catch(e){} _tnSnap._cfg=x.c; return; } try{ var l=JSON.parse(x.ev||'[]'); _tnSnap[d.id]=x.ev; nuv=nuv.concat(l); }catch(e){} });
+    var antes=JSON.stringify(_tn.ev); _tn.ev=tnJuntar(_tn.ev,nuv);
+    if(JSON.stringify(_tn.ev)!==antes){ try{ localStorage.setItem(TURNO_KEY,JSON.stringify(_tn)); }catch(e){} }
+    tnEnviar(); tnRender();
+  }).catch(function(e){ console.warn('turno puxar:',e&&e.code); });
+}
+// hora certa: a data do servidor do próprio site (cabeçalho Date). Serve para marcar relógios mexidos.
+function tnVerHora(cb){
+  if(location.protocol==='file:')return;
+  try{ fetch(location.pathname+'?h='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){ var d=Date.parse(r.headers.get('Date')||''); if(!isNaN(d))cb(Math.round((Date.now()-d)/1000)); }).catch(function(){}); }catch(e){}
+}
+function tnMarcar(k,extra){
+  var agora=Date.now();
+  if(!tnPodeMarcar(_tn.ev,agora)){ toast('A hora do telemóvel parece errada (anterior ao último registo). Acerta a hora e tenta de novo.','er'); return null; }
+  var e={ id:agora.toString(36)+Math.random().toString(36).slice(2,6), k:k, t:agora, c:agora, u:agora };
+  Object.keys(extra||{}).forEach(function(x){ if(extra[x]!==undefined&&extra[x]!==null&&extra[x]!=='')e[x]=extra[x]; });
+  _tn.ev.push(e); tnGravar();
+  tnVerHora(function(dr){ e.dr=dr; e.u=Date.now(); tnGravar(); if(Math.abs(dr)>120)toast('A hora do telemóvel está '+Math.round(Math.abs(dr)/60)+' min '+(dr>0?'adiantada':'atrasada')+'. Fica marcado no registo.','er'); });
+  trackEvent('turno_'+k,{});
+  return e;
+}
+
+// ── Ações ──
+function tnIniciar(){
+  var apps=''; document.querySelectorAll('#tnModal .tn-chip.on').forEach(function(b){ apps+=b.getAttribute('data-a'); });
+  if(!apps){ toast('Escolhe pelo menos uma app','er'); return; }
+  var km=parseInt(String((document.getElementById('tnKm')||{}).value||'').replace(/\D/g,''),10)||null;
+  var mat=(document.getElementById('tnMat')||{}).value; if(mat!==undefined){ _tn.cfg.matricula=String(mat).trim().toUpperCase(); }
+  var cedo=(document.getElementById('tnCedo')||{}).value,ext={a:apps,km:km};
+  var loc=(document.getElementById('tnLoc')||{}).checked;
+  _tn.cfg.loc=!!loc; _tn.cfg.ultApps=apps;
+  var e=tnMarcar('ini',ext); if(!e)return;
+  if(cedo){ var p=cedo.split(':'),d=new Date(e.t); d.setHours(+p[0],+p[1],0,0); var t=d.getTime(); if(t>e.t)t-=86400000; if(tnPodeCorrigir(_tn.ev,e.id,t,Date.now())){ e.o=e.t; e.t=t; e.ed=1; e.u=Date.now(); tnGravar(); } else toast('Hora de início inválida, ficou a hora atual','er'); }
+  if(loc)tnGuardarLocal(e);
+  tnPedirAvisos(); tnFecharModal(); tnPreencherHoje(); tnRender(); toast('Turno iniciado','ok');
+}
+function tnGuardarLocal(e){ try{ navigator.geolocation.getCurrentPosition(function(p){ e.lat=Math.round(p.coords.latitude*1000)/1000; e.lng=Math.round(p.coords.longitude*1000)/1000; e.u=Date.now(); tnGravar(); },function(){},{timeout:8000,maximumAge:60000}); }catch(x){} }
+function tnPausa(){ var c=tnCalc(_tn.ev,Date.now()); if(c.estado!=='on')return; var e=tnMarcar('pau'); if(e&&_tn.cfg.loc)tnGuardarLocal(e); tnFecharModal(); tnRender(); }
+function tnRetomar(){ var c=tnCalc(_tn.ev,Date.now()); if(c.estado!=='pau')return; if(c.limite){ toast('Ainda estás na pausa obrigatória de 6 h','er'); } var e=tnMarcar('ret'); if(e&&_tn.cfg.loc)tnGuardarLocal(e); tnFecharModal(); tnRender(); }
+function tnApps(a){ var c=tnCalc(_tn.ev,Date.now()); if(c.estado==='off')return; var s=c.apps||''; s=s.indexOf(a)>=0?s.replace(a,''):s+a; s=TN_APPS.map(function(x){ return x[0]; }).filter(function(x){ return s.indexOf(x)>=0; }).join('');
+  if(!s){ toast('Fica pelo menos uma app ligada. Para parar, usa Terminar.','er'); return; }
+  tnMarcar('apps',{a:s}); _tn.cfg.ultApps=s; tnGravar(); tnAbrir('turno'); tnRender(); }
+function tnTerminar(){
+  var km=parseInt(String((document.getElementById('tnKmFim')||{}).value||'').replace(/\D/g,''),10)||null;
+  var e=tnMarcar('fim',{km:km}); if(!e)return; if(_tn.cfg.loc)tnGuardarLocal(e);
+  tnFecharModal(); tnPreencherHoje(); tnRender(); toast('Turno terminado · '+tnDur(tnTurnos(_tn.ev,Date.now()).slice(-1)[0].cond)+' de condução','ok');
+}
+function tnCorrigir(id){
+  var inp=document.getElementById('tnCorrT'); if(!inp||!inp.value)return;
+  var e=null; _tn.ev.forEach(function(x){ if(x.id===id)e=x; }); if(!e)return;
+  var t=new Date(inp.value).getTime(); if(isNaN(t))return;
+  if(!tnPodeCorrigir(_tn.ev,id,t,Date.now())){ toast('Essa hora fica fora de ordem com os outros registos','er'); return; }
+  if(!e.o)e.o=e.t; e.t=t; e.ed=1; e.u=Date.now(); tnGravar(); tnPreencherHoje(); toast('Hora corrigida (fica marcada com ✎)','ok'); tnAbrir('folha'); tnRender();
+}
+// preenche a hora de início/fim do ecrã Hoje com o turno de hoje (sem guardar: o motorista carrega em Guardar dia)
+function tnPreencherHoje(){
+  var hj=hoje(),ts=tnTurnos(_tn.ev,Date.now()).filter(function(t){ return tnIsoDia(t.ini)===hj; }); if(!ts.length)return;
+  var a=document.getElementById('iHoraInicio'),b=document.getElementById('iHoraFim'); if(!a||!b)return;
+  a.value=tnHH(ts[0].ini); var u=ts[ts.length-1]; b.value=u.fim?tnHH(u.fim):'';
+  try{ atualizarHorasTotal(); }catch(e){}
+}
+
+// ── Avisos (2 h, 1 h, 30 min e limite) ──
+function tnPedirAvisos(){ try{ if(window.Notification&&Notification.permission==='default')Notification.requestPermission(); }catch(e){} }
+function tnNotificar(tit,txt){
+  toast(tit,'er'); try{ if(navigator.vibrate)navigator.vibrate([200,100,200]); }catch(e){}
+  try{ if(window.Notification&&Notification.permission==='granted'){ if(navigator.serviceWorker&&navigator.serviceWorker.ready){ navigator.serviceWorker.ready.then(function(r){ r.showNotification(tit,{body:txt,icon:'icon.png',tag:'fd-turno'}); }).catch(function(){ new Notification(tit,{body:txt}); }); } else new Notification(tit,{body:txt}); } }catch(e){}
+}
+function tnAvisos(){
+  if(!_tn||!tnAtivo())return;
+  var c=tnCalc(_tn.ev,Date.now()); if(c.estado!=='on')return;
+  var ciclo=String(c.reset);
+  TN_AV.forEach(function(lim){ var k=ciclo+'_'+lim; if(c.resta<=lim&&c.resta>0&&!_tn.av[k]){ _tn.av[k]=1; var m=Math.round(lim/60000); tnNotificar('Restam '+(m>=60?(m/60)+' h':m+' min')+' de condução','Chegas às 10 h às '+tnHH(c.chegaAs)+'. Depois tens de parar 6 h seguidas.'); try{ localStorage.setItem(TURNO_KEY,JSON.stringify(_tn)); }catch(e){} } });
+  var k2=ciclo+'_lim'; if(c.limite&&!_tn.av[k2]){ _tn.av[k2]=1; tnNotificar('Chegaste às 10 h de condução','Fica offline em todas as apps. Pausa obrigatória de 6 h seguidas.'); try{ localStorage.setItem(TURNO_KEY,JSON.stringify(_tn)); }catch(e){} }
+}
+
+// ── Interface ──
+function tnRender(){
+  var box=document.getElementById('turnoBox'),bar=document.getElementById('turnoBar'); if(!box||!bar)return;
+  if(!_tn)_tn=tnLer();
+  if(!tnDisponivel()){ box.innerHTML=''; bar.innerHTML=''; bar.style.display='none'; return; }
+  if(!isPro()){ box.innerHTML='<div class="card tn-card tn-lock" onclick="abrirPro(\'turno\')"><div class="tn-play tn-play-off">&#9654;</div><div style="flex:1"><b>Registo de condução <span class="pro-tag">PRO</span></b><div class="tn-sub">Contador das 10 h a somar Uber, Bolt e Transfers, com relatório para fiscalização.</div></div></div>'; bar.innerHTML=''; bar.style.display='none'; return; }
+  var agora=Date.now(),c=tnCalc(_tn.ev,agora),h='';
+  if(c.estado==='off'){
+    var desc=c.descanso&&c.descanso[0]>-Infinity?'descansaste '+tnDur(c.parado):'';
+    if(c.limite&&c.voltaAs>agora){
+      h='<div class="card tn-card tn-limite" onclick="tnAbrir(\'registo\')"><div style="flex:1"><b>&#9940; Limite de 10 h atingido</b><div class="tn-sub">Podes voltar a conduzir às <b>'+tnHH(c.voltaAs)+'</b> · faltam '+tnDur(c.voltaAs-agora)+'</div></div></div>';
+    } else {
+      h='<div class="card tn-card"><button type="button" class="tn-play" onclick="tnAbrir(\'iniciar\')" aria-label="Iniciar turno">&#9654;</button><div style="flex:1" onclick="tnAbrir(\'iniciar\')"><b>Iniciar turno</b><div class="tn-sub">Offline'+(desc?' · '+desc:'')+(c.acc>0?' · já conduziste '+tnDur(c.acc):'')+'</div></div><button type="button" class="tn-mini" onclick="tnAbrir(\'registo\')">Registo</button></div>';
+    }
+    bar.innerHTML=''; bar.style.display='none';
+  } else {
+    var pct=Math.min(100,c.acc/TN_LIM*100),cor=c.limite?'#e05252':(c.resta<=3600e3?'#E8BE5C':'#5BD38A');
+    var txt=c.estado==='pau'?'Em pausa · '+tnDurCurta(agora-c.desde):(c.limite?'Passaste as 10 h':'Online · '+(c.apps||'').split('').map(function(a){ return {U:'Uber',B:'Bolt',T:'Transfer'}[a]; }).join(' + '));
+    var linha='<div class="tn-on'+(c.limite?' tn-on-lim':'')+'"><span class="tn-dot" style="background:'+(c.estado==='pau'?'#E8BE5C':cor)+'"></span><div style="flex:1;min-width:0" onclick="tnAbrir(\'turno\')"><b>'+tnDur(c.acc)+'</b> <span class="tn-on-s">'+(c.limite?'· passou do limite':'· restam '+tnDur(c.resta))+'</span><div class="tn-on-s2">'+txt+'</div><div class="tn-bar"><i style="width:'+pct.toFixed(1)+'%;background:'+cor+'"></i></div></div>'+
+      (c.estado==='pau'?'<button type="button" class="tn-b tn-b-w" onclick="tnRetomar()">Retomar</button>':'<button type="button" class="tn-b tn-b-w" onclick="tnPausa()">Pausa</button>')+
+      '<button type="button" class="tn-b tn-b-r" onclick="tnAbrir(\'fim\')">Fim</button></div>';
+    h=linha; bar.innerHTML=linha; bar.style.display='';
+  }
+  box.innerHTML=h;
+}
+function tnFecharModal(){ var o=document.getElementById('tnOverlay'); if(o)o.classList.remove('show'); _tnModo=''; }
+function tnChip(a,nome,on,fn){ return '<button type="button" class="tn-chip'+(on?' on':'')+'" data-a="'+a+'" onclick="'+fn+'">'+(on?'&#10003; ':'')+nome+'</button>'; }
+function tnAbrir(modo,arg){
+  if(!tnAtivo()){ abrirPro('turno'); return; }
+  _tnModo=modo; var m=document.getElementById('tnModal'),agora=Date.now(),c=tnCalc(_tn.ev,agora),h='',cfg=_tn.cfg||{};
+  var cab=function(t){ return '<div class="modal-hdr"><div class="modal-title">'+t+'</div><button class="modal-close" type="button" onclick="tnFecharModal()" aria-label="Fechar">&#10005;</button></div>'; };
+  if(modo==='iniciar'){
+    var ult=cfg.ultApps||'UB',veic=(CFG.veiculo&&CFG.veiculo.modelo)||'';
+    h=cab('&#9654; Iniciar turno')+'<div class="tn-sub" style="margin:-4px 0 12px">'+tnHH(agora)+' · hora do telemóvel</div>'+
+      '<div class="tn-lbl">Em que apps vais trabalhar?</div><div class="tn-chips">'+TN_APPS.map(function(a){ return tnChip(a[0],a[1],ult.indexOf(a[0])>=0,"this.classList.toggle('on');this.innerHTML=(this.classList.contains('on')?'&#10003; ':'')+'"+a[1]+"'"); }).join('')+'</div>'+
+      '<div class="fld"><div class="fld-lbl">Viatura'+(veic?' · '+escHtml(veic):'')+' · matrícula</div><div class="iw"><input type="text" id="tnMat" value="'+escHtml(cfg.matricula||'')+'" placeholder="AA-00-AA" autocapitalize="characters"></div></div>'+
+      '<div class="fld"><div class="fld-lbl">Km no início <span style="color:var(--muted)">(opcional)</span></div><div class="iw"><input type="text" inputmode="numeric" id="tnKm" placeholder="ex.: 52340"></div></div>'+
+      '<label class="almoco-check"><input type="checkbox" id="tnLoc"'+(cfg.loc?' checked':'')+'><span class="almoco-check-lbl">Guardar a localização no início, pausas e fim</span></label>'+
+      '<details class="tn-det"><summary>Esqueci-me de iniciar · comecei mais cedo</summary><div class="fld" style="margin-top:8px"><div class="fld-lbl">Hora real de início (fica marcada com &#9998;)</div><div class="iw"><input type="time" id="tnCedo"></div></div></details>'+
+      (c.acc>0&&!c.limite?'<div class="tn-aviso">Ainda não descansaste 6 h seguidas: o contador continua em <b>'+tnDur(c.acc)+'</b>.</div>':'<div class="tn-aviso">'+(c.descanso&&c.descanso[0]>-Infinity?'Descansaste <b>'+tnDur(c.parado)+'</b>. ':'')+'Contador a zero: tens <b>10 h</b> de condução.</div>')+
+      (c.limite&&c.voltaAs>agora?'<div class="tn-aviso tn-aviso-r">Ainda estás na pausa obrigatória até às <b>'+tnHH(c.voltaAs)+'</b>.</div>':'')+
+      '<button type="button" class="btn btn-green" onclick="tnIniciar()">&#9654; Iniciar agora</button>';
+  } else if(modo==='turno'){
+    h=cab('Turno a decorrer')+'<div class="tn-grande"><b>'+tnDur(c.acc)+'</b><span>de 10 h · '+(c.limite?'passou do limite':'restam '+tnDur(c.resta))+(c.chegaAs?' · chegas às 10 h às '+tnHH(c.chegaAs):'')+'</span></div>'+
+      '<div class="tn-lbl">Apps ligadas (toca para ligar ou desligar)</div><div class="tn-chips">'+TN_APPS.map(function(a){ return tnChip(a[0],a[1],(c.apps||'').indexOf(a[0])>=0,"tnApps('"+a[0]+"')"); }).join('')+'</div>'+
+      '<div class="tn-sub" style="margin:2px 0 12px">O tempo é teu, não de cada app: as 10 h contam igual com uma ou três apps ligadas.</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+(c.estado==='pau'?'<button type="button" class="btn btn-outline" onclick="tnRetomar()">&#9654; Retomar</button>':'<button type="button" class="btn btn-outline" onclick="tnPausa()">Pausa</button>')+'<button type="button" class="btn tn-btn-r" onclick="tnAbrir(\'fim\')">Terminar</button></div>'+
+      '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnAbrir(\'folha\',\''+tnIsoDia(agora)+'\')">Folha do dia</button>';
+  } else if(modo==='fim'){
+    h=cab('Terminar turno')+'<div class="tn-grande"><b>'+tnDur(c.acc)+'</b><span>de condução desde o último descanso de 6 h</span></div>'+
+      '<div class="fld"><div class="fld-lbl">Km no fim <span style="color:var(--muted)">(opcional)</span></div><div class="iw"><input type="text" inputmode="numeric" id="tnKmFim" placeholder="ex.: 52590"></div></div>'+
+      '<div class="tn-sub" style="margin-bottom:12px">A hora de início e de fim passam para o ecrã Hoje. Depois mete os ganhos e carrega em Guardar dia.</div>'+
+      '<button type="button" class="btn tn-btn-r" onclick="tnTerminar()">Terminar agora · '+tnHH(agora)+'</button>';
+  } else if(modo==='registo'){
+    var ts=tnTurnos(_tn.ev,agora),dias={};
+    ts.forEach(function(t){ var d=tnIsoDia(t.ini); (dias[d]=dias[d]||[]).push(t); });
+    var lim=agora-28*86400000,ult7=[],tot7=0;
+    for(var i=0;i<7;i++){ var dd=tnIsoDia(agora-i*86400000),cd=(dias[dd]||[]).reduce(function(a,t){ return a+t.cond; },0); tot7+=cd; ult7.push([dd,cd,(dias[dd]||[]).length]); }
+    var exc=tnExcessos(_tn.ev.filter(function(e){ return e.t>=lim; }),agora);
+    h=cab('&#128203; Registo de condução <span class="pro-tag">PRO</span>')+
+      '<div class="tn-res"><div><b>'+tnDur(tot7)+'</b><span>últimos 7 dias</span></div><div><b style="color:'+(exc?'var(--red)':'var(--green)')+'">'+exc+'</b><span>vezes &gt; 10 h (28 dias)</span></div></div>'+
+      ult7.map(function(x){ return '<div class="tn-r" onclick="tnAbrir(\'folha\',\''+x[0]+'\')"><span>'+tnDiaTxt(x[0])+'</span><b>'+(x[2]?tnDur(x[1])+' &rsaquo;':'<span style="color:var(--muted);font-weight:500">sem turno</span>')+'</b></div>'; }).join('')+
+      '<button type="button" class="btn btn-green" style="margin-top:12px" onclick="tnAbrir(\'fisc\')">&#128110; Modo fiscalização</button>'+
+      '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnPDF()">&#128196; PDF dos últimos 28 dias</button>'+
+      '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnAbrir(\'dados\')">Os meus dados para o relatório</button>'+
+      '<div class="tn-aviso" style="margin-top:12px"><b>Registo pessoal.</b> O registo oficial dos tempos é o das plataformas (art. 20.º da Lei 45/2018). App em desenvolvimento.</div>';
+  } else if(modo==='folha'){
+    var dia=arg||tnIsoDia(agora); _tnDia=dia;
+    var p=dia.split('-'),d0=new Date(+p[0],+p[1]-1,+p[2]).getTime(),d1=d0+86400000;
+    var ts2=tnTurnos(_tn.ev,agora).filter(function(t){ return tnIsoDia(t.ini)===dia; });
+    var cond=ts2.reduce(function(a,t){ return a+t.cond; },0),pau=ts2.reduce(function(a,t){ return a+t.pausas; },0);
+    var evs=[]; ts2.forEach(function(t){ evs=evs.concat(t.ev); });
+    var nome={ini:'&#9654; Início',pau:'&#10074;&#10074; Pausa',ret:'&#9654; Retoma',fim:'&#9632; Fim',apps:'&#8644; Apps'};
+    var r=DB[dia]||{},g=ganhos(r);
+    h=cab(tnDiaTxt(dia))+'<div class="tn-disco">'+tnDisco(c,d0,d1,cond)+'<div class="tn-leg"><i style="background:#2E8B57"></i>condução<br><i style="background:#E8BE5C"></i>pausa<br><i style="background:#C9D3DE"></i>descanso</div></div>'+
+      (evs.length?evs.map(function(e){ var apps=(e.k==='ini'||e.k==='apps')&&e.a?' · '+e.a.split('').map(function(a){ return {U:'Uber',B:'Bolt',T:'Transfer'}[a]; }).join(' + '):'';
+        return '<div class="tn-ev"><b>'+tnHH(e.t)+'</b><span>'+nome[e.k]+apps+(e.km?' · '+e.km+' km':'')+(e.lat?' · &#128205;':'')+(e.ed?' <i class="tn-ed">&#9998; corrigida (era '+tnHH(e.o)+')</i>':'')+(Math.abs(e.dr||0)>120?' <i class="tn-ed">&#9201; relógio '+Math.round(Math.abs(e.dr)/60)+' min</i>':'')+'</span><button type="button" class="tn-mini" onclick="tnAbrir(\'corrigir\',\''+e.id+'\')">&#9998;</button></div>'; }).join(''):'<div class="tn-sub" style="padding:10px 0">Sem turnos neste dia.</div>')+
+      '<div class="tn-r"><span>Condução</span><b>'+tnDur(cond)+'</b></div><div class="tn-r"><span>Pausas</span><b>'+tnDurCurta(pau)+'</b></div>'+
+      (g>0&&cond>0?'<div class="tn-r"><span>Ganho por hora (todas as apps)</span><b>'+moeda(g/(cond/3600e3))+'</b></div>':'')+
+      '<button type="button" class="btn btn-outline" style="margin-top:12px" onclick="tnAbrir(\'registo\')">&lsaquo; Registo</button>';
+  } else if(modo==='corrigir'){
+    var e=null; _tn.ev.forEach(function(x){ if(x.id===arg)e=x; }); if(!e)return;
+    var dt=new Date(e.t),v=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate())+'T'+pad(dt.getHours())+':'+pad(dt.getMinutes());
+    h=cab('&#9998; Corrigir hora')+'<div class="tn-sub" style="margin-bottom:10px">Usa só quando te esqueceste de carregar no botão. A correção fica marcada no registo e no PDF, com a hora original.</div>'+
+      '<div class="fld"><div class="fld-lbl">Nova hora</div><div class="iw"><input type="datetime-local" id="tnCorrT" value="'+v+'"></div></div>'+
+      '<button type="button" class="btn btn-green" onclick="tnCorrigir(\''+e.id+'\')">Guardar correção</button><button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnAbrir(\'folha\',\''+tnIsoDia(e.t)+'\')">Cancelar</button>';
+  } else if(modo==='dados'){
+    h=cab('Os meus dados')+'<div class="tn-sub" style="margin-bottom:10px">Aparecem no modo fiscalização e no PDF. Ficam só na tua conta.</div>'+
+      [['tnNome','Nome','nome',''],['tnCert','N.º do certificado de motorista TVDE','cert',''],['tnMat2','Matrícula','matricula','AA-00-AA'],['tnOper','Operador (empresa da frota)','operador','']].map(function(f){ return '<div class="fld"><div class="fld-lbl">'+f[1]+'</div><div class="iw"><input type="text" id="'+f[0]+'" value="'+escHtml(cfg[f[2]]||'')+'" placeholder="'+f[3]+'"></div></div>'; }).join('')+
+      '<button type="button" class="btn btn-green" onclick="tnGuardarDados()">Guardar</button>';
+  } else if(modo==='fisc'){
+    var ts3=tnTurnos(_tn.ev,agora),dias3={}; ts3.forEach(function(t){ var d=tnIsoDia(t.ini); dias3[d]=(dias3[d]||0)+t.cond; });
+    var ld=c.descanso&&c.descanso[0]>-Infinity?c.descanso:null;
+    h=cab('Registo de condução')+'<div class="tn-fk">'+[['Motorista',cfg.nome],['Certificado TVDE',cfg.cert?'n.º '+cfg.cert:''],['Viatura',cfg.matricula],['Operador',cfg.operador]].map(function(x){ return '<i>'+x[0]+'</i><b>'+escHtml(x[1]||'—')+'</b>'; }).join('')+'</div>'+
+      '<div class="tn-fisc"><span>Condução desde o último descanso de 6 h</span><b>'+tnDur(c.acc)+'</b><span>limite 10 h'+(ld?' · último descanso '+tnDur(ld[1]-ld[0])+' ('+tnDiaTxt(tnIsoDia(ld[0])).slice(4)+' '+tnHH(ld[0])+' &rarr; '+tnHH(ld[1])+')':'')+'</span></div>'+
+      [1,2,3,4,5,6].map(function(i){ var dd=tnIsoDia(agora-i*86400000); return '<div class="tn-r tn-r-g"><span>'+tnDiaTxt(dd)+'</span><b>'+(dias3[dd]?tnDur(dias3[dd]):'—')+'</b></div>'; }).join('')+
+      '<button type="button" class="btn btn-green" style="margin-top:12px" onclick="tnPDF()">&#128196; Enviar PDF (últimos 28 dias)</button>'+
+      '<div class="tn-sub" style="margin-top:10px;font-size:11px">Registo pessoal feito pelo motorista. O registo oficial é o da plataforma (art. 20.º Lei 45/2018). Finance Drive em desenvolvimento.</div>';
+  }
+  m.innerHTML=h; document.getElementById('tnOverlay').classList.add('show');
+}
+function tnGuardarDados(){ var v=function(id){ return String((document.getElementById(id)||{}).value||'').trim(); };
+  _tn.cfg.nome=v('tnNome'); _tn.cfg.cert=v('tnCert'); _tn.cfg.matricula=v('tnMat2').toUpperCase(); _tn.cfg.operador=v('tnOper'); tnGravar(); toast('Guardado','ok'); tnAbrir('registo'); }
+// disco de 24 h (tipo tacógrafo)
+function tnDisco(c,d0,d1,cond){
+  var R=78,arc=function(a,b,cor){ a=Math.max(a,d0); b=Math.min(b,d1); if(b<=a)return ''; var f=function(t){ return (t-d0)/86400000*2*Math.PI-Math.PI/2; },a1=f(a),a2=f(b),la=(b-a)>43200000?1:0;
+      if(b-a>=86399000)return '<circle cx="100" cy="100" r="'+R+'" stroke="'+cor+'" stroke-width="22" fill="none"/>';
+      return '<path d="M'+(100+R*Math.cos(a1)).toFixed(1)+','+(100+R*Math.sin(a1)).toFixed(1)+' A'+R+','+R+' 0 '+la+' 1 '+(100+R*Math.cos(a2)).toFixed(1)+','+(100+R*Math.sin(a2)).toFixed(1)+'" stroke="'+cor+'" stroke-width="22" fill="none"/>'; };
+  var s='<svg viewBox="0 0 200 200" width="170" height="170"><circle cx="100" cy="100" r="'+R+'" stroke="#C9D3DE" stroke-width="22" fill="none"/>';
+  c.pausas.forEach(function(p){ s+=arc(p[0],p[1],'#E8BE5C'); }); c.segs.forEach(function(p){ s+=arc(p[0],p[1],'#2E8B57'); });
+  for(var h=0;h<24;h+=3){ var a=h/24*2*Math.PI-Math.PI/2; s+='<text x="'+(100+54*Math.cos(a)).toFixed(1)+'" y="'+(103.5+54*Math.sin(a)).toFixed(1)+'" font-size="9" text-anchor="middle" fill="#8A939E">'+h+'</text>'; }
+  return s+'<text x="100" y="98" text-anchor="middle" font-size="21" font-weight="800" fill="#0B1F3A">'+tnDur(cond).replace(' ','')+'</text><text x="100" y="113" text-anchor="middle" font-size="9" fill="#8A939E">condução</text></svg>';
+}
+// PDF dos últimos 28 dias
+function tnGerarPDF(agora){
+  var P=new PdfDoc(),M=40,CW=515,y=0,NAVY='#0B1F3A',MUT='#6B7785',LINE='#E3E7EA',ZEB='#F5F7F9',cfg=_tn.cfg||{};
+  var de=agora-27*86400000,deIso=tnIsoDia(de),ts=tnTurnos(_tn.ev,agora).filter(function(t){ return tnIsoDia(t.ini)>=deIso; });
+  var evs28=_tn.ev.filter(function(e){ return e.t>=new Date(de).setHours(0,0,0,0); }),exc=tnExcessos(evs28,agora);
+  var dias={}; ts.forEach(function(t){ dias[tnIsoDia(t.ini)]=1; }); var nd=Object.keys(dias).length,totC=ts.reduce(function(a,t){ return a+t.cond; },0);
+  function cab(){ P.pagina(); P.rect(0,0,P.W,34,NAVY); P.texto('Finance Drive',M,21.5,10,{b:1,cor:'#FFFFFF'}); P.texto('Registo de tempos de condução',P.W-M,21.5,8.5,{al:'r',cor:'#C8D1DC'}); y=58; }
+  cab();
+  P.texto('Registo de tempos de condução',M,y+6,17,{b:1}); P.texto(tnDiaTxt(deIso).slice(4)+'/'+deIso.slice(0,4)+' a '+tnDiaTxt(tnIsoDia(agora)).slice(4)+'/'+tnIsoDia(agora).slice(0,4)+' · TVDE',M,y+22,9.5,{cor:MUT}); y+=40;
+  [['Motorista',(cfg.nome||'—')+(cfg.cert?' · Certificado TVDE n.º '+cfg.cert:'')],['Viatura',((CFG.veiculo&&CFG.veiculo.modelo)?CFG.veiculo.modelo+' · ':'')+(cfg.matricula||'—')],['Operador',cfg.operador||'—'],['Conta',fbUser&&fbUser.email?fbUser.email:'—']].forEach(function(r){ P.texto(r[0],M,y,9,{cor:MUT}); P.texto(r[1],M+90,y,9,{b:1}); y+=14; });
+  y+=6; var cw=(CW-16)/3;
+  [['Dias com turno',String(nd)],['Média por dia',nd?tnDur(totC/nd):'—'],['Vezes acima de 10 h',String(exc)]].forEach(function(k,i){ var x=M+i*(cw+8); P.rect(x,y,cw,44,'#F1F3F4',6); P.texto(k[0],x+10,y+16,8,{cor:MUT}); P.texto(k[1],x+10,y+34,13,{b:1}); });
+  y+=58;
+  var cols=[['Dia',58,'l'],['Início',40],['Fim',40],['Pausas',46],['Condução',52],['Descanso antes',62],['Apps',90,'l'],['Km',36],['Notas',91,'l']];
+  var th=function(){ var x=M; P.rect(M,y,CW,18,NAVY,3); cols.forEach(function(c){ P.texto(c[0],c[2]==='l'?x+5:x+c[1]-5,y+12,7.6,{b:1,cor:'#FFFFFF',al:c[2]==='l'?'l':'r'}); x+=c[1]; }); y+=20; };
+  th();
+  ts.slice().reverse().forEach(function(t,i){
+    if(y+15>P.H-90){ cab(); th(); }
+    if(i%2===1)P.rect(M,y,CW,15,ZEB);
+    var notas=[]; if(t.ed)notas.push('* corrigida'); if(t.dr)notas.push('relógio '+Math.round(t.dr/60)+'min'); if(!t.fim)notas.push('em curso');
+    var row=[tnDiaTxt(tnIsoDia(t.ini)),tnHH(t.ini),t.fim?tnHH(t.fim):'—',tnDurCurta(t.pausas),tnDur(t.cond),t.descAntes===null?'—':(t.descAntes>86400000?'> 24 h':tnDur(t.descAntes)),t.appsTxt||'—',t.km?String(t.km):'—',notas.join(' · ')];
+    var x=M; cols.forEach(function(c,k){ P.texto(row[k],c[2]==='l'?x+5:x+c[1]-5,y+10.5,8,{al:c[2]==='l'?'l':'r',max:c[1]-8,b:k===4,cor:k===8?'#8A5A00':NAVY}); x+=c[1]; }); y+=15;
+  });
+  if(!ts.length){ P.texto('Sem turnos registados neste período.',M,y+12,9,{cor:MUT}); y+=20; }
+  if(y>P.H-130){ cab(); }
+  y+=14;
+  ['Regras: conta o tempo online (início/retoma até pausa/fim). O contador só volta a zero depois de 6 h seguidas','sem conduzir. Limite: 10 h em todas as plataformas somadas (art. 13.º Lei 45/2018).','* Horas corrigidas à mão ficam marcadas, com a hora original guardada na app.','Gerado em '+relGeradoEm()+' '+tnHH(agora)+' · código de verificação '+tnHash(evs28)].forEach(function(n){ P.texto(n,M,y,7.8,{cor:MUT,max:CW}); y+=12; });
+  y+=6; P.rect(M,y,CW,40,'#FFF3CD',6);
+  P.texto('Registo pessoal, sem valor oficial. Feito pelo próprio motorista na app Finance Drive (em desenvolvimento).',M+10,y+16,8.2,{b:1,cor:'#5A3C00',max:CW-20});
+  P.texto('O registo oficial dos tempos de trabalho é o da plataforma eletrónica (art. 20.º, n.º 3, Lei 45/2018, na redação da Lei 59/2026).',M+10,y+30,8,{cor:'#5A3C00',max:CW-20});
+  var n=P.pags.length; P.pags.forEach(function(ops,i){ P.ops=ops; P.linha(M,P.H-34,M+CW,P.H-34,LINE,0.8); P.texto('Finance Drive · financedrive.pt',M,P.H-22,8,{cor:MUT}); P.texto('Página '+(i+1)+' de '+n,M+CW,P.H-22,8,{cor:MUT,al:'r'}); });
+  return P.bytes('Finance Drive - Registo de conducao');
+}
+function tnPDF(){
+  if(!tnAtivo()){ abrirPro('turno'); return; }
+  try{ relEntregar(tnGerarPDF(Date.now()),'FinanceDrive_registo_conducao_'+tnIsoDia(Date.now())+'.pdf','application/pdf'); trackEvent('turno_pdf',{}); }
+  catch(e){ console.warn('pdf turno:',e); toast('Não foi possível criar o PDF','er'); }
+}
+// ── Painel do dono: ligar para todos ──
+function tnFlagsRender(){
+  var b=document.getElementById('flagsBox'); if(!b||!isAdmin())return;
+  var on=FLAGS.registoConducao===true;
+  b.innerHTML='<div class="tn-r" style="border:0"><span><b>Registo de condução</b><br><span class="tn-sub">'+(on?'Ligado para todos os PRO':'Só tu vês (modo de teste)')+'</span></span><button type="button" class="btn '+(on?'btn-outline':'btn-green')+'" style="width:auto;margin:0;padding:9px 14px" onclick="tnFlagMudar('+(!on)+')">'+(on?'Desligar':'Ligar para todos')+'</button></div>';
+}
+function tnFlagMudar(v){
+  if(!isAdmin()||!fbDB)return;
+  confirmSheet({titulo:v?'Ligar para todos?':'Desligar para todos?',msg:v?'Todos os utilizadores PRO passam a ver o Registo de condução quando abrirem a app.':'O Registo de condução deixa de aparecer para os outros utilizadores. Os registos deles ficam guardados.',ok:v?'Ligar':'Desligar'}).then(function(ok){
+    if(!ok)return;
+    fbDB.collection('config').doc('flags').set({registoConducao:v,ts:Date.now()},{merge:true}).then(function(){ FLAGS.registoConducao=v; try{ localStorage.setItem(FLAGS_KEY,JSON.stringify(FLAGS)); }catch(e){} tnFlagsRender(); tnRender(); toast(v?'Ligado para todos':'Desligado','ok'); }).catch(function(e){ toast('Não foi possível gravar. Falta a regra "config" no Firebase? ('+(e&&e.code||'')+')','er'); });
+  });
+}
+function tnArrancar(){
+  _tn=tnLer(); tnFlagsLer(); tnRender();
+  clearInterval(_tnTimer); _tnTimer=setInterval(function(){ tnRender(); tnAvisos(); },20000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ tnRender(); tnAvisos(); } });
+  setTimeout(tnAvisos,1500);
+}
+
+// liga o turno ao ecrã Hoje (preenche horas se ainda estiverem vazias)
+var _tnRenderHojeOrig=renderHoje;
+renderHoje=function(){ _tnRenderHojeOrig.apply(this,arguments); try{ tnRender(); if(tnAtivo()){ var a=document.getElementById('iHoraInicio'); if(a&&!a.value)tnPreencherHoje(); } }catch(e){} };
+
 // ══ PRO, relatório e acessos (v3.15) ═════════════════════════════════
 // Quem é PRO fica no Firestore em planos/{email} e só a conta de administrador pode escrever lá (regra do Firebase).
 var PLANO_ADMIN='leonardosf.tvde@gmail.com';
@@ -3918,11 +4332,13 @@ function linhaFuncoesPro(){
     '<tr><td>Impostos da semana, mês e ano, com quanto pôr de lado</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr>'+
     '<tr><td>Relatório para o contabilista (mês, trimestre, ano) em PDF e Excel</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr>'+
     '<tr><td>Cofre dos impostos: quanto guardar, datas e avisos no calendário</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr>'+
+    (typeof tnDisponivel==='function'&&tnDisponivel()?'<tr><td>Registo de condução: contador das 10 h (Uber + Bolt + Transfers), avisos e relatório em PDF</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr>':'')+
     '<tr><td>Personalizar as taxas de SS, IRS e IVA</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr>'+
     '<tr><td>Ligação ao Trajeto Transfer</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr>'+
     '<tr><td>Novas funções PRO que forem saindo</td><td class="c pro-no">—</td><td class="c pro-ok">✓</td></tr></table>';
 }
 function renderPlanoUI(){
+  try{ tnRender(); }catch(e){}
   var box=document.getElementById('planoBox');
   if(box){
     if(isAdmin()){
@@ -4991,6 +5407,7 @@ document.getElementById('ckNao').addEventListener('click',function(){ definirCoo
 
 atualizarTransferUI();
 trackEvent('app_carregado',{version:APP_VERSION, pais:CFG.pais, veiculo_tipo:CFG.veiculo&&CFG.veiculo.tipo?CFG.veiculo.tipo:''});
+tnArrancar();
 renderHoje();
 atualizarCookieUI();
 renderPlanoUI();
