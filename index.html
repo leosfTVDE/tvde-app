@@ -1162,6 +1162,9 @@ body.on-hoje .tn-dockbar{display:none!important}
         <div class="fld" style="margin-top:10px"><div class="fld-lbl">Ano</div>
           <div class="iw"><div class="ipfx"></div><input type="number" inputmode="numeric" id="iVeiculoAno" placeholder="Ex: 2022" min="2000" max="2030" style="font-size:16px"></div>
         </div>
+        <div class="fld" style="margin-top:10px"><div class="fld-lbl">Matr&iacute;cula</div>
+          <div class="iw"><div class="ipfx"></div><input type="text" id="iVeiculoMatricula" placeholder="Ex: AA-00-AA" autocapitalize="characters" autocomplete="off" style="font-size:16px;text-transform:uppercase"></div>
+        </div>
         <div class="fld-lbl" style="margin:12px 0 8px">Tipo de motoriza&ccedil;&atilde;o</div>
         <div class="tipo-grid">
           <button class="tipo-btn on-eletrico" id="tipo-eletrico" onclick="selecionarTipo('eletrico')">
@@ -1267,7 +1270,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.25.0 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.25.1 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1405,9 +1408,16 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.25.0</div>
+      <div class="nov-versao">Finance Drive v3.25.1</div>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Matr&iacute;cula do ve&iacute;culo</strong>
+          <span>Em Configura&ccedil;&otilde;es &rsaquo; O meu ve&iacute;culo j&aacute; podes guardar a matr&iacute;cula. Fica registada na app para as fun&ccedil;&otilde;es que a usam.</span>
+        </div>
+      </div>
       <div class="nov-item nov-tn">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1559,7 +1569,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.25.0';
+var APP_VERSION='3.25.1';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3046,6 +3056,7 @@ function renderCfg(){
   document.getElementById('iMetaSem').value=CFG.metaSem||'';
   document.getElementById('iVeiculoModelo').value=CFG.veiculo.modelo||'';
   document.getElementById('iVeiculoAno').value=CFG.veiculo.ano||'';
+  var mtr=document.getElementById('iVeiculoMatricula'); if(mtr)mtr.value=(typeof tnMatricula==='function'?tnMatricula():(CFG.veiculo.matricula||''));
   selecionarTipo(CFG.veiculo.tipo||'eletrico');
   var hoje2=hoje();
   document.getElementById('iDataManual').value=hoje2;
@@ -3080,6 +3091,7 @@ function salvarMetas(){
 function salvarVeiculo(){
   CFG.veiculo.modelo=document.getElementById('iVeiculoModelo').value;
   CFG.veiculo.ano=document.getElementById('iVeiculoAno').value;
+  var mtr2=document.getElementById('iVeiculoMatricula'); if(mtr2)CFG.veiculo.matricula=String(mtr2.value||'').trim().toUpperCase();
   CFG.veiculo.tipo=document.getElementById('tipo-eletrico').classList.contains('on-eletrico')?'eletrico':'combustao';
   if(!isEletrico()){ var ce=document.getElementById('iConsEsp'); if(ce)CFG.veiculo.consumoEsperado=pf(ce.value); }
   salvarLocal(); trackEvent('salvar_veiculo',{tipo:CFG.veiculo.tipo||'', tem_modelo:!!CFG.veiculo.modelo, tem_ano:!!CFG.veiculo.ano}); renderEnergiaSection(); renderMEnergiaSection(); atualizarBadgeVeiculo();
@@ -4026,6 +4038,7 @@ function tnGravar(){ try{ localStorage.setItem(TURNO_KEY,JSON.stringify(_tn)); }
 function tnFlagsLer(){ try{ FLAGS=JSON.parse(localStorage.getItem(FLAGS_KEY)||'{}')||{}; }catch(e){ FLAGS={}; } }
 function tnDisponivel(){ return isAdmin()||FLAGS.registoConducao===true; }
 function tnAtivo(){ return tnDisponivel()&&isPro(); }
+function tnMatricula(){ var m=(CFG.veiculo&&CFG.veiculo.matricula)||''; if(!m&&_tn&&_tn.cfg&&_tn.cfg.matricula){ m=_tn.cfg.matricula; if(CFG.veiculo){ CFG.veiculo.matricula=m; try{ salvarLocal(); }catch(e){} } } return String(m||'').toUpperCase(); }
 function tnMesDe(t){ return tnIsoDia(t).slice(0,7); }
 function tnEnviar(){
   if(!fbUser||!fbDB||!_tn)return;
@@ -4069,7 +4082,7 @@ function tnIniciar(){
   var apps=''; document.querySelectorAll('#tnModal .tn-chip.on').forEach(function(b){ apps+=b.getAttribute('data-a'); });
   if(!apps){ toast('Escolhe pelo menos uma app','er'); return; }
   var km=parseInt(String((document.getElementById('tnKm')||{}).value||'').replace(/\D/g,''),10)||null;
-  var mat=(document.getElementById('tnMat')||{}).value; if(mat!==undefined){ _tn.cfg.matricula=String(mat).trim().toUpperCase(); }
+  var mat=document.getElementById('tnMat'); if(mat&&String(mat.value).trim()&&CFG.veiculo){ CFG.veiculo.matricula=String(mat.value).trim().toUpperCase(); try{ salvarLocal(); }catch(e){} }
   var cedo=(document.getElementById('tnCedo')||{}).value,ext={a:apps,km:km};
   var loc=(document.getElementById('tnLoc')||{}).checked;
   _tn.cfg.loc=!!loc; _tn.cfg.ultApps=apps;
@@ -4153,7 +4166,8 @@ function tnAbrir(modo,arg){
     var ult=cfg.ultApps||'UB',veic=(CFG.veiculo&&CFG.veiculo.modelo)||'';
     h=cab('&#9654; Iniciar turno')+'<div class="tn-sub" style="margin:-4px 0 12px">'+tnHH(agora)+' · hora do telemóvel</div>'+
       '<div class="tn-lbl">Em que apps vais trabalhar?</div><div class="tn-chips">'+TN_APPS.map(function(a){ return tnChip(a[0],a[1],ult.indexOf(a[0])>=0,"this.classList.toggle('on');this.innerHTML=(this.classList.contains('on')?'&#10003; ':'')+'"+a[1]+"'"); }).join('')+'</div>'+
-      '<div class="fld"><div class="fld-lbl">Viatura'+(veic?' · '+escHtml(veic):'')+' · matrícula</div><div class="iw"><input type="text" id="tnMat" value="'+escHtml(cfg.matricula||'')+'" placeholder="AA-00-AA" autocapitalize="characters"></div></div>'+
+      (tnMatricula()?'<div class="tn-r" style="cursor:default"><span>Viatura</span><b>'+escHtml((veic?veic+' · ':'')+tnMatricula())+'</b></div><div class="tn-sub" style="margin:4px 0 12px">Para mudar a viatura ou a matrícula: Configurações › O meu veículo.</div>':
+        '<div class="fld"><div class="fld-lbl">Matrícula'+(veic?' · '+escHtml(veic):'')+' <span style="color:var(--muted)">(fica guardada em O meu veículo)</span></div><div class="iw"><input type="text" id="tnMat" placeholder="AA-00-AA" autocapitalize="characters"></div></div>')+
       '<div class="fld"><div class="fld-lbl">Km no início <span style="color:var(--muted)">(opcional)</span></div><div class="iw"><input type="text" inputmode="numeric" id="tnKm" placeholder="ex.: 52340"></div></div>'+
       '<label class="almoco-check"><input type="checkbox" id="tnLoc"'+(cfg.loc?' checked':'')+'><span class="almoco-check-lbl">Guardar a localização no início, pausas e fim</span></label>'+
       '<details class="tn-det"><summary>Esqueci-me de iniciar · comecei mais cedo</summary><div class="fld" style="margin-top:8px"><div class="fld-lbl">Hora real de início (fica marcada com &#9998;)</div><div class="iw"><input type="time" id="tnCedo"></div></div></details>'+
@@ -4206,12 +4220,12 @@ function tnAbrir(modo,arg){
       '<button type="button" class="btn btn-green" onclick="tnCorrigir(\''+e.id+'\')">Guardar correção</button><button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnAbrir(\'folha\',\''+tnIsoDia(e.t)+'\')">Cancelar</button>';
   } else if(modo==='dados'){
     h=cab('Os meus dados')+'<div class="tn-sub" style="margin-bottom:10px">Aparecem no modo fiscalização e no PDF. Ficam só na tua conta.</div>'+
-      [['tnNome','Nome','nome',''],['tnCert','N.º do certificado de motorista TVDE','cert',''],['tnMat2','Matrícula','matricula','AA-00-AA'],['tnOper','Operador (empresa da frota)','operador','']].map(function(f){ return '<div class="fld"><div class="fld-lbl">'+f[1]+'</div><div class="iw"><input type="text" id="'+f[0]+'" value="'+escHtml(cfg[f[2]]||'')+'" placeholder="'+f[3]+'"></div></div>'; }).join('')+
-      '<button type="button" class="btn btn-green" onclick="tnGuardarDados()">Guardar</button>';
+      [['tnNome','Nome','nome',''],['tnCert','N.º do certificado de motorista TVDE','cert',''],['tnOper','Operador (empresa da frota)','operador','']].map(function(f){ return '<div class="fld"><div class="fld-lbl">'+f[1]+'</div><div class="iw"><input type="text" id="'+f[0]+'" value="'+escHtml(cfg[f[2]]||'')+'" placeholder="'+f[3]+'"></div></div>'; }).join('')+
+      '<div class="tn-sub" style="margin:-2px 0 12px">Matrícula: <b>'+escHtml(tnMatricula()||'—')+'</b> · muda em Configurações › O meu veículo.</div><button type="button" class="btn btn-green" onclick="tnGuardarDados()">Guardar</button>';
   } else if(modo==='fisc'){
     var ts3=tnTurnos(_tn.ev,agora),dias3={}; ts3.forEach(function(t){ var d=tnIsoDia(t.ini); dias3[d]=(dias3[d]||0)+t.cond; });
     var ld=c.descanso&&c.descanso[0]>-Infinity?c.descanso:null;
-    h=cab('Registo de condução')+'<div class="tn-fk">'+[['Motorista',cfg.nome],['Certificado TVDE',cfg.cert?'n.º '+cfg.cert:''],['Viatura',cfg.matricula],['Operador',cfg.operador]].map(function(x){ return '<i>'+x[0]+'</i><b>'+escHtml(x[1]||'—')+'</b>'; }).join('')+'</div>'+
+    h=cab('Registo de condução')+'<div class="tn-fk">'+[['Motorista',cfg.nome],['Certificado TVDE',cfg.cert?'n.º '+cfg.cert:''],['Viatura',tnMatricula()],['Operador',cfg.operador]].map(function(x){ return '<i>'+x[0]+'</i><b>'+escHtml(x[1]||'—')+'</b>'; }).join('')+'</div>'+
       '<div class="tn-fisc"><span>Condução desde o último descanso de 6 h</span><b>'+tnDur(c.acc)+'</b><span>limite 10 h'+(ld?' · último descanso '+tnDur(ld[1]-ld[0])+' ('+tnDiaTxt(tnIsoDia(ld[0])).slice(4)+' '+tnHH(ld[0])+' &rarr; '+tnHH(ld[1])+')':'')+'</span></div>'+
       [1,2,3,4,5,6].map(function(i){ var dd=tnIsoDia(agora-i*86400000); return '<div class="tn-r tn-r-g"><span>'+tnDiaTxt(dd)+'</span><b>'+(dias3[dd]?tnDur(dias3[dd]):'—')+'</b></div>'; }).join('')+
       '<button type="button" class="btn btn-green" style="margin-top:12px" onclick="tnPDF()">&#128196; Enviar PDF (últimos 28 dias)</button>'+
@@ -4220,7 +4234,7 @@ function tnAbrir(modo,arg){
   m.innerHTML=h; document.getElementById('tnOverlay').classList.add('show');
 }
 function tnGuardarDados(){ var v=function(id){ return String((document.getElementById(id)||{}).value||'').trim(); };
-  _tn.cfg.nome=v('tnNome'); _tn.cfg.cert=v('tnCert'); _tn.cfg.matricula=v('tnMat2').toUpperCase(); _tn.cfg.operador=v('tnOper'); tnGravar(); toast('Guardado','ok'); tnAbrir('registo'); }
+  _tn.cfg.nome=v('tnNome'); _tn.cfg.cert=v('tnCert'); _tn.cfg.operador=v('tnOper'); tnGravar(); toast('Guardado','ok'); tnAbrir('registo'); }
 // disco de 24 h (tipo tacógrafo)
 function tnDisco(c,d0,d1,cond){
   var R=78,arc=function(a,b,cor){ a=Math.max(a,d0); b=Math.min(b,d1); if(b<=a)return ''; var f=function(t){ return (t-d0)/86400000*2*Math.PI-Math.PI/2; },a1=f(a),a2=f(b),la=(b-a)>43200000?1:0;
@@ -4240,7 +4254,7 @@ function tnGerarPDF(agora){
   function cab(){ P.pagina(); P.rect(0,0,P.W,34,NAVY); P.texto('Finance Drive',M,21.5,10,{b:1,cor:'#FFFFFF'}); P.texto('Registo de tempos de condução',P.W-M,21.5,8.5,{al:'r',cor:'#C8D1DC'}); y=58; }
   cab();
   P.texto('Registo de tempos de condução',M,y+6,17,{b:1}); P.texto(tnDiaTxt(deIso).slice(4)+'/'+deIso.slice(0,4)+' a '+tnDiaTxt(tnIsoDia(agora)).slice(4)+'/'+tnIsoDia(agora).slice(0,4)+' · TVDE',M,y+22,9.5,{cor:MUT}); y+=40;
-  [['Motorista',(cfg.nome||'—')+(cfg.cert?' · Certificado TVDE n.º '+cfg.cert:'')],['Viatura',((CFG.veiculo&&CFG.veiculo.modelo)?CFG.veiculo.modelo+' · ':'')+(cfg.matricula||'—')],['Operador',cfg.operador||'—'],['Conta',fbUser&&fbUser.email?fbUser.email:'—']].forEach(function(r){ P.texto(r[0],M,y,9,{cor:MUT}); P.texto(r[1],M+90,y,9,{b:1}); y+=14; });
+  [['Motorista',(cfg.nome||'—')+(cfg.cert?' · Certificado TVDE n.º '+cfg.cert:'')],['Viatura',((CFG.veiculo&&CFG.veiculo.modelo)?CFG.veiculo.modelo+' · ':'')+(tnMatricula()||'—')],['Operador',cfg.operador||'—'],['Conta',fbUser&&fbUser.email?fbUser.email:'—']].forEach(function(r){ P.texto(r[0],M,y,9,{cor:MUT}); P.texto(r[1],M+90,y,9,{b:1}); y+=14; });
   y+=6; var cw=(CW-16)/3;
   [['Dias com turno',String(nd)],['Média por dia',nd?tnDur(totC/nd):'—'],['Vezes acima de 10 h',String(exc)]].forEach(function(k,i){ var x=M+i*(cw+8); P.rect(x,y,cw,44,'#F1F3F4',6); P.texto(k[0],x+10,y+16,8,{cor:MUT}); P.texto(k[1],x+10,y+34,13,{b:1}); });
   y+=58;
