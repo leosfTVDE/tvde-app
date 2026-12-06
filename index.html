@@ -289,6 +289,7 @@ body.on-hoje .savebar{display:flex}
 .ob-in{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--green);border-radius:14px;padding:12px 16px;font-size:30px;font-weight:800;color:var(--navy)}
 .ob-in input{border:0;outline:0;width:100%;font:inherit;color:inherit;background:transparent;min-width:0}
 .ob-in input::placeholder{color:#B5BFCB;font-weight:600;font-size:22px}
+.ob-rec{background:#fff;border:1.5px solid var(--gold-bd);border-radius:14px;padding:12px 14px;margin:2px 0 8px}.ob-rec-q{font-size:14.5px;font-weight:700;color:var(--navy)}.ob-in-s{font-size:22px;padding:9px 14px;border-width:2px}
 .ob-q{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 .ob-chips{display:flex;gap:8px;margin-bottom:12px}.ob-chips button{flex:1;background:#fff;border:2px solid var(--border);border-radius:22px;padding:9px;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer}.ob-chips button.on{border-color:var(--green);background:var(--tint)}
 .ob-cus{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1.5px dashed #9FB0C3;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14.5px;color:var(--navy)}
@@ -1152,6 +1153,7 @@ body.on-hoje .tn-dockbar{display:none!important}
           <button class="toggle" id="toggleImp" aria-label="Ativar estimativa de impostos"></button>
         </div>
         <div id="impostosDetalhes" style="display:none">
+          <div id="impBaseBox"></div>
           <div id="impNotaBase" style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6">Calculado sobre o saldo operacional. Transfers s&oacute; entram nos impostos quando forem marcados como tribut&aacute;veis no pr&oacute;prio registo.</div>
           <button type="button" class="rg-btn" onclick="abrirRegime()"><span class="rg-ic">&#129534;</span><span style="flex:1;min-width:0"><b>Regime de impostos <span class="pro-tag">PRO</span></b><small id="rgResumoCfg">Escolhe como trabalhas, o teu IVA e a base da SS e do IRS.</small></span><span class="rg-seta">&rsaquo;</span></button>
           <div class="fld">
@@ -1331,7 +1333,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.26.0 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.27.0 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1469,9 +1471,30 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.26.0</div>
+      <div class="nov-versao">Finance Drive v3.27.0</div>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Escolhes sobre que valor contam os impostos</strong>
+          <span>Em Configura&ccedil;&otilde;es &rsaquo; Impostos, para todos: <b>o que sobra</b> (depois da taxa da frota, do aluguer e da energia da frota, como at&eacute; agora) ou <b>o bruto</b> (o que recebes das apps). Vale para a SS, o IRS e o IVA. Escolhe como o teu contabilista faz as contas.</span>
+        </div>
+      </div>
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>IVA calculado depois do aluguer e da energia da frota</strong>
+          <span>Agora o IVA conta sobre o mesmo valor que a SS e o IRS: o que sobra depois da taxa do operador, do aluguer e da energia descontados pela frota. Por isso o IVA estimado fica mais baixo, tamb&eacute;m nos dias j&aacute; registados. Confirma com o teu contabilista.</span>
+        </div>
+      </div>
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Pergunta do recibo na apresenta&ccedil;&atilde;o</strong>
+          <span>Quem passa recibos de um valor diferente do que faz na Uber e na Bolt pode indicar esse valor na apresenta&ccedil;&atilde;o inicial, para perceber a conta. As contas da app ficam iguais: impostos sobre o lucro depois do aluguer e da energia da frota.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1648,7 +1671,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.26.0';
+var APP_VERSION='3.27.0';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -2029,33 +2052,57 @@ function saldo(r,iso){
   if(!r)return 0;
   return ganhosAposOperador(r,iso)-energiaFrota(r)-alDiaISO(iso);
 }
-// v3.9: base do IVA passou a ser o valor bruto (ganhos após taxa do operador,
+// (histórico) v3.9: base do IVA passou a ser o valor bruto (ganhos após taxa do operador, — desde a v3.26.3 volta a ser o saldo (ver abaixo)
 // sem descontar energia/aluguer), pois o IVA incide sobre o valor faturado do
 // serviço, não sobre o lucro operacional. SS e IRS continuam sobre o saldo líquido.
+function impBaseModo(){ var i=CFG.impostos||{}; if(i.baseModo!=='bruto'&&i.baseModo!=='liquido'){ i.baseModo=(i.regime&&i.regime.base==='bruto')?'bruto':'liquido'; } return i.baseModo; }
 function baseFiscalSemTransfer(r,iso,tipo){
   if(!r)return 0;
   var rg=impRegime();
   if(rg){ // v3.23: regime de impostos escolhido pelo motorista
+    // v3.27.0: a base (bruto ou o que sobra) é a opção "Os impostos incidem sobre…", igual para os 3 impostos
     var aj=-(r.outroG||0)-trajetoAutoValor(r)+taxaOperadorTransfer(r,iso);
-    var bIVA=Math.max(0,ganhosAposOperador(r,iso)+brutoPlataformaExtra(r)+aj);
-    if(tipo==='IVA')return bIVA;
-    var b=rg.base==='bruto'?bIVA:Math.max(0,saldo(r,iso)+aj);
-    if(rg.ivaIncl&&ivaAtivoDia())b=Math.max(0,b-bIVA*ivaFator());
+    var b=impBaseModo()==='bruto'?Math.max(0,(r.uber||0)+(r.bolt||0)+brutoPlataformaExtra(r)):Math.max(0,saldo(r,iso)+aj);
+    if(tipo==='IVA')return b;
+    if(rg.ivaIncl&&ivaAtivoDia())b=Math.max(0,b-b*ivaFator());
     if(tipo==='IRS')b=b*coefIRS(); // v3.23.1: art. 31.º CIRS
     return b;
   }
-  var base=(tipo==='IVA')?ganhosAposOperador(r,iso):saldo(r,iso);
+  // v3.26.3: SS, IRS e IVA só depois do aluguer, da energia da frota e da taxa do operador (a frota retém esses valores)
+  // v3.27.0: ou, se o motorista escolher "o bruto", sobre o que recebe das apps (antes da taxa da frota, do aluguer e da energia)
+  if(impBaseModo()==='bruto')return Math.max(0,(r.uber||0)+(r.bolt||0));
+  var base=saldo(r,iso);
   // v3.16: a parte da taxa que é do Transfer fica com o Transfer (antes saía também daqui)
   return Math.max(0,base-(r.outroG||0)-trajetoAutoValor(r)+taxaOperadorTransfer(r,iso));
 }
 function transferBaseFiscalPorImposto(r,tipo,iso){
   if(!r||!(r.outroG>0)||!transferTemImposto(r,tipo))return 0;
-  var transferLiquido=(r.outroG||0)-taxaOperadorTransfer(r,iso);
+  var transferLiquido=(r.outroG||0)-(impBaseModo()==='bruto'?0:taxaOperadorTransfer(r,iso));
   var rg=impRegime(); // v3.23: com IVA incluído, a SS e o IRS do transfer contam sem a parte do IVA
   var k=(rg&&tipo==='IRS')?coefIRS():1; // v3.23.1: art. 31.º CIRS
   if(rg&&rg.ivaIncl&&tipo!=='IVA'&&transferTemImposto(r,'IVA')&&ivaTransferCobrado())return Math.max(0,transferLiquido-Math.max(0,transferLiquido)*ivaFator())*k;
   return Math.max(0,transferLiquido)*k;
 }
+function impBaseExemplo(){
+  var d=rgDiaExemplo(); if(!d||!CFG.impostos.ativo)return '<div class="cf-sub" style="margin-top:8px">'+(d?'Liga os impostos para veres o exemplo.':'Regista um dia para veres aqui o exemplo com os teus números.')+'</div>';
+  var r=DB[d],ant=CFG.impostos.baseModo,res={};
+  try{ ['liquido','bruto'].forEach(function(m){ CFG.impostos.baseModo=m; res[m]=calcImpostos(r,d)||{ss:0,irs:0,iva:0,total:0,base:0,baseSS:0}; }); } finally { CFG.impostos.baseModo=ant; }
+  var L=res.liquido,B=res.bruto,lin=function(n,a,b){ return '<div class="rg-l"><span>'+n+'</span><span style="color:var(--sub)">'+moeda(a)+'</span><b>'+moeda(b)+'</b></div>'; };
+  return '<div class="cf-c" style="margin-top:10px"><div class="cf-h">&#128202; O teu dia '+d.split('-').reverse().slice(0,2).join('/')+' &middot; ganhos '+moeda(ganhos(r))+'</div>'+
+    '<div class="rg-l" style="font-size:11.5px;color:var(--sub)"><span></span><span>o que sobra</span><span>bruto</span></div>'+
+    lin('Base',L.baseSS,B.baseSS)+(L.usarSS||B.usarSS?lin('Segurança Social',L.ss,B.ss):'')+(L.usarIRS||B.usarIRS?lin('IRS',L.irs,B.irs):'')+(L.usarIVA||B.usarIVA?lin('IVA',L.iva,B.iva):'')+
+    '<div class="rg-l" style="border-bottom:none"><span><b>Pões de lado</b></span><span style="color:var(--sub)">'+moeda(L.total)+'</span><b>'+moeda(B.total)+'</b></div></div>';
+}
+function impBaseRender(){
+  var b=document.getElementById('impBaseBox'); if(!b)return; normalizarImpostosCfg(); var m=impBaseModo();
+  b.innerHTML='<div class="fld-lbl" style="margin-bottom:8px">Os impostos incidem sobre&hellip;</div>'+
+    cfOp(m==='liquido',"impBaseSet('liquido')",'O que sobra &middot; recomendado','Depois da taxa da frota, do aluguer e da energia descontada pela frota. A frota j&aacute; ret&eacute;m estes valores.')+
+    cfOp(m==='bruto',"impBaseSet('bruto')",'O bruto','O que recebes diretamente das apps (Uber e Bolt), antes da taxa da frota, do aluguer e da energia.')+
+    impBaseExemplo()+
+    '<div class="imp-dica" style="margin-top:8px">Vale para a SS, o IRS e o IVA, em todos os dias, tamb&eacute;m nos j&aacute; registados.</div>'+
+    '<div class="cf-aviso" style="margin:10px 0 12px">&#9878;&#65039; Escolhe como o teu contabilista faz as contas. A app s&oacute; aplica a regra que escolheres aos valores que registas.</div>';
+}
+function impBaseSet(m){ normalizarImpostosCfg(); CFG.impostos.baseModo=m==='bruto'?'bruto':'liquido'; trackEvent('impostos_base',{modo:CFG.impostos.baseModo}); salvarLocal(); impBaseRender(); rgResumoUI(); renderHoje(); renderSemana(); if(document.getElementById('pg-hist').classList.contains('on'))renderHist(); try{ var co=document.getElementById('pg-cofre'); if(co&&co.classList.contains('on'))cofreRender(); }catch(e){} toast(CFG.impostos.baseModo==='bruto'?'Impostos sobre o bruto':'Impostos sobre o que sobra','ok'); }
 function baseFiscalPorImposto(r,iso,tipo){ return baseFiscalSemTransfer(r,iso,tipo)+transferBaseFiscalPorImposto(r,tipo,iso); }
 function baseFiscalAplicada(r,iso,tipo){ return (CFG.impostos&&CFG.impostos.ativo?baseFiscalSemTransfer(r,iso,tipo):0)+transferBaseFiscalPorImposto(r,tipo,iso); }
 function baseFiscal(r,iso){ return baseFiscalAplicada(r,iso,'IRS'); }
@@ -2119,6 +2166,7 @@ function normalizarImpostosCfg(){
   if(typeof CFG.impostos.usarSS==='undefined')CFG.impostos.usarSS=true;
   if(typeof CFG.impostos.usarIRS==='undefined')CFG.impostos.usarIRS=true;
   if(typeof CFG.impostos.usarIVA==='undefined')CFG.impostos.usarIVA=true;
+  impBaseModo();
   return CFG.impostos;
 }
 function impostosSelecionadosLabel(){
@@ -2145,14 +2193,14 @@ function brutoPlataformaExtra(r){ var g=impRegime(); if(!g||g.modelo!=='operador
 // v3.23.1: regime simplificado (art. 31.º CIRS): com "o que faturo", só uma parte do que faturas paga IRS.
 // Habitual do motorista TVDE (código 1519 / transporte): 35%. Profissões da tabela do art. 151.º: 75%. Editável (PRO).
 var IRS_COEF_PADRAO=35;
-function coefIRSAtivo(){ var g=impRegime(); return !!(g&&g.base==='bruto'); }
+function coefIRSAtivo(){ var g=impRegime(); return !!(g&&impBaseModo()==='bruto'); }
 function coefIRSEhManual(){ var g=impRegime(); return !!(g&&g.coefModo==='manual'&&_impNum(g.coefManual)); }
 function coefIRSPct(){ return coefIRSEhManual()?impRegime().coefManual:IRS_COEF_PADRAO; }
 function coefIRS(){ return coefIRSAtivo()?coefIRSPct()/100:1; }
 function rgResumo(g){
   if(!g)return 'Não definido · as contas ficam como antes (sobre o que sobra, IVA por fora).';
   var iva=!CFG.impostos.usarIVA?'IVA isento':('IVA '+fmtPct(taxaIVAef())+'% '+(g.ivaIncl?'incluído':'por fora'));
-  return (g.modelo==='operador'?'Operador TVDE · comissão '+fmtPct(rgComissao(g))+'%':'Motorista com frota')+' · '+iva+' · SS e IRS sobre '+(g.base==='bruto'?'o que faturas (IRS só sobre '+fmtPct(coefIRSPct())+'%)':'o que sobra');
+  return (g.modelo==='operador'?'Operador TVDE · comissão '+fmtPct(rgComissao(g))+'%':'Motorista com frota')+' · '+iva+' · impostos sobre '+(impBaseModo()==='bruto'?'o que faturas (IRS só sobre '+fmtPct(coefIRSPct())+'%)':'o que sobra');
 }
 // ── janela ──
 var _rg=null;
@@ -2193,7 +2241,7 @@ function rgExemplo(){
 }
 function rgRender(){
   var w=_rg,p=w.passo,el=document.getElementById('rgCorpo');
-  var h='<div class="cf-dots">'+[1,2,3].map(function(i){ return '<i class="'+(i<=p?'on':'')+'"></i>'; }).join('')+'</div>';
+  var h='<div class="cf-dots">'+[1,2].map(function(i){ return '<i class="'+(i<=p?'on':'')+'"></i>'; }).join('')+'</div>';
   if(p===1){ h+='<div class="cf-q">Como trabalhas?</div><div class="cf-sub" style="margin-bottom:12px">Assim a app sabe que impostos são teus. Podes mudar quando quiseres.</div>'+
     cfOp(w.modelo==='frota',"rgSet('modelo','frota')",'Motorista com operador (frota)','Passo recibo/fatura à frota')+
     cfOp(w.modelo==='operador',"rgSet('modelo','operador')",'Sou o operador TVDE','Tenho licença e faturo as viagens')+
@@ -2209,11 +2257,8 @@ function rgRender(){
     (w.iva!=='isento'?'<div class="fld-lbl" style="margin-top:10px">Os valores que registas já incluem o IVA?</div><div class="seg"><label class="seg-opt"><input type="radio" name="rgIncl" '+(w.ivaIncl?'checked':'')+' onchange="rgSet(\'ivaIncl\',true)"> Sim, já incluem</label><label class="seg-opt"><input type="radio" name="rgIncl" '+(!w.ivaIncl?'checked':'')+' onchange="rgSet(\'ivaIncl\',false)"> Não, é sem IVA</label></div>'+
       (t>0?'<div class="cf-explica" style="margin-top:10px"><b>Como fica a conta (100 € registados, '+fmtPct(t)+'%)</b><br>• Já incluem: 100 × '+fmtPct(t)+' ÷ '+fmtPct(100+t)+' = <b>'+moeda(r2(v*t/(100+t)))+'</b><br>• Sem IVA: 100 × '+fmtPct(t)+'% = <b>'+moeda(r2(v*t/100))+'</b></div>':''):
       '<div class="cf-explica" style="margin-top:10px">Se passares os <b>15.000 €</b> num ano, deixas de estar isento no ano seguinte. Se passares os <b>18.750 €</b>, passas a cobrar IVA logo a partir da fatura que ultrapassa esse valor.</div>'); }
-  if(p===3){ h+='<div class="cf-q">Sobre que valor calculo a SS e o IRS?</div><div class="cf-sub" style="margin-bottom:12px">A Segurança Social olha para o que faturas, não para o que te sobra.</div>'+
-    cfOp(w.base==='bruto',"rgSet('base','bruto')",'O que faturo'+(w.ivaIncl&&w.iva!=='isento'?' (sem IVA)':''),'Como a Segurança Social calcula. O IRS conta só '+fmtPct(rgCoefRascunho())+'% (art. 31.º) · recomendado')+
-    cfOp(w.base==='liquido',"rgSet('base','liquido')",'O que sobra (depois do aluguer e da energia)','Como a app fazia até agora')+
-    rgExemplo(); }
-  var ult=p===3;
+  if(p===2){ h+='<div class="cf-explica" style="margin-top:10px">A base dos impostos (bruto ou o que sobra) escolhes em <b>Configurações › Impostos</b>, para todos os impostos. Agora: <b>'+(impBaseModo()==='bruto'?'o bruto':'o que sobra')+'</b>.</div>'+rgExemplo(); }
+  var ult=p===2;
   h+='<div class="cf-row" style="margin-top:14px">'+(p>1?'<button class="btn btn-outline" type="button" onclick="_rg.passo--;rgRender()">‹ Voltar</button>':'')+
     '<button class="btn btn-green" type="button" onclick="'+(ult?'rgGuardar()':'rgSeguinte()')+'">'+(ult?'Guardar ✓':'Seguinte →')+'</button></div>';
   if(CFG.impostos.regime)h+='<button type="button" class="cf-ver" onclick="rgRemover()">Voltar ao cálculo de antes</button>';
@@ -2227,9 +2272,9 @@ function rgSeguinte(){
   _rg.passo++; rgRender();
 }
 function rgDepois(){ salvarLocal(); try{ mostrarImpostosCfg(); }catch(e){} renderHoje(); renderSemana(); if(document.getElementById('pg-hist').classList.contains('on'))renderHist(); try{ var co=document.getElementById('pg-cofre'); if(co&&co.classList.contains('on'))cofreRender(); }catch(e){} rgResumoUI(); }
-function rgGuardar(){ normalizarImpostosCfg(); rgAplicarRascunho(); trackEvent('regime_guardar',{modelo:_rg.modelo,iva:_rg.iva,incl:!!_rg.ivaIncl,base:_rg.base}); fecharRegime(); rgDepois(); toast('Regime de impostos guardado','ok'); }
+function rgGuardar(){ if(_rg&&_rg.passo===2&&_rg.iva==='outra'){ var o=document.getElementById('rgIvaOutra'),x=o?lerPct(o.value):null; if(x===null||isNaN(x)||x<0||x>23){ toast('Escreve a taxa de IVA, de 0 a 23','er'); return; } _rg.ivaOutra=x; } normalizarImpostosCfg(); rgAplicarRascunho(); trackEvent('regime_guardar',{modelo:_rg.modelo,iva:_rg.iva,incl:!!_rg.ivaIncl,base:_rg.base}); fecharRegime(); rgDepois(); toast('Regime de impostos guardado','ok'); }
 function rgRemover(){ delete CFG.impostos.regime; trackEvent('regime_remover'); fecharRegime(); rgDepois(); toast('Voltaste ao cálculo de antes','ok'); }
-function rgResumoUI(){ try{ atualizarCoefUI(); }catch(e){} var e=document.getElementById('rgResumoCfg'); if(e)e.textContent=isPro()?rgResumo(impRegime()):'Escolhe como trabalhas, o teu IVA e a base da SS e do IRS.'; var n=document.getElementById('impNotaBase'); if(n){ var g=impRegime(); n.innerHTML=g?(g.base==='bruto'?'Calculado sobre o que faturas':'Calculado sobre o saldo operacional (o que sobra)')+'. Transfers s&oacute; entram nos impostos quando forem marcados como tribut&aacute;veis no pr&oacute;prio registo.':'Calculado sobre o saldo operacional. Transfers s&oacute; entram nos impostos quando forem marcados como tribut&aacute;veis no pr&oacute;prio registo.'; } }
+function rgResumoUI(){ try{ atualizarCoefUI(); }catch(e){} try{ impBaseRender(); }catch(e){} var e=document.getElementById('rgResumoCfg'); if(e)e.textContent=isPro()?rgResumo(impRegime()):'Escolhe como trabalhas e o teu IVA.'; var n=document.getElementById('impNotaBase'); if(n){ n.innerHTML=(impBaseModo()==='bruto'?'Calculado sobre o bruto (o que recebes das apps)':'Calculado sobre o que sobra (depois da taxa da frota, do aluguer e da energia da frota)')+'. Transfers s&oacute; entram nos impostos quando forem marcados como tribut&aacute;veis no pr&oacute;prio registo.'; } }
 
 function salvarCoefIRS(reescrever){
   var g=CFG.impostos&&CFG.impostos.regime; if(!g||!isPro())return;
@@ -5513,23 +5558,25 @@ trajetoIniciar();
 // ══ v3.26.0: Onboarding focado nos impostos + tutorial de 3 passos ══
 // As contas usam EXATAMENTE as regras da conta grátis da app (sem "Regime de impostos"):
 //  SS = 15% e IRS (taxa do escalão de calcEscalaoIRS) sobre o que sobra (bruto − operador − combustível − aluguer);
-//  IVA = 6% sobre o bruto depois da taxa do operador. O IRS usa o escalão do ano (semana × 52).
+//  IVA = 6% sobre a mesma base (v3.26.3: impostos só depois do aluguer, energia da frota e taxa do operador). O IRS usa o escalão do ano (semana × 52).
 var OB_KEY='fd_onb_v2',OB_PEND='fd_onb_pend',OB_TUT='fd_tut_v1';
 var OB_TIPICO={aluguer:280,energia:60,comida:50,op:6};
 var _ob=null;
 function obNovo(){ return {passo:1,bruto:null,exemplo:false,regime:'rv',tipo:(CFG.veiculo&&CFG.veiculo.tipo==='combustao')?'combustao':'eletrico',
-  aluguer:OB_TIPICO.aluguer,energia:OB_TIPICO.energia,comida:OB_TIPICO.comida,op:OB_TIPICO.op,outros:0,teu:{},verOutros:false}; }
+  recibo:'sim',reciboValor:null,aluguer:OB_TIPICO.aluguer,energia:OB_TIPICO.energia,comida:OB_TIPICO.comida,op:OB_TIPICO.op,outros:0,teu:{},verOutros:false}; }
 function obEur(v,dec){ var neg=v<0,n=Math.abs(v),d=dec===0?0:2,s=n.toFixed(d).split('.'),i=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (neg?'−':'')+'€'+i+(d?','+s[1]:''); }
 function obNum(t){ var s=String(t==null?'':t).trim().replace(/\s|€|%/g,''); if(s==='')return null; if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,''); s=s.replace(',','.'); if(!/^\d*\.?\d*$/.test(s))return NaN; var v=parseFloat(s); return isNaN(v)?NaN:v; }
 function obCalc(d){
   var B=Math.max(0,d.bruto||0),op=r2(B*Math.min(100,Math.max(0,d.op||0))/100),apos=r2(B-op);
   var A=Math.max(0,d.aluguer||0),E=Math.max(0,d.energia||0),F=Math.max(0,d.comida||0),O=Math.max(0,d.outros||0);
   var comb=d.tipo==='combustao';
-  var base=Math.max(0,r2(apos-(comb?E:0)-A));
-  var res={bruto:B,op:op,apos:apos,custos:r2(op+A+E+F+O),base:base,ss:0,irs:0,iva:0,total:0,taxaIRS:0,comImpostos:d.regime!=='empresa'};
+  var base=Math.max(0,r2(apos-(comb?E:0)-A)),baseIVA=base;
+  var rec=(d.regime==='rv'&&d.recibo==='nao'&&d.reciboValor>0)?r2(d.reciboValor):null;
+  if(rec!==null){ base=rec; baseIVA=rec; } // impostos sobre o valor dos recibos que o motorista indicou
+  var res={recibo:rec,bruto:B,op:op,apos:apos,custos:r2(op+A+E+F+O),base:base,ss:0,irs:0,iva:0,total:0,taxaIRS:0,comImpostos:d.regime!=='empresa'};
   if(res.comImpostos){
     res.taxaIRS=calcEscalaoIRS(r2(base*52));
-    res.ss=r2(base*IMP_PADRAO.SS/100); res.irs=r2(base*res.taxaIRS/100); res.iva=r2(apos*IMP_PADRAO.IVA/100);
+    res.ss=r2(base*IMP_PADRAO.SS/100); res.irs=r2(base*res.taxaIRS/100); res.iva=r2(baseIVA*IMP_PADRAO.IVA/100);
     res.total=r2(res.ss+res.irs+res.iva);
   }
   res.bolso=r2(B-res.custos-res.total);
@@ -5552,7 +5599,9 @@ function obVoltar(){ var ps=obPassos(),i=ps.indexOf(_ob.passo); if(i>0)obIr(ps[i
 function obSet(k,v){ _ob[k]=v; obGuardarRascunho(); obRender(); }
 function obBar(){ var ps=obPassos().filter(function(p){ return p>1; }),i=ps.indexOf(_ob.passo); return '<div class="ob-bar">'+ps.map(function(p,j){ return '<i class="'+(j<=i?'on':'')+'"></i>'; }).join('')+'</div>'; }
 function obAvisoContab(t){ return '<div class="ob-contab">⚖️ '+t+'</div>'; }
-function obInBruto(el){ var v=obNum(el.value); _ob.bruto=(v===null||isNaN(v))?null:v; _ob.exemplo=false; obGuardarRascunho(); var b=document.getElementById('obBtn2'); if(b)b.disabled=!(_ob.bruto>0); var x=document.getElementById('obEx'); if(x)x.style.display=_ob.bruto>0?'none':''; }
+function obInBruto(el){ var v=obNum(el.value); _ob.bruto=(v===null||isNaN(v))?null:v; _ob.exemplo=false; obGuardarRascunho(); var b=document.getElementById('obBtn2'); if(b)b.disabled=!obPasso2Ok(); var q=document.querySelector('.ob-rec-q'); if(q&&_ob.bruto>0)q.textContent='Os '+obEur(_ob.bruto,0)+' são o valor dos recibos que passas?'; var x=document.getElementById('obEx'); if(x)x.style.display=_ob.bruto>0?'none':''; }
+function obPasso2Ok(){ var w=_ob; if(!(w.bruto>0))return false; if(w.regime==='rv'&&w.recibo==='nao'&&!(w.reciboValor>0))return false; return true; }
+function obInRecibo(el){ var v=obNum(el.value); _ob.reciboValor=(v===null||isNaN(v))?null:v; obGuardarRascunho(); var b=document.getElementById('obBtn2'); if(b)b.disabled=!obPasso2Ok(); }
 function obUsarExemplo(){ _ob.bruto=1000; _ob.exemplo=true; obGuardarRascunho(); obRender(); }
 function obInCusto(k,el){ var v=obNum(el.value); if(v===null){ _ob[k]=0; } else if(isNaN(v)){ return; } else _ob[k]=k==='op'?Math.min(60,v):v; _ob.teu[k]=true; obGuardarRascunho();
   var t=document.getElementById('obTag_'+k); if(t){ t.className='ob-tag teu'; t.textContent='o teu valor'; }
@@ -5574,15 +5623,19 @@ function obRender(){
       '<div class="ob-links">'+(fbAuth&&!fbUser?'<button type="button" onclick="obJaTenhoConta()">Já tenho conta · Entrar</button>':'')+'<button type="button" onclick="obBrasil()">🇧🇷 Trabalho no Brasil</button></div></div>';
   }
   if(p===2){
-    var ok=w.bruto>0;
+    var ok=obPasso2Ok();
     h='<div class="ob-pad">'+obBar()+'<div class="ob-eu">✍️ Escreve o teu valor</div><div class="ob-h2">Quanto fazes numa semana normal?</div>'+
       '<p class="ob-p">Soma o bruto da Uber, da Bolt e dos transfers. Vês no resumo semanal das apps.</p>'+
       '<label class="ob-in"><span>€</span><input type="text" inputmode="decimal" autocomplete="off" id="obBruto" placeholder="o teu valor" value="'+(w.bruto>0?String(w.bruto).replace('.',','):'')+'" oninput="obInBruto(this)"></label>'+
-      (w.exemplo?'<div class="ob-nota" style="margin-top:6px">A usar o <b>exemplo</b> de €1.000. Escreve por cima para usares o teu.</div>':'<div class="ob-nota" id="obEx" style="margin-top:6px;'+(ok?'display:none':'')+'">Ainda não sabes? <button type="button" class="ob-lk" onclick="obUsarExemplo()">Usar um exemplo (€1.000)</button></div>')+
+      (w.exemplo?'<div class="ob-nota" style="margin-top:6px">A usar o <b>exemplo</b> de €1.000. Escreve por cima para usares o teu.</div>':'<div class="ob-nota" id="obEx" style="margin-top:6px;'+(w.bruto>0?'display:none':'')+'">Ainda não sabes? <button type="button" class="ob-lk" onclick="obUsarExemplo()">Usar um exemplo (€1.000)</button></div>')+
       '<div class="ob-q">Como passas os recibos? · escolhe 1</div>'+
       cfOp(w.regime==='rv',"obSet('regime','rv')",'Recibos verdes (trabalhador independente)','O mais comum em TVDE')+
       cfOp(w.regime==='empresa',"obSet('regime','empresa')",'Tenho empresa','Unipessoal ou Lda')+
       cfOp(w.regime==='naosei',"obSet('regime','naosei')",'Não sei','Usamos o mais comum (recibos verdes)')+
+      (w.regime==='rv'?'<div class="ob-rec"><div class="ob-rec-q">Os '+(w.bruto>0?obEur(w.bruto,0):'€ que escreveste')+' são o valor dos recibos que passas?</div>'+
+        '<div class="ob-chips" style="margin:8px 0 0"><button type="button" class="'+(w.recibo==='sim'?'on':'')+'" onclick="obSet(\'recibo\',\'sim\')">Sim</button><button type="button" class="'+(w.recibo==='nao'?'on':'')+'" onclick="obSet(\'recibo\',\'nao\')">Não</button></div>'+
+        (w.recibo==='nao'?'<div class="ob-q" style="margin-top:12px">Valor aproximado dos teus recibos por semana</div><label class="ob-in ob-in-s"><span>€</span><input type="text" inputmode="decimal" autocomplete="off" id="obRecibo" placeholder="ex.: 650" value="'+(w.reciboValor>0?String(w.reciboValor).replace('.',','):'')+'" oninput="obInRecibo(this)"></label><div class="ob-nota" style="margin-top:6px">Por exemplo, o valor que a frota te paga e pelo qual passas o recibo. Os impostos são calculados sobre este valor.</div>':'')+
+      '</div>':'')+
       obAvisoContab('Não tens a certeza do teu regime? Confirma com o teu contabilista. Podes mudá-lo depois em Configurações.')+
       '<div class="ob-row"><button type="button" class="ob-btn o" onclick="obVoltar()">‹</button><button type="button" class="ob-btn" id="obBtn2" '+(ok?'':'disabled')+' onclick="obIr(3)">Continuar</button></div></div>';
   }
@@ -5604,6 +5657,7 @@ function obRender(){
   if(p===4){
     var r=obCalc(w),n2=obTipicosRestantes();
     var origem=(w.exemplo?'Calculado com o <b>exemplo</b> de €1.000/semana':'Calculado com os <b>teus</b> '+obEur(w.bruto,0)+'/semana')+(n2?' · '+n2+(n2===1?' custo ainda é valor típico':' custos ainda são valores típicos'):'')+' · <button type="button" class="ob-lk" onclick="obIr('+(w.exemplo?2:3)+')">Corrigir</button>';
+    if(r.recibo!==null)origem+='<br>🧾 Impostos calculados sobre <b>'+obEur(r.recibo,0)+'</b> de recibos por semana (o teu valor)';
     h='<div class="ob-pad">'+obBar()+'<div class="ob-origem">📌 '+origem+'</div>';
     if(r.comImpostos){
       h+='<div class="ob-nota" style="font-size:13px">Com estes valores, este ano deves pagar entre</div>'+
@@ -5616,6 +5670,7 @@ function obRender(){
       '<div class="neg"><span>Custos (aluguer, energia, comida, operador'+(w.outros?', outros':'')+')</span><b>−'+obEur(r.custos)+'</b></div>'+
       (r.comImpostos?'<div class="neg"><span>Impostos a guardar</span><b>−'+obEur(r.total)+'</b></div><div class="det"><span>SS '+fmtPct(IMP_PADRAO.SS)+'% '+obEur(r.ss)+' · IRS '+fmtPct(r.taxaIRS)+'% '+obEur(r.irs)+' · IVA '+fmtPct(IMP_PADRAO.IVA)+'% '+obEur(r.iva)+'</span></div>':'')+
       '<div class="tot"><span>Levas para casa'+(r.comImpostos?'':' (antes de impostos)')+'</span><b class="'+(r.bolso<0?'neg':'')+'">'+obEur(r.bolso)+'</b></div></div>'+
+      (r.recibo!==null?'<div class="ob-contab">ℹ️ Aqui usámos o valor do recibo para perceberes a conta. Na app, os impostos são calculados sobre o que registas: o lucro depois da taxa do operador, do aluguer e da energia descontados pela frota.</div>':'')+
       obAvisoContab('Este cálculo é feito só com os dados que inseriste. O regime e as taxas devem ser confirmados com um contabilista.')+
       '<div class="ob-row"><button type="button" class="ob-btn o" onclick="obVoltar()">‹</button><button type="button" class="ob-btn g" onclick="obDoResultado()">Quero controlar isto</button></div></div>';
   }
