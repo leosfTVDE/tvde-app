@@ -261,6 +261,66 @@ body.on-hoje .savebar{display:flex}
 .nov-icon{font-size:40px;margin-bottom:10px}
 .nov-titulo{font-family:var(--fd-head);font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px}
 .nov-versao{font-size:12px;color:var(--cyan);font-weight:600}
+
+/* v3.26.0 onboarding + tutorial */
+.ob-ov{position:fixed;inset:0;z-index:900;background:var(--bg);display:none;overflow:hidden}
+.ob-ov.show{display:block}
+.ob-corpo{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;max-width:520px;margin:0 auto;padding-bottom:calc(var(--safe-bot) + 20px)}
+.ob-pad{padding:calc(var(--safe-top) + 16px) 20px 10px;position:relative}
+.ob-hero{background:linear-gradient(160deg,#0B1F3A,#163a63);color:#fff;padding:calc(var(--safe-top) + 34px) 24px 36px;margin-bottom:6px}
+.ob-hero+.ob-pad{padding-top:18px}
+.ob-logo{font-weight:800;font-size:14px;letter-spacing:.06em}.ob-logo span{color:#6FD39A}
+.ob-h1{font-family:var(--fd-head);font-size:31px;font-weight:700;line-height:1.15;margin-top:44px;text-wrap:balance}
+.ob-h2{font-family:var(--fd-head);font-size:24px;font-weight:700;line-height:1.2;margin:4px 0 8px;color:var(--navy);text-wrap:balance}
+.ob-p{font-size:14.5px;line-height:1.5;color:var(--sub);margin:0 0 14px}.ob-big{font-size:16px}
+.ob-nota{font-size:12px;color:var(--muted);line-height:1.45}
+.ob-dica{background:var(--gold-bg);border:1.5px solid var(--gold-bd);border-radius:14px;padding:12px 14px;font-size:14px;color:#7a5a12;margin:0 0 12px}
+.ob-contab{background:#EEF2F6;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#3E4A59;line-height:1.45;margin:12px 0 4px}
+.ob-btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:700 16px var(--fd-body,inherit);background:var(--navy);color:#fff;margin-top:16px;cursor:pointer}
+.ob-btn.g{background:var(--green)}.ob-btn.o{background:#fff;color:var(--navy);border:1.5px solid var(--border);width:56px;flex:none}
+.ob-btn:disabled{opacity:.35}
+.ob-row{display:flex;gap:10px;align-items:stretch}.ob-row .ob-btn{margin-top:16px}
+.ob-links{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px}
+.ob-links button,.ob-gratis{background:none;border:0;color:var(--sub);font-size:14px;font-weight:600;padding:10px;cursor:pointer}
+.ob-gratis{display:block;margin:6px auto 0}
+.ob-lk{background:none;border:0;padding:0;color:var(--green);font-weight:700;font-size:inherit;text-decoration:underline;cursor:pointer}
+.ob-bar{display:flex;gap:5px;margin:4px 46px 18px 0}.ob-bar i{flex:1;height:5px;border-radius:5px;background:#DCE2E8}.ob-bar i.on{background:var(--green)}
+.ob-eu{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.ob-in{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--green);border-radius:14px;padding:12px 16px;font-size:30px;font-weight:800;color:var(--navy)}
+.ob-in input{border:0;outline:0;width:100%;font:inherit;color:inherit;background:transparent;min-width:0}
+.ob-in input::placeholder{color:#B5BFCB;font-weight:600;font-size:22px}
+.ob-q{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.ob-chips{display:flex;gap:8px;margin-bottom:12px}.ob-chips button{flex:1;background:#fff;border:2px solid var(--border);border-radius:22px;padding:9px;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer}.ob-chips button.on{border-color:var(--green);background:var(--tint)}
+.ob-cus{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1.5px dashed #9FB0C3;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14.5px;color:var(--navy)}
+.ob-cus-n{display:flex;align-items:center;flex-wrap:wrap;gap:2px;min-width:0}
+.ob-cus-v{display:flex;align-items:center;font-weight:800;color:var(--green);white-space:nowrap}
+.ob-cus-v input{width:64px;border:0;border-bottom:1.5px solid var(--border);text-align:right;font:800 16px inherit;color:var(--navy);background:transparent;outline:0;padding:2px 2px;margin:0 3px}
+.ob-tag{font-size:10.5px;background:#EEF2F6;color:#5b6b80;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700}.ob-tag.teu{background:var(--tint);color:#1f6b43}
+.ob-add{display:block;width:100%;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:11px;font-size:14px;font-weight:600;color:var(--sub);text-align:left;margin-bottom:8px;cursor:pointer}
+.ob-legenda{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:4px}.ob-legenda .ob-tag{margin:0}
+.ob-origem{background:var(--gold-bg);border:1.5px solid var(--gold-bd);border-radius:12px;padding:9px 12px;font-size:12.5px;color:#7a5a12;margin-bottom:14px;line-height:1.45}
+.ob-ano{font-family:var(--fd-head);font-size:32px;font-weight:800;color:#C2362F;line-height:1.1}
+.ob-guarda{background:var(--navy);color:#A9B8CC;border-radius:18px;padding:16px;text-align:center;font-size:13px;margin-bottom:12px}
+.ob-guarda b{display:block;font-size:40px;color:#6FD39A;line-height:1.15;margin:2px 0}.ob-guarda small{font-size:16px}
+.ob-wf{background:#fff;border-radius:16px;padding:6px 14px;box-shadow:0 2px 8px rgba(11,31,58,.06)}
+.ob-wf>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.ob-wf b{white-space:nowrap}.ob-wf .neg{color:#C2362F}.ob-wf .det{font-size:11.5px;color:var(--muted);padding-top:0}
+.ob-wf .tot{border:0;font-weight:800;color:var(--navy)}.ob-wf .tot b{color:var(--green);font-size:17px}.ob-wf .tot b.neg{color:#C2362F}
+.ob-card{background:#fff;border-radius:16px;padding:14px;margin:6px 0 12px;box-shadow:0 2px 8px rgba(11,31,58,.06)}
+.ob-li{display:flex;gap:8px;font-size:14px;line-height:1.4;margin-bottom:9px;color:var(--navy)}.ob-card .ob-li{color:var(--green);font-weight:600}.ob-card .ob-li:last-child{margin-bottom:0}
+.ob-cofre{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:6px}.ob-cofre b{color:var(--gold)}
+.ob-x{position:absolute;top:calc(var(--safe-top) + 6px);right:12px;background:none;border:0;font-size:20px;color:var(--muted);padding:6px;cursor:pointer}
+.ob-planos{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.ob-plano{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:var(--navy)}
+.ob-plano.dest{border-color:var(--green);background:var(--tint)}.ob-plano b{font-size:16px;display:block}.ob-plano small{font-size:12px;color:var(--muted)}
+.ob-plano i{font-style:normal;background:var(--gold);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:800}
+.tut-ov{position:fixed;inset:0;z-index:690;display:none}.tut-ov.show{display:block}
+.tut-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 3px #6FD39A,0 0 0 9999px rgba(11,31,58,.62);transition:all .25s;pointer-events:none}
+.tut-tip{position:fixed;left:16px;right:16px;max-width:460px;margin:0 auto;background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);color:var(--navy)}
+.tut-tip b{font-size:15px}.tut-tip p{margin:6px 0 12px;font-size:13.5px;line-height:1.45;color:var(--sub)}
+.tut-nav{display:flex;justify-content:space-between;align-items:center}.tut-nav button{background:none;border:0;font-size:13px;color:var(--muted);padding:6px;cursor:pointer}
+.tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
+.cfg-tut{display:block;width:100%;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--navy);text-align:left;margin:0 0 12px;cursor:pointer}
 .nov-lista{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
 .nov-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--card);border-radius:11px;border:1px solid var(--border)}
 .nov-item-ic{font-size:20px;flex-shrink:0}
@@ -1016,6 +1076,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <!-- CONFIG -->
     <div class="pg" id="pg-cfg">
       <div class="stit">Configura&ccedil;&otilde;es</div>
+      <button type="button" class="cfg-tut" onclick="tutIniciar(true)">&#127891; Ver o tutorial da app outra vez</button>
 
       <div class="hist-acc cfg-acc" id="cfgPainel" style="display:none">
         <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgPainel');painelCarregar();tnFlagsRender()"><span>&#128202; Painel do dono</span><span class="hist-acc-arrow">&#8964;</span></button>
@@ -1270,7 +1331,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.25.1 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.26.0 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1408,9 +1469,23 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.25.1</div>
+      <div class="nov-versao">Finance Drive v3.26.0</div>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Nova apresenta&ccedil;&atilde;o para quem chega</strong>
+          <span>Quem instala a app passa a ver, em 1 minuto, quanto vai pagar de impostos e quanto guardar por semana, com os seus pr&oacute;prios valores. As contas s&atilde;o as mesmas da app.</span>
+        </div>
+      </div>
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Tutorial de 3 passos</strong>
+          <span>Mostra onde registar o dia, onde ver o saldo real e onde confirmar as taxas. Podes rev&ecirc;-lo em Configura&ccedil;&otilde;es &rsaquo; Ver o tutorial da app outra vez.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1537,6 +1612,10 @@ body.on-hoje .tn-dockbar{display:none!important}
   </div>
 </div>
 
+<!-- v3.26.0 onboarding (impostos) + tutorial -->
+<div class="ob-ov" id="obOverlay" role="dialog" aria-label="Apresentação do Finance Drive"><div class="ob-corpo" id="obCorpo"></div></div>
+<div class="tut-ov" id="tutOverlay"><div class="tut-hole" id="tutHole"></div><div class="tut-tip" id="tutTip"></div></div>
+
 <!-- Entrar / criar conta (v3.12) -->
 <div class="login-overlay" id="loginOverlay">
   <div class="login-box">
@@ -1569,7 +1648,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.25.1';
+var APP_VERSION='3.26.0';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3226,7 +3305,7 @@ function limpar(){
     trackEvent('apagar_todos_dados',{total_dias:Object.keys(DB).length}); clearData(); agendarSync(); toast('Registos apagados!','ok'); renderHoje(); renderSemana(); renderHist();
   });
 }
-function mostrarOnboarding(){ trackEvent('mostrar_onboarding'); document.getElementById('onboardOverlay').classList.add('show'); }
+function mostrarOnboarding(){ trackEvent('mostrar_onboarding'); obAbrir(1); }
 function fecharOnboarding(irConfig){ trackEvent('fechar_onboarding',{ir_config:!!irConfig}); document.getElementById('onboardOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); if(irConfig)navTo('cfg'); }
 function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); try{ var dsp=typeof tnDisponivel==='function'&&tnDisponivel(); document.querySelectorAll('#novidadesOverlay .nov-tn').forEach(function(e){ e.style.display=dsp?'':'none'; }); document.querySelectorAll('#novidadesOverlay .nov-sem-tn').forEach(function(e){ e.style.display=dsp?'none':''; }); }catch(e){} try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
 function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); }
@@ -3416,6 +3495,7 @@ function puxarNuvem(){
     }
     gravarMeta(meta);
     normalizarImpostosCfg();
+    try{ var _pd=perfil.exists?(perfil.data()||{}):{}; obAplicarPendente(!(perfil.exists&&typeof _pd.c==='string')&&!Object.keys(DB).length); }catch(e){ console.warn('onb:',e); }
     try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(DB)); localStorage.setItem(CFG_KEY,JSON.stringify(CFG)); }catch(e){}
     _aplicandoNuvem=false; _syncPronto=true; _ultimoPull=Date.now(); marcarSync();
     redesenharDepoisDaNuvem((CFG.veiculo&&CFG.veiculo.tipo)!==tipoAntes||CFG.pais!==paisAntes);
@@ -4413,8 +4493,8 @@ function proAbrirPeloLink(){
   // se for a primeira vez (apresentação da app no ecrã), abre o PRO logo a seguir a fechá-la
   var tentativas=0,t;
   setTimeout(function(){ t=setInterval(function(){
-    var ob=document.getElementById('onboardOverlay'),wn=document.getElementById('novidadesOverlay');
-    var ocupado=(ob&&ob.classList.contains('show'))||(wn&&wn.classList.contains('show'));
+    var ob=document.getElementById('onboardOverlay'),wn=document.getElementById('novidadesOverlay'),o2=document.getElementById('obOverlay');
+    var ocupado=(ob&&ob.classList.contains('show'))||(wn&&wn.classList.contains('show'))||(o2&&o2.classList.contains('show'));
     if(!ocupado||++tentativas>600){ clearInterval(t); abrirPro('link'); }
   },400); },900); // a apresentação da 1.ª vez aparece aos 600 ms
 }
@@ -5429,6 +5509,198 @@ iniciarNuvem();
 proVoltaDaStripe();
 proAbrirPeloLink();
 trajetoIniciar();
+
+// ══ v3.26.0: Onboarding focado nos impostos + tutorial de 3 passos ══
+// As contas usam EXATAMENTE as regras da conta grátis da app (sem "Regime de impostos"):
+//  SS = 15% e IRS (taxa do escalão de calcEscalaoIRS) sobre o que sobra (bruto − operador − combustível − aluguer);
+//  IVA = 6% sobre o bruto depois da taxa do operador. O IRS usa o escalão do ano (semana × 52).
+var OB_KEY='fd_onb_v2',OB_PEND='fd_onb_pend',OB_TUT='fd_tut_v1';
+var OB_TIPICO={aluguer:280,energia:60,comida:50,op:6};
+var _ob=null;
+function obNovo(){ return {passo:1,bruto:null,exemplo:false,regime:'rv',tipo:(CFG.veiculo&&CFG.veiculo.tipo==='combustao')?'combustao':'eletrico',
+  aluguer:OB_TIPICO.aluguer,energia:OB_TIPICO.energia,comida:OB_TIPICO.comida,op:OB_TIPICO.op,outros:0,teu:{},verOutros:false}; }
+function obEur(v,dec){ var neg=v<0,n=Math.abs(v),d=dec===0?0:2,s=n.toFixed(d).split('.'),i=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (neg?'−':'')+'€'+i+(d?','+s[1]:''); }
+function obNum(t){ var s=String(t==null?'':t).trim().replace(/\s|€|%/g,''); if(s==='')return null; if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,''); s=s.replace(',','.'); if(!/^\d*\.?\d*$/.test(s))return NaN; var v=parseFloat(s); return isNaN(v)?NaN:v; }
+function obCalc(d){
+  var B=Math.max(0,d.bruto||0),op=r2(B*Math.min(100,Math.max(0,d.op||0))/100),apos=r2(B-op);
+  var A=Math.max(0,d.aluguer||0),E=Math.max(0,d.energia||0),F=Math.max(0,d.comida||0),O=Math.max(0,d.outros||0);
+  var comb=d.tipo==='combustao';
+  var base=Math.max(0,r2(apos-(comb?E:0)-A));
+  var res={bruto:B,op:op,apos:apos,custos:r2(op+A+E+F+O),base:base,ss:0,irs:0,iva:0,total:0,taxaIRS:0,comImpostos:d.regime!=='empresa'};
+  if(res.comImpostos){
+    res.taxaIRS=calcEscalaoIRS(r2(base*52));
+    res.ss=r2(base*IMP_PADRAO.SS/100); res.irs=r2(base*res.taxaIRS/100); res.iva=r2(apos*IMP_PADRAO.IVA/100);
+    res.total=r2(res.ss+res.irs+res.iva);
+  }
+  res.bolso=r2(B-res.custos-res.total);
+  res.dia=r2(res.total/7);
+  res.ano=r2(res.total*52);
+  res.anoMin=Math.floor(res.ano*0.9/50)*50; res.anoMax=Math.ceil(res.ano*1.1/50)*50;
+  return res;
+}
+function obPassos(){ var p=[1,2,3,4]; if(fbAuth&&!fbUser)p.push(5); if(!isPro())p.push(6); return p; }
+function obAbrir(passo){
+  if(!_ob){ _ob=obNovo(); try{ var g=JSON.parse(localStorage.getItem(OB_KEY)||'null'); if(g&&typeof g==='object')Object.keys(g).forEach(function(k){ if(k in _ob)_ob[k]=g[k]; }); }catch(e){} }
+  _ob.passo=passo||1; obRender(); document.getElementById('obOverlay').classList.add('show');
+  trackEvent('onb_passo',{passo:_ob.passo});
+}
+function obGuardarRascunho(){ try{ var c={}; for(var k in _ob){ if(k!=='passo')c[k]=_ob[k]; } localStorage.setItem(OB_KEY,JSON.stringify(c)); }catch(e){} }
+function obFechar(){ document.getElementById('obOverlay').classList.remove('show'); try{ localStorage.setItem(VER_KEY,APP_VERSION); }catch(e){} }
+function obIr(p){ _ob.passo=p; obGuardarRascunho(); obRender(); trackEvent('onb_passo',{passo:p}); var c=document.getElementById('obCorpo'); if(c)c.scrollTop=0; }
+function obSeguinte(){ var ps=obPassos(),i=ps.indexOf(_ob.passo); if(i>=0&&i<ps.length-1)obIr(ps[i+1]); else obTerminar(); }
+function obVoltar(){ var ps=obPassos(),i=ps.indexOf(_ob.passo); if(i>0)obIr(ps[i-1]); }
+function obSet(k,v){ _ob[k]=v; obGuardarRascunho(); obRender(); }
+function obBar(){ var ps=obPassos().filter(function(p){ return p>1; }),i=ps.indexOf(_ob.passo); return '<div class="ob-bar">'+ps.map(function(p,j){ return '<i class="'+(j<=i?'on':'')+'"></i>'; }).join('')+'</div>'; }
+function obAvisoContab(t){ return '<div class="ob-contab">⚖️ '+t+'</div>'; }
+function obInBruto(el){ var v=obNum(el.value); _ob.bruto=(v===null||isNaN(v))?null:v; _ob.exemplo=false; obGuardarRascunho(); var b=document.getElementById('obBtn2'); if(b)b.disabled=!(_ob.bruto>0); var x=document.getElementById('obEx'); if(x)x.style.display=_ob.bruto>0?'none':''; }
+function obUsarExemplo(){ _ob.bruto=1000; _ob.exemplo=true; obGuardarRascunho(); obRender(); }
+function obInCusto(k,el){ var v=obNum(el.value); if(v===null){ _ob[k]=0; } else if(isNaN(v)){ return; } else _ob[k]=k==='op'?Math.min(60,v):v; _ob.teu[k]=true; obGuardarRascunho();
+  var t=document.getElementById('obTag_'+k); if(t){ t.className='ob-tag teu'; t.textContent='o teu valor'; }
+  var o=document.getElementById('obOpEur'); if(o&&k==='op')o.textContent='≈ '+obEur(r2((_ob.bruto||0)*_ob.op/100))+'/sem.'; }
+function obTipicosRestantes(){ return ['aluguer','energia','comida','op'].filter(function(k){ return !_ob.teu[k]; }).length; }
+function obCustoLinha(k,ic,nome,suf){
+  var teu=!!_ob.teu[k],v=_ob[k];
+  return '<label class="ob-cus"><span class="ob-cus-n">'+ic+' '+nome+'<span class="ob-tag'+(teu?' teu':'')+'" id="obTag_'+k+'">'+(teu?'o teu valor':'típico')+'</span></span>'+
+    '<span class="ob-cus-v">'+(suf==='%'?'':'€')+'<input type="text" inputmode="decimal" autocomplete="off" value="'+String(v).replace('.',',')+'" oninput="obInCusto(\''+k+'\',this)" onfocus="this.select()">'+(suf||'')+' ✎</span></label>';
+}
+function obRender(){
+  var w=_ob,p=w.passo,h='',el=document.getElementById('obCorpo'); if(!el)return;
+  if(p===1){
+    h='<div class="ob-hero"><div class="ob-logo">FINANCE <span>DRIVE</span></div><div class="ob-h1">Quanto vais pagar de impostos este ano?</div></div>'+
+      '<div class="ob-pad"><p class="ob-p ob-big">Muitos motoristas só descobrem quando chega a conta da Segurança Social, do IVA ou do IRS. E aí o dinheiro já foi gasto.</p>'+
+      '<div class="ob-dica">⏱ Em 1 minuto vês quanto guardar por semana e quanto levas mesmo para casa.</div>'+
+      '<p class="ob-nota">Feito por um motorista TVDE em Lisboa. App em desenvolvimento: não substitui o contabilista e só calcula certo com os teus dados.</p>'+
+      '<button type="button" class="ob-btn g" onclick="obIr(2)">Calcular os meus impostos</button>'+
+      '<div class="ob-links">'+(fbAuth&&!fbUser?'<button type="button" onclick="obJaTenhoConta()">Já tenho conta · Entrar</button>':'')+'<button type="button" onclick="obBrasil()">🇧🇷 Trabalho no Brasil</button></div></div>';
+  }
+  if(p===2){
+    var ok=w.bruto>0;
+    h='<div class="ob-pad">'+obBar()+'<div class="ob-eu">✍️ Escreve o teu valor</div><div class="ob-h2">Quanto fazes numa semana normal?</div>'+
+      '<p class="ob-p">Soma o bruto da Uber, da Bolt e dos transfers. Vês no resumo semanal das apps.</p>'+
+      '<label class="ob-in"><span>€</span><input type="text" inputmode="decimal" autocomplete="off" id="obBruto" placeholder="o teu valor" value="'+(w.bruto>0?String(w.bruto).replace('.',','):'')+'" oninput="obInBruto(this)"></label>'+
+      (w.exemplo?'<div class="ob-nota" style="margin-top:6px">A usar o <b>exemplo</b> de €1.000. Escreve por cima para usares o teu.</div>':'<div class="ob-nota" id="obEx" style="margin-top:6px;'+(ok?'display:none':'')+'">Ainda não sabes? <button type="button" class="ob-lk" onclick="obUsarExemplo()">Usar um exemplo (€1.000)</button></div>')+
+      '<div class="ob-q">Como passas os recibos? · escolhe 1</div>'+
+      cfOp(w.regime==='rv',"obSet('regime','rv')",'Recibos verdes (trabalhador independente)','O mais comum em TVDE')+
+      cfOp(w.regime==='empresa',"obSet('regime','empresa')",'Tenho empresa','Unipessoal ou Lda')+
+      cfOp(w.regime==='naosei',"obSet('regime','naosei')",'Não sei','Usamos o mais comum (recibos verdes)')+
+      obAvisoContab('Não tens a certeza do teu regime? Confirma com o teu contabilista. Podes mudá-lo depois em Configurações.')+
+      '<div class="ob-row"><button type="button" class="ob-btn o" onclick="obVoltar()">‹</button><button type="button" class="ob-btn" id="obBtn2" '+(ok?'':'disabled')+' onclick="obIr(3)">Continuar</button></div></div>';
+  }
+  if(p===3){
+    var n=obTipicosRestantes();
+    h='<div class="ob-pad">'+obBar()+'<div class="ob-eu">✍️ Confirma os teus custos</div><div class="ob-h2">E quanto te custa essa semana?</div>'+
+      '<p class="ob-p">Já pusemos valores típicos. <b>Toca em cada um e põe o teu.</b></p>'+
+      '<div class="ob-q">O teu carro</div><div class="ob-chips"><button type="button" class="'+(w.tipo==='eletrico'?'on':'')+'" onclick="obSet(\'tipo\',\'eletrico\')">⚡ Elétrico</button><button type="button" class="'+(w.tipo==='combustao'?'on':'')+'" onclick="obSet(\'tipo\',\'combustao\')">⛽ Combustão</button></div>'+
+      obCustoLinha('aluguer','🚗','Aluguer do carro','')+
+      obCustoLinha('energia',w.tipo==='combustao'?'⛽':'⚡',w.tipo==='combustao'?'Combustível':'Carregamentos','')+
+      obCustoLinha('comida','🥪','Alimentação','')+
+      obCustoLinha('op','🏢','Taxa do operador','%')+
+      '<div class="ob-nota" id="obOpEur" style="text-align:right;margin:-4px 2px 8px">≈ '+obEur(r2((w.bruto||0)*w.op/100))+'/sem.</div>'+
+      (w.verOutros?'<label class="ob-cus"><span class="ob-cus-n">➕ Outros gastos<span class="ob-tag teu">o teu valor</span></span><span class="ob-cus-v">€<input type="text" inputmode="decimal" autocomplete="off" value="'+(w.outros?String(w.outros).replace('.',','):'')+'" placeholder="0" oninput="var v=obNum(this.value);if(v===null)v=0;if(!isNaN(v)){_ob.outros=v;obGuardarRascunho();}"> ✎</span></label>':
+        '<button type="button" class="ob-add" onclick="obSet(\'verOutros\',true)">➕ Outro gasto (portagens, lavagens…)</button>')+
+      '<div class="ob-legenda"><span class="ob-tag">típico</span> = ainda não mudaste, é um valor de exemplo · <span class="ob-tag teu">o teu valor</span> = escrito por ti</div>'+
+      '<div class="ob-row"><button type="button" class="ob-btn o" onclick="obVoltar()">‹</button><button type="button" class="ob-btn" onclick="obIr(4)">Ver quanto vou pagar</button></div></div>';
+  }
+  if(p===4){
+    var r=obCalc(w),n2=obTipicosRestantes();
+    var origem=(w.exemplo?'Calculado com o <b>exemplo</b> de €1.000/semana':'Calculado com os <b>teus</b> '+obEur(w.bruto,0)+'/semana')+(n2?' · '+n2+(n2===1?' custo ainda é valor típico':' custos ainda são valores típicos'):'')+' · <button type="button" class="ob-lk" onclick="obIr('+(w.exemplo?2:3)+')">Corrigir</button>';
+    h='<div class="ob-pad">'+obBar()+'<div class="ob-origem">📌 '+origem+'</div>';
+    if(r.comImpostos){
+      h+='<div class="ob-nota" style="font-size:13px">Com estes valores, este ano deves pagar entre</div>'+
+        '<div class="ob-ano">'+obEur(r.anoMin,0)+' e '+obEur(r.anoMax,0)+'</div><div class="ob-nota" style="margin-bottom:12px">de impostos (SS + IRS + IVA) · estimativa se trabalhares assim o ano todo</div>'+
+        '<div class="ob-guarda"><div>Para não seres apanhado de surpresa, guarda</div><b>'+obEur(r.total)+'<small> /semana</small></b><div>cerca de '+obEur(r.dia)+' por dia</div></div>';
+    } else {
+      h+='<div class="ob-h2" style="font-size:21px">Com empresa, os impostos são outros</div><p class="ob-p">Numa Unipessoal ou Lda paga-se IRC e as contas são diferentes. O Finance Drive calcula para recibos verdes, por isso aqui não estimamos os teus impostos.</p>';
+    }
+    h+='<div class="ob-wf"><div><span>Bruto da semana</span><b>'+obEur(r.bruto)+'</b></div>'+
+      '<div class="neg"><span>Custos (aluguer, energia, comida, operador'+(w.outros?', outros':'')+')</span><b>−'+obEur(r.custos)+'</b></div>'+
+      (r.comImpostos?'<div class="neg"><span>Impostos a guardar</span><b>−'+obEur(r.total)+'</b></div><div class="det"><span>SS '+fmtPct(IMP_PADRAO.SS)+'% '+obEur(r.ss)+' · IRS '+fmtPct(r.taxaIRS)+'% '+obEur(r.irs)+' · IVA '+fmtPct(IMP_PADRAO.IVA)+'% '+obEur(r.iva)+'</span></div>':'')+
+      '<div class="tot"><span>Levas para casa'+(r.comImpostos?'':' (antes de impostos)')+'</span><b class="'+(r.bolso<0?'neg':'')+'">'+obEur(r.bolso)+'</b></div></div>'+
+      obAvisoContab('Este cálculo é feito só com os dados que inseriste. O regime e as taxas devem ser confirmados com um contabilista.')+
+      '<div class="ob-row"><button type="button" class="ob-btn o" onclick="obVoltar()">‹</button><button type="button" class="ob-btn g" onclick="obDoResultado()">Quero controlar isto</button></div></div>';
+  }
+  if(p===5){
+    h='<div class="ob-pad">'+obBar()+'<div class="ob-h2">Guarda o teu cálculo</div><p class="ob-p">Cria a conta grátis e o Finance Drive passa a atualizar os teus impostos a cada dia que registas. Mudas de telemóvel e não perdes nada.</p>'+
+      '<div class="ob-card"><div class="ob-li">✓ Os teus dados só tu os vês</div><div class="ob-li">✓ Grátis para começar, sem cartão</div><div class="ob-li">✓ Apagas a conta quando quiseres</div></div>'+
+      '<button type="button" class="ob-btn" onclick="obConta(\'criar\')">Criar conta grátis</button>'+
+      '<div class="ob-links"><button type="button" onclick="obConta(\'entrar\')">Já tenho conta · Entrar</button><button type="button" onclick="obSemConta()">Continuar sem conta (só neste telemóvel)</button></div></div>';
+  }
+  if(p===6){
+    var r6=obCalc(w),trimestre=r2(r6.total*13);
+    h='<div class="ob-pad">'+obBar()+'<button type="button" class="ob-x" onclick="obGratis()" aria-label="Fechar">✕</button><div class="ob-h2">Chega ao prazo com o dinheiro guardado</div>'+
+      (r6.comImpostos&&r6.total>0?'<div class="ob-card"><div class="ob-cofre"><span>🏦 Cofre dos impostos</span><b>'+obEur(r6.total)+' por semana</b></div><div class="ob-nota">Num trimestre são cerca de '+obEur(trimestre,0)+'. O Cofre diz-te quanto já guardaste e avisa antes de cada prazo.</div></div>':'')+
+      '<div class="ob-li">✓ <span><b>Quanto guardar por dia</b> e quanto já guardaste</span></div>'+
+      '<div class="ob-li">✓ <span>Datas de <b>SS, IVA e IRS</b> com aviso e calendário</span></div>'+
+      '<div class="ob-li">✓ <span>Impostos da <b>semana, mês e ano</b> e relatório para o contabilista</span></div>'+
+      (fbUser?'<div class="ob-planos"><button type="button" class="ob-plano dest" onclick="obComprar(\'anual\')"><span><b>Anual · '+PRECOS_PRO.anual+'</b><small>€2,50/mês · poupas 37%</small></span><i>MELHOR</i></button>'+
+        '<button type="button" class="ob-plano" onclick="obComprar(\'mensal\')"><span><b>Mensal · '+PRECOS_PRO.mensal+'</b><small>cancelas quando quiseres</small></span></button></div><p class="ob-nota">Pagamento seguro pela Stripe. O PRO fica ativo logo a seguir.</p>':
+        '<div class="ob-nota" style="margin-top:12px">Para ativar o PRO precisas de uma conta (grátis).</div><button type="button" class="ob-btn" onclick="obFechar();proIrParaConta()">Criar conta para ativar o PRO</button>')+
+      '<button type="button" class="ob-gratis" onclick="obGratis()">Continuar com a versão grátis</button></div>';
+  }
+  el.innerHTML=h;
+  if(p===2){ var ib=document.getElementById('obBruto'); if(ib&&!(w.bruto>0))setTimeout(function(){ try{ ib.focus(); }catch(e){} },350); }
+}
+// ── ligar o resultado à app ──
+function obDoResultado(){ trackEvent('onb_resultado',{regime:_ob.regime,exemplo:!!_ob.exemplo}); try{ localStorage.setItem(OB_PEND,'1'); }catch(e){} if(!fbAuth||(fbUser&&!Object.keys(DB).length))obAplicar(); else if(fbUser){ try{ localStorage.removeItem(OB_PEND); }catch(e){} } obSeguinte(); }
+function obAplicar(){
+  var g=null; try{ g=JSON.parse(localStorage.getItem(OB_KEY)||'null'); }catch(e){} if(!g)g=_ob; if(!g)return false;
+  CFG.pais='PT'; CFG.moeda='EUR';
+  CFG.aluguel=Math.max(0,+g.aluguer||0);
+  CFG.taxaOperador=Math.min(100,Math.max(0,+g.op||0)); CFG.taxaOperadorModo='bruto';
+  if(!CFG.veiculo)CFG.veiculo={modelo:'',ano:'',tipo:'eletrico'};
+  CFG.veiculo.tipo=g.tipo==='combustao'?'combustao':'eletrico';
+  normalizarImpostosCfg(); CFG.impostos.ativo=g.regime!=='empresa';
+  try{ localStorage.removeItem(OB_PEND); }catch(e){}
+  salvarLocal(); trackEvent('onb_aplicado',{regime:g.regime});
+  try{ renderEnergiaSection(); renderMEnergiaSection(); }catch(e){}
+  try{ renderHeader(); renderHoje(); }catch(e){}
+  return true;
+}
+// chamado depois de puxar a nuvem: só aplica numa conta nova (sem configuração guardada na nuvem)
+function obAplicarPendente(contaNova){
+  var pend=null; try{ pend=localStorage.getItem(OB_PEND); }catch(e){}
+  if(pend!=='1')return;
+  if(!contaNova){ try{ localStorage.removeItem(OB_PEND); }catch(e){} return; }
+  obAplicar();
+  if(_ob&&_ob.esperaConta){ _ob.esperaConta=false; setTimeout(function(){ if(!isPro())obAbrir(6); else obTerminar(); },500); }
+}
+function obConta(modo){ if(_ob)_ob.esperaConta=true; obFechar(); _lgModo=modo==='criar'?'criar':'entrar'; mostrarLogin(); trackEvent('onb_conta',{modo:modo}); }
+function obSemConta(){ continuarSemConta(); obAplicar(); trackEvent('onb_sem_conta',{}); obSeguinte(); }
+function obJaTenhoConta(){ obFechar(); _lgModo='entrar'; mostrarLogin(); trackEvent('onb_ja_tenho_conta',{}); }
+function obBrasil(){ obFechar(); trackEvent('onb_brasil',{}); navTo('cfg'); }
+function obComprar(t){ trackEvent('onb_comprar',{plano:t}); try{ localStorage.setItem(OB_TUT+'_depois','1'); }catch(e){} comprarPro(t); }
+function obGratis(){ trackEvent('onb_gratis',{}); obTerminar(); }
+function obTerminar(){ obFechar(); navTo('hoje'); setTimeout(tutIniciar,500); }
+
+// ══ Tutorial (3 balões no ecrã Hoje) ══
+var TUT_PASSOS=[
+  {alvo:function(){ var u=document.getElementById('iUber'); return u&&u.closest('.card'); },t:'1 · No fim de cada turno, regista aqui',x:'Põe o bruto da Uber e da Bolt e, mais abaixo, os gastos do dia. Depois toca em <b>Guardar dia</b>. Leva 20 segundos.'},
+  {alvo:function(){ return document.getElementById('kpiGrid'); },t:'2 · Isto é o que é mesmo teu',x:'O saldo real do dia já desconta o aluguer, os gastos e os impostos (por isso, sem registo, começa negativo: o aluguer do dia já conta). No <b>Resumo do dia</b> vês quanto separar para a SS, o IRS e o IVA.'},
+  {alvo:function(){ return document.getElementById('nb-cfg'); },t:'3 · Confirma as taxas com o teu contabilista',x:'Em <b>Configurações › Impostos</b> estão a SS, o IRS e o IVA. O que vem em “automático” é o habitual em TVDE, mas cada caso é um caso.'}
+];
+var _tut=-1;
+function tutIniciar(forcar){
+  if(!forcar){ try{ if(localStorage.getItem(OB_TUT)==='1')return; }catch(e){} }
+  if(!document.getElementById('pg-hoje').classList.contains('on'))navTo('hoje');
+  _tut=0; trackEvent('tutorial_inicio',{}); tutMostrar();
+}
+function tutMostrar(){
+  var o=document.getElementById('tutOverlay'),p=TUT_PASSOS[_tut],el=p&&p.alvo(); if(!o)return;
+  if(!p||!el){ tutFim(); return; }
+  if(el.id!=='nb-cfg'){ var mc=document.getElementById('mainContent'); if(mc){ var top=el.getBoundingClientRect().top-mc.getBoundingClientRect().top+mc.scrollTop-90; mc.scrollTop=Math.max(0,top); } }
+  o.classList.add('show');
+  setTimeout(function(){
+    var b=el.getBoundingClientRect(),hole=document.getElementById('tutHole'),tip=document.getElementById('tutTip'),pad=6,vh=window.innerHeight;
+    hole.style.left=(b.left-pad)+'px'; hole.style.top=(b.top-pad)+'px'; hole.style.width=(b.width+pad*2)+'px'; hole.style.height=(b.height+pad*2)+'px';
+    tip.innerHTML='<b>'+p.t+'</b><p>'+p.x+'</p><div class="tut-nav"><button type="button" onclick="tutFim()">'+(_tut<TUT_PASSOS.length-1?'Saltar':'Ver mais tarde')+'</button><button type="button" class="on" onclick="tutSeguinte()">'+(_tut<TUT_PASSOS.length-1?'Seguinte · '+(_tut+1)+'/'+TUT_PASSOS.length:'Começar ✓')+'</button></div>';
+    var baixo=b.bottom+12,th=tip.offsetHeight||170;
+    if(baixo+th<vh-10){ tip.style.top=baixo+'px'; tip.style.bottom=''; } else { tip.style.top=Math.max(10,b.top-th-12)+'px'; tip.style.bottom=''; }
+  },80);
+}
+function tutSeguinte(){ _tut++; if(_tut>=TUT_PASSOS.length){ tutFim(true); return; } tutMostrar(); }
+function tutFim(acabou){ var o=document.getElementById('tutOverlay'); if(o)o.classList.remove('show'); try{ localStorage.setItem(OB_TUT,'1'); }catch(e){} trackEvent('tutorial_fim',{completo:!!acabou,passo:_tut}); _tut=-1; var mc=document.getElementById('mainContent'); if(mc)mc.scrollTop=0; }
+window.addEventListener('resize',function(){ if(_tut>=0)tutMostrar(); });
+
 </script>
 </body>
 </html>
