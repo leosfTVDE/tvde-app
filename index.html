@@ -1365,7 +1365,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.0 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.1 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1503,7 +1503,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.0</div>
+      <div class="nov-versao">Finance Drive v3.29.1</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1511,6 +1511,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>Lembretes: avisos mais claros</strong>
+          <span>Se a ativa&ccedil;&atilde;o do lembrete falhar, a app diz agora em que passo falhou e o que fazer, em vez de uma mensagem gen&eacute;rica.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1716,7 +1723,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.0';
+var APP_VERSION='3.29.1';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -5834,7 +5841,7 @@ window.addEventListener('resize',function(){ if(_tut>=0)tutMostrar(); });
 
 // ══ v3.29.0: Lembretes (notificações push, mesmo com a app fechada) ══
 var LEMB_URL='https://fd-lembretes.leonardospinasse.workers.dev',LEMB_KEY='fd_lembrete',_lembEstTimer=null,_lembTnTimer=null,_lembPrefTimer=null;
-function lembLer(){ var d={ativo:false,hora:'21:00',dias:[1,2,3,4,5,6],folgas:true,soNao:true,turno:true,dispensado:false,convite:false,endpoint:''};
+function lembLer(){ var d={ativo:false,hora:'21:00',dias:[1,2,3,4,5,6],folgas:true,soNao:true,turno:true,dispensado:false,convite:false,endpoint:'',ultimoErro:null};
   try{ var o=JSON.parse(localStorage.getItem(LEMB_KEY)||'{}'); if(o&&typeof o==='object')Object.keys(d).forEach(function(k){ if(k in o)d[k]=o[k]; }); }catch(e){} return d; }
 function lembGravar(L){ try{ localStorage.setItem(LEMB_KEY,JSON.stringify(L)); }catch(e){} }
 function lembSuporte(){ return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window; }
@@ -5850,29 +5857,47 @@ function lembApi(path,body){
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e=new Error(j.erro||'erro'); e.status=r.status; throw e; } return j; }); });
 }
 function lembSubAtual(){ if(!lembSuporte())return Promise.resolve(null); return navigator.serviceWorker.getRegistration('/').then(function(r){ return r?r.pushManager.getSubscription():null; }).catch(function(){ return null; }); }
-function lembRegistarSW(){ if(!('serviceWorker' in navigator)||location.protocol!=='https:')return Promise.resolve(null); return navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){ return null; }); }
+function lembRegistarSW(){ if(!('serviceWorker' in navigator))return Promise.resolve(null); return navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(function(r){ return r||null; }).catch(function(){ return null; }); }
 function lembAtivar(origem){
   var L=lembLer();
   if(lembIOS()&&!lembInstalada()){ lembMostrarIOS(); return; }
   if(!lembSuporte()){ toast('Este navegador não permite avisos. No Android usa o Chrome; no iPhone instala a app no ecrã principal.','er'); return; }
   if(!fbUser){ toast('Para receber lembretes entra primeiro na tua conta. Depois volta a tocar em Ativar.','er'); try{ fecharLembConvite(); mostrarLogin(); }catch(e){} return; }
+  // v3.29.1: cada passo tem o seu nome, para o aviso dizer exatamente onde falhou
+  var passo='permissao';
+  function falha(p,e){ var x=e instanceof Error?e:new Error(String(e)); x.passo=p; return x; }
   Notification.requestPermission().then(function(perm){
     if(perm!=='granted'){ toast('Os avisos estão bloqueados. Permite as notificações do Finance Drive nas definições do telemóvel.','er'); throw 0; }
-    return lembRegistarSW().then(function(){ return navigator.serviceWorker.ready; });
+    passo='sw';
+    return lembRegistarSW().then(function(r){
+      if(!r)throw falha('sw','registo');
+      return Promise.race([navigator.serviceWorker.ready,new Promise(function(_,rej){ setTimeout(function(){ rej(falha('sw','tempo')); },10000); })]);
+    });
   }).then(function(reg){
-    return fetch(LEMB_URL+'/vapid').then(function(r){ return r.json(); }).then(function(v){
+    passo='chave';
+    return fetch(LEMB_URL+'/vapid').then(function(r){ if(!r.ok)throw falha('chave','http '+r.status); return r.json(); }).then(function(v){
+      if(!v||!v.chave)throw falha('chave','sem chave');
+      passo='subscrever';
       return reg.pushManager.getSubscription().then(function(s){ return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:lembChave(v.chave)}); });
     });
   }).then(function(sub){
+    passo='servidor';
     L.ativo=true; L.endpoint=sub.endpoint; lembGravar(L);
     return lembApi('/inscrever',{sub:sub.toJSON(),prefs:lembPrefs(L)});
   }).then(function(){
-    toast('🔔 Lembrete ativo: aviso às '+L.hora,'ok'); trackEvent('lembrete_ativado',{origem:origem||''});
+    L.ultimoErro=null; lembGravar(L); toast('🔔 Lembrete ativo: aviso às '+L.hora,'ok'); trackEvent('lembrete_ativado',{origem:origem||''});
     fecharLembConvite(); lembEstado(true); lembTurnoEnviar(true); lembRender();
   }).catch(function(e){
     if(e===0){ lembRender(); return; }
-    var L2=lembLer(); L2.ativo=false; lembGravar(L2); lembRender();
-    toast(e&&e.status===429?'Já tens 5 telemóveis com avisos. Desliga num deles primeiro.':'Não foi possível ativar agora. Confirma a internet e tenta de novo.','er');
+    var p=(e&&e.passo)||passo,det=String(e&&(e.message||e.name)||'').slice(0,60);
+    var L2=lembLer(); L2.ativo=false; L2.ultimoErro={passo:p,det:det,em:Date.now()}; lembGravar(L2); lembRender();
+    var msg={
+      sw:'Falta o ficheiro dos avisos (sw.js) no site. Atualiza a app e tenta de novo.',
+      chave:'O serviço de lembretes não respondeu (sem chave). Tenta de novo daqui a pouco.',
+      subscrever:'Este navegador recusou os avisos. No Chrome, confirma as notificações do site; no Brave, liga «Usar os serviços Google para mensagens push».',
+      servidor:(e&&e.status===401)?'A tua sessão expirou. Sai e volta a entrar na conta e tenta de novo.':(e&&e.status===429)?'Já tens 5 telemóveis com avisos. Desliga num deles primeiro.':'O serviço de lembretes não aceitou o pedido. Tenta de novo daqui a pouco.'
+    }[p]||'Não foi possível ativar agora. Tenta de novo.';
+    toast(msg+' (código: '+p+')','er'); trackEvent('lembrete_erro',{passo:p,det:det});
   });
 }
 function lembDesativar(){
@@ -5943,6 +5968,7 @@ function lembEstadoTxt(L){
   if(!lembSuporte())return '⚠️ Este navegador não permite avisos. No Android usa o Chrome.';
   try{ if(Notification.permission==='denied')return '⚠️ Avisos bloqueados nas definições do telemóvel para o Finance Drive.'; }catch(e){}
   if(!fbUser)return 'Precisas de ter sessão iniciada na tua conta para receber avisos.';
+  if(L.ultimoErro&&L.ultimoErro.passo)return 'Desligado. Última tentativa falhou no passo «'+escHtml(L.ultimoErro.passo)+'» ('+escHtml(L.ultimoErro.det||'')+').';
   return 'Desligado neste telemóvel.';
 }
 function lembRender(){
