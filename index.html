@@ -322,6 +322,27 @@ body.on-hoje .savebar{display:flex}
 .tut-bar{height:4px;border-radius:4px;background:rgba(127,127,127,.25);margin:-2px 0 10px;overflow:hidden}.tut-bar i{display:block;height:100%;background:var(--green);border-radius:4px}
 .tut-nav{display:flex;justify-content:space-between;align-items:center}.tut-nav button{background:none;border:0;font-size:13px;color:var(--muted);padding:6px;cursor:pointer}
 .tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
+.lemb-card{display:flex;gap:12px;align-items:center;background:var(--surface,#fff);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
+.lemb-sino{width:46px;height:46px;border-radius:50%;background:#e6f4ec;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.lemb-card b{display:block;font-size:15px}.lemb-card small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.lemb-btn{background:#2E8B57;color:#fff;border:0;border-radius:12px;padding:9px 13px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.lemb-x{display:block;text-align:right;font-size:12px;color:var(--muted);background:none;border:0;margin:0 4px 10px auto;cursor:pointer;font-family:inherit}
+.lemb-li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.lemb-li:last-child{border-bottom:0}
+.lemb-li input[type=time]{border:1px solid var(--border);border-radius:10px;padding:6px 8px;font-family:inherit;font-size:15px;font-weight:700;background:var(--well,#f1f3f4);color:inherit}
+.lemb-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.lemb-dia{border:0;border-radius:999px;padding:7px 0;font-size:12.5px;text-align:center;font-weight:700;background:#0B1F3A;color:#fff;cursor:pointer;font-family:inherit}.lemb-dia.off{background:var(--well,#eef0f2);color:var(--muted)}
+.lemb-est{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+.lemb-teste{display:block;width:100%;border:2px solid var(--border);background:none;border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin-top:10px;cursor:pointer;font-family:inherit;color:inherit}
+.lemb-ov{position:fixed;inset:0;background:rgba(8,13,26,.55);display:none;align-items:flex-end;justify-content:center;z-index:9500}
+.lemb-ov.show{display:flex}
+.lemb-sheet{background:var(--surface,#fff);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;max-height:92vh;overflow:auto}
+.lemb-sheet h3{font-size:22px;line-height:1.2;margin:10px 0 6px}.lemb-sheet p{font-size:14px;color:var(--muted);line-height:1.45;margin:0}
+.lemb-hora{display:flex;justify-content:center;margin:14px 0 8px}.lemb-hora input{font-size:30px;font-weight:700;border:0;background:var(--well,#f1f3f4);border-radius:14px;padding:6px 14px;font-family:inherit;color:inherit}
+.lemb-ok{display:block;width:100%;background:#2E8B57;color:#fff;border:0;border-radius:16px;padding:15px;font-weight:700;font-size:17px;margin-top:14px;cursor:pointer;font-family:inherit}
+.lemb-nao{display:block;width:100%;background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;padding:12px;cursor:pointer;font-family:inherit}
+.lemb-ios{background:#FFF7E0;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.45;color:#6b4e00;margin-top:12px;text-align:left}
+.lemb-passos{text-align:left;margin:14px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6}
 .nov-tut{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 6px 18px rgba(22,163,74,.28);text-align:left}
 .nov-tut-t{font-weight:800;font-size:16px;margin-bottom:5px}.nov-tut-x{font-size:13px;line-height:1.45;opacity:.95;margin-bottom:11px}
 .nov-tut-btn{display:block;width:100%;background:#fff;color:#15803d;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
@@ -937,6 +958,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 
     <!-- HOJE -->
     <div class="pg on" id="pg-hoje">
+      <div id="lembCardBox"></div>
       <div id="turnoBox"></div>
       <div id="kpiGrid"></div>
       <div id="metaDiariaBox"></div>
@@ -1278,6 +1300,11 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
+      <div class="hist-acc cfg-acc" id="cfgLemb">
+        <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgLemb')"><span>&#128276; Lembretes</span><span class="hist-acc-arrow">&#8964;</span></button>
+        <div class="hist-acc-body"><div class="card" id="lembBox"></div></div>
+      </div>
+
       <div class="hist-acc cfg-acc" id="cfgDados">
         <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgDados')"><span>Dados e registos</span><span class="hist-acc-arrow">&#8964;</span></button>
         <div class="hist-acc-body">
@@ -1338,7 +1365,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.28.0 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.0 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1476,7 +1503,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.28.0</div>
+      <div class="nov-versao">Finance Drive v3.29.0</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1484,6 +1511,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128276; Lembrete para registar o dia</strong>
+          <span>Recebes um aviso no telem&oacute;vel &agrave; hora que escolheres, mesmo com a app fechada, s&oacute; se ainda n&atilde;o registaste o dia e nunca nas folgas. Ativa em Configura&ccedil;&otilde;es &rsaquo; Lembretes. No iPhone, a app tem de estar no ecr&atilde; principal. Para todos.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1650,6 +1684,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <div class="tut-ov" id="tutOverlay"><div class="tut-hole" id="tutHole"></div><div class="tut-tip" id="tutTip"></div></div>
 
 <!-- Entrar / criar conta (v3.12) -->
+<div class="lemb-ov" id="lembOverlay" onclick="if(event.target===this)fecharLembConvite()"><div class="lemb-sheet" id="lembSheet"></div></div>
 <div class="login-overlay" id="loginOverlay">
   <div class="login-box">
     <img class="onboard-logo" src="icon.png" alt="Finance Drive" onerror="this.style.display='none'">
@@ -1681,7 +1716,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.28.0';
+var APP_VERSION='3.29.0';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3364,7 +3399,7 @@ function mostrarOnboarding(){ trackEvent('mostrar_onboarding'); obAbrir(1); }
 function fecharOnboarding(irConfig){ trackEvent('fechar_onboarding',{ir_config:!!irConfig}); document.getElementById('onboardOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); if(irConfig)navTo('cfg'); }
 function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); try{ var dsp=typeof tnDisponivel==='function'&&tnDisponivel(); document.querySelectorAll('#novidadesOverlay .nov-tn').forEach(function(e){ e.style.display=dsp?'':'none'; }); document.querySelectorAll('#novidadesOverlay .nov-sem-tn').forEach(function(e){ e.style.display=dsp?'none':''; }); }catch(e){} try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
 function novVerTutorial(){ trackEvent('novidades_ver_tutorial',{version:APP_VERSION}); fecharNovidades(); setTimeout(function(){ tutIniciar(true); },350); }
-function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); }
+function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); try{ lembConviteDepois(); }catch(e){} }
 
 // ── Confirmação no estilo da app (substitui confirm/prompt) ───────────
 var _confResolve=null,_confOpts={};
@@ -3583,7 +3618,7 @@ function iniciarNuvem(){
     fbDB.enablePersistence({synchronizeTabs:true}).catch(function(){});
   }catch(e){ console.warn('firebase:',e); fbAuth=null; fbDB=null; atualizarContaUI(); return; }
   fbAuth.onAuthStateChanged(function(u){
-    fbUser=u||null; _syncPronto=false; _syncSnap={}; _cfgSnap='';
+    fbUser=u||null; _syncPronto=false; _syncSnap={}; _cfgSnap=''; try{ setTimeout(lembAposConta,1500); }catch(e){}
     planoAoMudarConta();
     if(u){
       try{
@@ -5454,7 +5489,7 @@ function avLocal(){ try{ var o=JSON.parse(localStorage.getItem(AV_LOCAL)||'null'
 function avGuardarLocal(d){ try{ localStorage.setItem(AV_LOCAL,JSON.stringify(Object.assign({uid:fbUser.uid},d))); }catch(e){} }
 function avAgendarVerificacao(){ clearTimeout(_avTimer); _avTimer=setTimeout(avVerificar,2500); }
 function avOcupado(){
-  var ids=['onboardOverlay','novidadesOverlay','loginOverlay','proOverlay','relOverlay','modalOverlay'];
+  var ids=['onboardOverlay','novidadesOverlay','loginOverlay','proOverlay','relOverlay','modalOverlay','lembOverlay'];
   for(var i=0;i<ids.length;i++){ var e=document.getElementById(ids[i]); if(e&&(e.classList.contains('show')||e.classList.contains('open')||e.classList.contains('aberto')))return true; }
   return false;
 }
@@ -5796,6 +5831,184 @@ function tutMostrar(){
 function tutSeguinte(){ _tut++; if(_tut>=_tutLista.length){ tutFim(true); return; } tutMostrar(); }
 function tutFim(acabou){ var o=document.getElementById('tutOverlay'); if(o)o.classList.remove('show'); try{ localStorage.setItem(OB_TUT,'1'); }catch(e){} trackEvent('tutorial_fim',{completo:!!acabou,passo:_tut}); _tut=-1; var mc=document.getElementById('mainContent'); if(mc)mc.scrollTop=0; }
 window.addEventListener('resize',function(){ if(_tut>=0)tutMostrar(); });
+
+// ══ v3.29.0: Lembretes (notificações push, mesmo com a app fechada) ══
+var LEMB_URL='https://fd-lembretes.leonardospinasse.workers.dev',LEMB_KEY='fd_lembrete',_lembEstTimer=null,_lembTnTimer=null,_lembPrefTimer=null;
+function lembLer(){ var d={ativo:false,hora:'21:00',dias:[1,2,3,4,5,6],folgas:true,soNao:true,turno:true,dispensado:false,convite:false,endpoint:''};
+  try{ var o=JSON.parse(localStorage.getItem(LEMB_KEY)||'{}'); if(o&&typeof o==='object')Object.keys(d).forEach(function(k){ if(k in o)d[k]=o[k]; }); }catch(e){} return d; }
+function lembGravar(L){ try{ localStorage.setItem(LEMB_KEY,JSON.stringify(L)); }catch(e){} }
+function lembSuporte(){ return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window; }
+function lembIOS(){ var u=navigator.userAgent||''; return /iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+function lembInstalada(){ try{ return navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches); }catch(e){ return false; } }
+function lembTurnoDisp(){ try{ return tnAtivo(); }catch(e){ return false; } }
+function lembChave(b){ b=String(b).replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4)b+='='; var s=atob(b),u=new Uint8Array(s.length); for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i); return u; }
+function lembPrefs(L){ var tz='Europe/Lisbon'; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
+  return {hora:L.hora,dias:L.dias,folgas:!!L.folgas,soNao:!!L.soNao,diario:true,turno:!!(L.turno&&lembTurnoDisp()),pais:CFG.pais==='BR'?'BR':'PT',tz:tz}; }
+function lembApi(path,body){
+  if(!fbUser)return Promise.reject(new Error('sem_conta'));
+  return fbUser.getIdToken().then(function(t){ return fetch(LEMB_URL+path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify(body||{})}); })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e=new Error(j.erro||'erro'); e.status=r.status; throw e; } return j; }); });
+}
+function lembSubAtual(){ if(!lembSuporte())return Promise.resolve(null); return navigator.serviceWorker.getRegistration('/').then(function(r){ return r?r.pushManager.getSubscription():null; }).catch(function(){ return null; }); }
+function lembRegistarSW(){ if(!('serviceWorker' in navigator)||location.protocol!=='https:')return Promise.resolve(null); return navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){ return null; }); }
+function lembAtivar(origem){
+  var L=lembLer();
+  if(lembIOS()&&!lembInstalada()){ lembMostrarIOS(); return; }
+  if(!lembSuporte()){ toast('Este navegador não permite avisos. No Android usa o Chrome; no iPhone instala a app no ecrã principal.','er'); return; }
+  if(!fbUser){ toast('Para receber lembretes entra primeiro na tua conta. Depois volta a tocar em Ativar.','er'); try{ fecharLembConvite(); mostrarLogin(); }catch(e){} return; }
+  Notification.requestPermission().then(function(perm){
+    if(perm!=='granted'){ toast('Os avisos estão bloqueados. Permite as notificações do Finance Drive nas definições do telemóvel.','er'); throw 0; }
+    return lembRegistarSW().then(function(){ return navigator.serviceWorker.ready; });
+  }).then(function(reg){
+    return fetch(LEMB_URL+'/vapid').then(function(r){ return r.json(); }).then(function(v){
+      return reg.pushManager.getSubscription().then(function(s){ return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:lembChave(v.chave)}); });
+    });
+  }).then(function(sub){
+    L.ativo=true; L.endpoint=sub.endpoint; lembGravar(L);
+    return lembApi('/inscrever',{sub:sub.toJSON(),prefs:lembPrefs(L)});
+  }).then(function(){
+    toast('🔔 Lembrete ativo: aviso às '+L.hora,'ok'); trackEvent('lembrete_ativado',{origem:origem||''});
+    fecharLembConvite(); lembEstado(true); lembTurnoEnviar(true); lembRender();
+  }).catch(function(e){
+    if(e===0){ lembRender(); return; }
+    var L2=lembLer(); L2.ativo=false; lembGravar(L2); lembRender();
+    toast(e&&e.status===429?'Já tens 5 telemóveis com avisos. Desliga num deles primeiro.':'Não foi possível ativar agora. Confirma a internet e tenta de novo.','er');
+  });
+}
+function lembDesativar(){
+  var L=lembLer(),ep=L.endpoint; L.ativo=false; lembGravar(L); lembRender();
+  lembSubAtual().then(function(s){ if(s){ ep=s.endpoint; return s.unsubscribe(); } }).catch(function(){}).then(function(){ if(ep&&fbUser)return lembApi('/desinscrever',{endpoint:ep}).catch(function(){}); });
+  toast('Lembrete desligado neste telemóvel','ok'); trackEvent('lembrete_desligado',{});
+}
+function lembMudar(campo,valor){
+  var L=lembLer();
+  if(campo==='dia'){ var i=L.dias.indexOf(valor); if(i>=0)L.dias.splice(i,1); else L.dias.push(valor); L.dias.sort(); }
+  else L[campo]=valor;
+  lembGravar(L); lembRender();
+  if(L.ativo){ clearTimeout(_lembPrefTimer); _lembPrefTimer=setTimeout(function(){
+    lembSubAtual().then(function(s){ if(s)return lembApi('/inscrever',{sub:s.toJSON(),prefs:lembPrefs(lembLer())}); }).catch(function(){ toast('Sem internet: a alteração segue quando voltares a abrir a app','er'); });
+    if(campo==='turno')lembTurnoEnviar(true);
+  },700); }
+}
+function lembTeste(){
+  var b=document.getElementById('lembTesteBtn'); if(b){ b.disabled=true; b.textContent='A enviar…'; }
+  var L=lembLer();
+  lembApi('/teste',{endpoint:L.endpoint}).then(function(){ toast('Aviso de teste enviado. Deve chegar em segundos.','ok'); })
+    .catch(function(){ toast('Não foi possível enviar o teste. Desliga e volta a ligar o lembrete.','er'); })
+    .then(function(){ if(b){ b.disabled=false; b.textContent='Enviar notificação de teste'; } });
+}
+// avisa o servidor dos dias registados e das folgas (para não avisar sem necessidade)
+function lembEstado(ja){
+  var L=lembLer(); if(!L.ativo||!fbUser)return;
+  clearTimeout(_lembEstTimer); _lembEstTimer=setTimeout(function(){
+    var dias=[],reg=[],fol=[],base=new Date(); base.setHours(12,0,0,0);
+    for(var k=-2;k<14;k++){ var d=new Date(base.getTime()+k*864e5),iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); dias.push(iso);
+      if(k<=0&&DB[iso]&&temRegistoManual(DB[iso]))reg.push(iso); try{ if(isFolgaISO(iso))fol.push(iso); }catch(e){} }
+    lembApi('/estado',{dias:dias,registados:reg,folgas:fol}).catch(function(){});
+  },ja?50:2500);
+}
+// registo de condução: avisa 1 h antes das 10 h e ao chegar às 10 h, mesmo com a app fechada
+function lembTurnoAvisos(agora){
+  if(!_tn||!lembTurnoDisp())return [];
+  var c=tnCalc(_tn.ev,agora); if(c.estado!=='on'||!c.chegaAs)return [];
+  return [{t:c.chegaAs-3600e3,tipo:'1h'},{t:c.chegaAs,tipo:'lim'}].filter(function(a){ return a.t>agora; });
+}
+function lembTurnoEnviar(ja){
+  var L=lembLer(); if(!L.ativo||!fbUser||!lembTurnoDisp())return;
+  clearTimeout(_lembTnTimer); _lembTnTimer=setTimeout(function(){
+    var av=L.turno?lembTurnoAvisos(Date.now()):[];
+    lembApi('/turno',{avisos:av}).catch(function(){});
+  },ja?50:1200);
+}
+// ações vindas do aviso: registar, folga, turno
+function lembAcao(url){
+  var a=''; try{ a=new URL(url,location.href).searchParams.get('acao')||''; }catch(e){}
+  if(!a)return;
+  if(a==='folga'){
+    var h=hoje(),l=folgasDaSemana(h).slice(),ds=diaSemanaISO(h);
+    if(l.indexOf(ds)<0){ l.push(ds); guardarFolgasDaSemana(h,l); try{ sincMetas('sem'); }catch(e){} salvarLocal(); }
+    try{ renderHeader(); renderHoje(); renderSemana(); renderFolgasCfg(); }catch(e){}
+    toast('Hoje ficou marcado como folga ✓','ok'); lembEstado(true); trackEvent('lembrete_acao',{acao:'folga'});
+  } else {
+    try{ navTo('hoje'); }catch(e){}
+    if(a==='registar'){ setTimeout(function(){ var u=document.getElementById('iUber'); if(u){ u.scrollIntoView({block:'center'}); } },300); }
+    trackEvent('lembrete_acao',{acao:a});
+  }
+}
+// ── interface ──
+var LEMB_DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function lembEstadoTxt(L){
+  if(L.ativo)return '✅ Avisos ativos neste telemóvel';
+  if(lembIOS()&&!lembInstalada())return '📱 No iPhone, primeiro instala a app no ecrã principal. <a href="#" onclick="lembMostrarIOS();return false">Ver como</a>';
+  if(!lembSuporte())return '⚠️ Este navegador não permite avisos. No Android usa o Chrome.';
+  try{ if(Notification.permission==='denied')return '⚠️ Avisos bloqueados nas definições do telemóvel para o Finance Drive.'; }catch(e){}
+  if(!fbUser)return 'Precisas de ter sessão iniciada na tua conta para receber avisos.';
+  return 'Desligado neste telemóvel.';
+}
+function lembRender(){
+  var L=lembLer(),box=document.getElementById('lembBox'),card=document.getElementById('lembCardBox');
+  if(card){
+    card.innerHTML=(!L.ativo&&!L.dispensado)?'<div class="lemb-card"><div class="lemb-sino">🔔</div><div style="flex:1;min-width:0"><b>Ativa o lembrete diário</b><small>Aviso às '+escHtml(L.hora)+' se ainda não registaste o dia.</small></div><button type="button" class="lemb-btn" onclick="lembAtivar(\'cartao\')">Ativar</button></div><button type="button" class="lemb-x" onclick="lembMudar(\'dispensado\',true)">✕ dispensar</button>':'';
+  }
+  if(box){
+    var h='<div class="lemb-li"><span><b>Lembrete para registar o dia</b></span><button class="toggle'+(L.ativo?' on':'')+'" id="lembTog" aria-label="Lembrete para registar o dia" onclick="'+(L.ativo?'lembDesativar()':'lembAtivar(\'cfg\')')+'"></button></div>';
+    h+='<div class="lemb-li"><span>Hora</span><input type="time" id="lembHora" value="'+escHtml(L.hora)+'" onchange="if(this.value)lembMudar(\'hora\',this.value)"></div>';
+    h+='<div class="lemb-li" style="display:block"><span>Dias</span><div class="lemb-dias">';
+    [1,2,3,4,5,6,0].forEach(function(d){ h+='<button type="button" class="lemb-dia'+(L.dias.indexOf(d)>=0?'':' off')+'" onclick="lembMudar(\'dia\','+d+')">'+LEMB_DIAS[d]+'</button>'; });
+    h+='</div></div>';
+    h+='<div class="lemb-li"><span>Não avisar nos dias de folga</span><button class="toggle'+(L.folgas?' on':'')+'" onclick="lembMudar(\'folgas\','+(!L.folgas)+')"></button></div>';
+    h+='<div class="lemb-li"><span>Só se ainda não registei o dia</span><button class="toggle'+(L.soNao?' on':'')+'" onclick="lembMudar(\'soNao\','+(!L.soNao)+')"></button></div>';
+    if(lembTurnoDisp())h+='<div class="lemb-li"><span>Avisos do registo de condução<br><small style="color:var(--muted)">1 h antes das 10 h e ao chegar às 10 h</small></span><button class="toggle'+(L.turno?' on':'')+'" onclick="lembMudar(\'turno\','+(!L.turno)+')"></button></div>';
+    if(L.ativo)h+='<button type="button" class="lemb-teste" id="lembTesteBtn" onclick="lembTeste()">Enviar notificação de teste</button>';
+    h+='<div class="lemb-est">Estado: '+lembEstadoTxt(L)+'</div>';
+    box.innerHTML=h;
+  }
+}
+function lembMostrarIOS(){
+  var o=document.getElementById('lembOverlay'),sh=document.getElementById('lembSheet'); if(!o||!sh)return;
+  sh.innerHTML='<div class="lemb-sino" style="margin:0 auto;width:60px;height:60px;font-size:28px">📱</div><h3>No iPhone, instala primeiro a app</h3><p>A Apple só deixa receber avisos quando o Finance Drive está no ecrã principal.</p>'+
+    '<ol class="lemb-passos"><li>Abre <b>financedrive.pt</b> no <b>Safari</b></li><li>Toca em <b>Partilhar</b> (o quadrado com a seta para cima)</li><li>Escolhe <b>Adicionar ao ecrã principal</b></li><li>Abre a app pelo ícone novo e ativa o lembrete em <b>Configurações › Lembretes</b></li></ol>'+
+    '<button type="button" class="lemb-ok" onclick="fecharLembConvite()">Percebi</button>';
+  o.classList.add('show'); trackEvent('lembrete_ios_instrucoes',{});
+}
+function abrirLembConvite(){
+  var L=lembLer(),o=document.getElementById('lembOverlay'),sh=document.getElementById('lembSheet'); if(!o||!sh||L.ativo)return;
+  L.convite=true; lembGravar(L);
+  var dias=''; [1,2,3,4,5,6,0].forEach(function(d){ dias+='<button type="button" class="lemb-dia'+(L.dias.indexOf(d)>=0?'':' off')+'" onclick="lembMudar(\'dia\','+d+');abrirLembConvite()">'+LEMB_DIAS[d]+'</button>'; });
+  sh.innerHTML='<div class="lemb-sino" style="margin:0 auto;width:66px;height:66px;font-size:32px">🔔</div><h3>Nunca mais te esqueças de registar o dia</h3><p>Recebes um aviso à hora que escolheres, <b>só se ainda não registaste</b> o dia. Mesmo com a app fechada.</p>'+
+    '<div class="lemb-hora"><input type="time" value="'+escHtml(L.hora)+'" onchange="if(this.value)lembMudar(\'hora\',this.value)"></div><div class="lemb-dias">'+dias+'</div>'+
+    '<button type="button" class="lemb-ok" onclick="lembAtivar(\'convite\')">🔔 Ativar lembrete</button><button type="button" class="lemb-nao" onclick="fecharLembConvite()">Agora não</button>'+
+    (lembIOS()&&!lembInstalada()?'<div class="lemb-ios">📱 <b>No iPhone:</b> primeiro adiciona a app ao ecrã principal (Partilhar › Adicionar ao ecrã principal). Depois o telemóvel pergunta se permites avisos: toca em <b>Permitir</b>.</div>':'<p style="font-size:12px;margin-top:6px">Depois o telemóvel pergunta se permites notificações: toca em <b>Permitir</b>.</p>');
+  o.classList.add('show'); trackEvent('lembrete_convite',{});
+}
+function fecharLembConvite(){ var o=document.getElementById('lembOverlay'); if(o)o.classList.remove('show'); }
+function lembConviteDepois(tent){
+  var L=lembLer(); if(L.ativo||L.convite)return; tent=tent||0; if(tent>40)return;
+  setTimeout(function(){
+    var ocupado=false; ['tutOverlay','onboardOverlay','obOverlay','novidadesOverlay','loginOverlay','proOverlay','relOverlay','modalOverlay'].forEach(function(id){ var e=document.getElementById(id); if(e&&(e.classList.contains('show')||e.classList.contains('open')))ocupado=true; });
+    if(ocupado)lembConviteDepois(tent+1); else abrirLembConvite();
+  },tent?1500:700);
+}
+// depois de entrar na conta: confere se o telemóvel ainda está inscrito e manda o estado
+function lembAposConta(){
+  lembRender();
+  var L=lembLer(); if(!fbUser||!L.ativo)return;
+  lembSubAtual().then(function(s){
+    if(!s){ L.ativo=false; lembGravar(L); lembRender(); return; }
+    var precisa=s.endpoint!==L.endpoint; L.endpoint=s.endpoint; lembGravar(L);
+    lembApi('/inscrever',{sub:s.toJSON(),prefs:lembPrefs(L)}).catch(function(){});
+    lembEstado(true); lembTurnoEnviar(true);
+  });
+}
+// ganchos: cada gravação dos dados e do turno atualiza o servidor
+(function(){
+  var _sv=saveData; saveData=function(){ var r=_sv.apply(this,arguments); try{ lembEstado(); }catch(e){} return r; };
+  if(typeof tnGravar==='function'){ var _tg=tnGravar; tnGravar=function(){ var r=_tg.apply(this,arguments); try{ lembTurnoEnviar(); }catch(e){} return r; }; }
+  lembRegistarSW();
+  try{ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){ if(e.data&&e.data.fdAcao)lembAcao(e.data.fdAcao); }); }catch(e){}
+  try{ var q=new URLSearchParams(location.search); if(q.get('acao')){ var u=location.href; setTimeout(function(){ lembAcao(u); },900); history.replaceState(null,'',location.pathname); } }catch(e){}
+  lembRender();
+})();
 
 </script>
 </body>
