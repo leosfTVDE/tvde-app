@@ -319,8 +319,13 @@ body.on-hoje .savebar{display:flex}
 .tut-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 3px #6FD39A,0 0 0 9999px rgba(11,31,58,.62);transition:all .25s;pointer-events:none}
 .tut-tip{position:fixed;left:16px;right:16px;max-width:460px;margin:0 auto;background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);color:var(--navy)}
 .tut-tip b{font-size:15px}.tut-tip p{margin:6px 0 12px;font-size:13.5px;line-height:1.45;color:var(--sub)}
+.tut-bar{height:4px;border-radius:4px;background:rgba(127,127,127,.25);margin:-2px 0 10px;overflow:hidden}.tut-bar i{display:block;height:100%;background:var(--green);border-radius:4px}
 .tut-nav{display:flex;justify-content:space-between;align-items:center}.tut-nav button{background:none;border:0;font-size:13px;color:var(--muted);padding:6px;cursor:pointer}
 .tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
+.nov-tut{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 6px 18px rgba(22,163,74,.28);text-align:left}
+.nov-tut-t{font-weight:800;font-size:16px;margin-bottom:5px}.nov-tut-x{font-size:13px;line-height:1.45;opacity:.95;margin-bottom:11px}
+.nov-tut-btn{display:block;width:100%;background:#fff;color:#15803d;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
+.cfg-tut-on{background:linear-gradient(135deg,#16a34a,#15803d)!important;color:#fff!important;border-color:transparent!important;display:flex!important;justify-content:space-between;align-items:center}.cfg-tut-on span{font-size:12px;font-weight:700;opacity:.9}
 .cfg-tut{display:block;width:100%;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--navy);text-align:left;margin:0 0 12px;cursor:pointer}
 .nov-lista{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
 .nov-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--card);border-radius:11px;border:1px solid var(--border)}
@@ -1077,7 +1082,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <!-- CONFIG -->
     <div class="pg" id="pg-cfg">
       <div class="stit">Configura&ccedil;&otilde;es</div>
-      <button type="button" class="cfg-tut" onclick="tutIniciar(true)">&#127891; Ver o tutorial da app outra vez</button>
+      <button type="button" class="cfg-tut cfg-tut-on" onclick="tutIniciar(true)">&#127891; Ver o tutorial da app <span>passo a passo &rsaquo;</span></button>
 
       <div class="hist-acc cfg-acc" id="cfgPainel" style="display:none">
         <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgPainel');painelCarregar();tnFlagsRender()"><span>&#128202; Painel do dono</span><span class="hist-acc-arrow">&#8964;</span></button>
@@ -1333,7 +1338,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.27.0 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.28.0 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1471,7 +1476,12 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.27.0</div>
+      <div class="nov-versao">Finance Drive v3.28.0</div>
+    </div>
+    <div class="nov-tut">
+      <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
+      <div class="nov-tut-x">Em 2 minutos mostra o que p&ocirc;r em cada campo do registo do dia: horas, ganhos das apps, transfers, energia, quil&oacute;metros e gastos. Depois, o saldo real e os impostos.</div>
+      <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
       <div class="nov-item">
@@ -1505,8 +1515,8 @@ body.on-hoje .tn-dockbar{display:none!important}
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
-          <strong>Tutorial de 3 passos</strong>
-          <span>Mostra onde registar o dia, onde ver o saldo real e onde confirmar as taxas. Podes rev&ecirc;-lo em Configura&ccedil;&otilde;es &rsaquo; Ver o tutorial da app outra vez.</span>
+          <strong>Tutorial com 11 passos</strong>
+          <span>O tutorial passou de 3 para 11 passos: explica cada campo do registo do dia (horas, ganhos das apps, transfers e as 3 perguntas, energia, quil&oacute;metros, gastos, aluguer e Guardar dia). Os passos que n&atilde;o se aplicam a ti saltam sozinhos. Est&aacute; sempre em Configura&ccedil;&otilde;es &rsaquo; Ver o tutorial da app.</span>
         </div>
       </div>
       <div class="nov-item">
@@ -1671,7 +1681,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.27.0';
+var APP_VERSION='3.28.0';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3353,6 +3363,7 @@ function limpar(){
 function mostrarOnboarding(){ trackEvent('mostrar_onboarding'); obAbrir(1); }
 function fecharOnboarding(irConfig){ trackEvent('fechar_onboarding',{ir_config:!!irConfig}); document.getElementById('onboardOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); if(irConfig)navTo('cfg'); }
 function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); try{ var dsp=typeof tnDisponivel==='function'&&tnDisponivel(); document.querySelectorAll('#novidadesOverlay .nov-tn').forEach(function(e){ e.style.display=dsp?'':'none'; }); document.querySelectorAll('#novidadesOverlay .nov-sem-tn').forEach(function(e){ e.style.display=dsp?'none':''; }); }catch(e){} try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
+function novVerTutorial(){ trackEvent('novidades_ver_tutorial',{version:APP_VERSION}); fecharNovidades(); setTimeout(function(){ tutIniciar(true); },350); }
 function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); }
 
 // ── Confirmação no estilo da app (substitui confirm/prompt) ───────────
@@ -5727,32 +5738,62 @@ function obComprar(t){ trackEvent('onb_comprar',{plano:t}); try{ localStorage.se
 function obGratis(){ trackEvent('onb_gratis',{}); obTerminar(); }
 function obTerminar(){ obFechar(); navTo('hoje'); setTimeout(tutIniciar,500); }
 
-// ══ Tutorial (3 balões no ecrã Hoje) ══
+// ══ v3.28.0: Tutorial (11 balões: registo do dia campo a campo + saldo + impostos) ══
+function _tutQ(sel){ return document.querySelector(sel); }
+function _tutFld(id){ var e=document.getElementById(id); return e&&e.closest('.fld'); }
 var TUT_PASSOS=[
-  {alvo:function(){ var u=document.getElementById('iUber'); return u&&u.closest('.card'); },t:'1 · No fim de cada turno, regista aqui',x:'Põe o bruto da Uber e da Bolt e, mais abaixo, os gastos do dia. Depois toca em <b>Guardar dia</b>. Leva 20 segundos.'},
-  {alvo:function(){ return document.getElementById('kpiGrid'); },t:'2 · Isto é o que é mesmo teu',x:'O saldo real do dia já desconta o aluguer, os gastos e os impostos (por isso, sem registo, começa negativo: o aluguer do dia já conta). No <b>Resumo do dia</b> vês quanto separar para a SS, o IRS e o IVA.'},
-  {alvo:function(){ return document.getElementById('nb-cfg'); },t:'3 · Confirma as taxas com o teu contabilista',x:'Em <b>Configurações › Impostos</b> estão a SS, o IRS e o IVA. O que vem em “automático” é o habitual em TVDE, mas cada caso é um caso.'}
+  {alvo:function(){ var e=document.getElementById('iHoraInicio'); return e&&e.closest('.card'); },
+   t:'Horas de trabalho',x:'Mete a hora a que começaste e a que acabaste. Se paraste para almoçar, marca a pausa (desconta 1 h). Serve para veres quanto ganhas <b>por hora</b>.'+(function(){ try{ return isPro()?' Com o <b>Iniciar turno</b>, lá em cima, isto fica preenchido sozinho.':''; }catch(e){ return ''; } })()},
+  {alvo:function(){ return _tutQ('#pg-hoje .plat-inputs'); },
+   t:function(){ return 'Uber e '+((typeof plat2==='function')?plat2():'Bolt'); },x:function(){ var p2=(typeof plat2==='function')?plat2():'Bolt'; return 'No fim do turno, abre cada app e copia o <b>total ganho hoje</b> (o valor bruto, antes da percentagem do operador). A app desconta a taxa do operador sozinha, com a % que puseste nas Configurações.'.replace(/Bolt/g,p2); }},
+  {alvo:function(){ var e=document.getElementById('iOutroG'); return e&&e.closest('.plat-in'); },
+   t:'Transfers e outros ganhos',x:function(){ return 'Tudo o que ganhaste fora da Uber e da '+((typeof plat2==='function')?plat2():'Bolt')+': transfers, serviços privados, gorjetas pagas à parte. Põe o valor total do dia. Ao meteres um valor, aparecem logo 3 perguntas para a app saber como o tratar.'; }},
+  {alvo:function(){ return document.getElementById('transferMetaBox'); },
+   t:'As 3 perguntas do transfer',x:'<b>Tomador</b>: quem te pagou. <b>Taxa do operador</b>: “Sim” se a frota também fica com a % deste valor. <b>Impostos</b>: “Sim” se este valor vai para o recibo e paga SS/IRS/IVA. Se for “Não” e “Não”, fica à parte como dinheiro teu.'},
+  {alvo:function(){ var e=document.getElementById('energiaSection'); return e&&e.firstElementChild; },
+   t:'Energia do dia',x:function(){ var el=false; try{ el=isEletrico(); }catch(e){}
+     return el?'<b>€ do bolso</b>: o que pagaste tu, com o teu cartão. <b>kWh frota</b>: os kWh carregados no cartão da frota. A app passa-os para € com o preço por kWh das Configurações e desconta-os como a frota faz.'
+              :'Se abasteceste hoje, põe os <b>litros</b> e o <b>valor pago</b>. Se não abasteceste, deixa em branco.'; }},
+  {alvo:function(){ return _tutFld('iKms'); },
+   t:'Quilómetros do dia',x:'Todos os km do dia, com e sem passageiro (vês no conta-quilómetros: fim menos início). Servem para saberes quanto ganhas e gastas <b>por km</b>.'},
+  {alvo:function(){ return [_tutFld('iComida'),_tutFld('iOutroG2')]; },
+   t:'Alimentação e outros gastos',x:'O que gastaste do teu bolso durante o trabalho: refeições, lavagem, estacionamento, portagens… Descontam no teu <b>saldo real</b>, para saberes o que te sobra mesmo.'},
+  {alvo:function(){ return _tutQ('#pg-hoje .aluguer-linha'); },
+   t:'O aluguer já está incluído',x:'Não precisas de o meter todos os dias: a app divide o aluguer semanal pelos dias de trabalho e desconta a parte de cada dia. Mudas o valor em <b>Configurações</b>.'},
+  {alvo:function(){ return document.getElementById('btnGuardar'); },
+   t:'Guardar dia',x:'No fim, toca aqui. Se te enganares, podes corrigir mais tarde no <b>Histórico</b>. Fazer isto todos os dias leva menos de 1 minuto.'},
+  {alvo:function(){ return document.getElementById('kpiGrid'); },
+   t:'Isto é o que é mesmo teu',x:function(){ return 'O saldo real do dia já desconta o aluguer, os gastos e os impostos (por isso, sem registo, começa negativo: o aluguer do dia já conta). No <b>Resumo do dia</b>, mais abaixo, vês quanto separar para '+(CFG.pais==='BR'?'os impostos.':'a SS, o IRS e o IVA.'); }},
+  {alvo:function(){ return CFG.pais==='BR'?null:document.getElementById('nb-cfg'); },
+   t:'Confirma as taxas com o teu contabilista',x:'Em <b>Configurações › Impostos</b> estão a SS, o IRS e o IVA. O que vem em “automático” é o habitual em TVDE, mas cada caso é um caso.'}
 ];
-var _tut=-1;
+var _tut=-1,_tutLista=[];
+function _tutVis(p){ return [].concat(p.alvo()||[]).filter(function(e){ return e&&e.offsetParent!==null; }); }
 function tutIniciar(forcar){
   if(!forcar){ try{ if(localStorage.getItem(OB_TUT)==='1')return; }catch(e){} }
   if(!document.getElementById('pg-hoje').classList.contains('on'))navTo('hoje');
-  _tut=0; trackEvent('tutorial_inicio',{}); tutMostrar();
+  _tutLista=TUT_PASSOS.filter(function(p){ return _tutVis(p).length>0; });   // só os passos que existem neste telemóvel (ex.: sem transfer, sem PRO)
+  _tut=0; trackEvent('tutorial_inicio',{passos:_tutLista.length}); tutMostrar();
 }
 function tutMostrar(){
-  var o=document.getElementById('tutOverlay'),p=TUT_PASSOS[_tut],el=p&&p.alvo(); if(!o)return;
-  if(!p||!el){ tutFim(); return; }
-  if(el.id!=='nb-cfg'){ var mc=document.getElementById('mainContent'); if(mc){ var top=el.getBoundingClientRect().top-mc.getBoundingClientRect().top+mc.scrollTop-90; mc.scrollTop=Math.max(0,top); } }
+  var o=document.getElementById('tutOverlay'),p=_tutLista[_tut]; if(!o)return;
+  if(!p){ tutFim(true); return; }
+  var els=_tutVis(p);
+  if(!els.length){ _tutLista.splice(_tut,1); tutMostrar(); return; }   // alvo desapareceu: tira o passo e mostra o seguinte
+  var el=els[0];
+  if(el.id!=='nb-cfg'&&el.id!=='btnGuardar'){ var mc=document.getElementById('mainContent'); if(mc){ var top=el.getBoundingClientRect().top-mc.getBoundingClientRect().top+mc.scrollTop-90; mc.scrollTop=Math.max(0,top); } }
   o.classList.add('show');
   setTimeout(function(){
-    var b=el.getBoundingClientRect(),hole=document.getElementById('tutHole'),tip=document.getElementById('tutTip'),pad=6,vh=window.innerHeight;
+    var rs=els.map(function(e){ return e.getBoundingClientRect(); });
+    var b={left:Math.min.apply(null,rs.map(function(r){return r.left;})),top:Math.min.apply(null,rs.map(function(r){return r.top;})),right:Math.max.apply(null,rs.map(function(r){return r.right;})),bottom:Math.max.apply(null,rs.map(function(r){return r.bottom;}))}; b.width=b.right-b.left; b.height=b.bottom-b.top;
+    var hole=document.getElementById('tutHole'),tip=document.getElementById('tutTip'),pad=6,vh=window.innerHeight,tx=(typeof p.x==='function')?p.x():p.x;
     hole.style.left=(b.left-pad)+'px'; hole.style.top=(b.top-pad)+'px'; hole.style.width=(b.width+pad*2)+'px'; hole.style.height=(b.height+pad*2)+'px';
-    tip.innerHTML='<b>'+p.t+'</b><p>'+p.x+'</p><div class="tut-nav"><button type="button" onclick="tutFim()">'+(_tut<TUT_PASSOS.length-1?'Saltar':'Ver mais tarde')+'</button><button type="button" class="on" onclick="tutSeguinte()">'+(_tut<TUT_PASSOS.length-1?'Seguinte · '+(_tut+1)+'/'+TUT_PASSOS.length:'Começar ✓')+'</button></div>';
+    tip.innerHTML='<div class="tut-bar"><i style="width:'+Math.round((_tut+1)/_tutLista.length*100)+'%"></i></div><b>'+(_tut+1)+' · '+(typeof p.t==='function'?p.t():p.t)+'</b><p>'+tx+'</p><div class="tut-nav"><button type="button" onclick="tutFim()">'+(_tut<_tutLista.length-1?'Saltar':'Ver mais tarde')+'</button><button type="button" class="on" onclick="tutSeguinte()">'+(_tut<_tutLista.length-1?'Seguinte · '+(_tut+1)+'/'+_tutLista.length:'Começar ✓')+'</button></div>';
     var baixo=b.bottom+12,th=tip.offsetHeight||170;
     if(baixo+th<vh-10){ tip.style.top=baixo+'px'; tip.style.bottom=''; } else { tip.style.top=Math.max(10,b.top-th-12)+'px'; tip.style.bottom=''; }
   },80);
 }
-function tutSeguinte(){ _tut++; if(_tut>=TUT_PASSOS.length){ tutFim(true); return; } tutMostrar(); }
+function tutSeguinte(){ _tut++; if(_tut>=_tutLista.length){ tutFim(true); return; } tutMostrar(); }
 function tutFim(acabou){ var o=document.getElementById('tutOverlay'); if(o)o.classList.remove('show'); try{ localStorage.setItem(OB_TUT,'1'); }catch(e){} trackEvent('tutorial_fim',{completo:!!acabou,passo:_tut}); _tut=-1; var mc=document.getElementById('mainContent'); if(mc)mc.scrollTop=0; }
 window.addEventListener('resize',function(){ if(_tut>=0)tutMostrar(); });
 
