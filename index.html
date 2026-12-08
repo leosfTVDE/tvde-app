@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.pt; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.firebaseapp.com https://fd-lembretes.leonardospinasse.workers.dev; frame-src https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Finance Drive">
@@ -322,6 +324,7 @@ body.on-hoje .savebar{display:flex}
 .tut-bar{height:4px;border-radius:4px;background:rgba(127,127,127,.25);margin:-2px 0 10px;overflow:hidden}.tut-bar i{display:block;height:100%;background:var(--green);border-radius:4px}
 .tut-nav{display:flex;justify-content:space-between;align-items:center}.tut-nav button{background:none;border:0;font-size:13px;color:var(--muted);padding:6px;cursor:pointer}
 .tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
+.verif-card{background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:20px;padding:14px;margin:0 0 10px;color:#5A3B00}.verif-card b{display:block;font-size:15px;margin-bottom:3px}.verif-card small{display:block;font-size:12.5px;line-height:1.4}.verif-card .verif-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.verif-card button{flex:1;min-width:130px;border:0;border-radius:12px;padding:10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.verif-card .vb1{background:#0B1F3A;color:#fff}.verif-card .vb2{background:#fff;color:#0B1F3A;border:1px solid #E2C48A}
 .lemb-card{display:flex;gap:12px;align-items:center;background:var(--surface,#fff);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
 .lemb-sino{width:46px;height:46px;border-radius:50%;background:#e6f4ec;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .lemb-card b{display:block;font-size:15px}.lemb-card small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
@@ -958,6 +961,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 
     <!-- HOJE -->
     <div class="pg on" id="pg-hoje">
+      <div id="verifBox"></div>
       <div id="lembCardBox"></div>
       <div id="turnoBox"></div>
       <div id="kpiGrid"></div>
@@ -1113,7 +1117,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 
       <div class="hist-acc cfg-acc open" id="cfgConta" style="display:none">
         <button class="hist-acc-btn acc-fixo" type="button" tabindex="-1"><span>Conta e sincroniza&ccedil;&atilde;o</span><span class="hist-acc-arrow">&#8964;</span></button>
-        <div class="hist-acc-body"><div class="card" id="contaBox"></div></div>
+        <div class="hist-acc-body"><div id="verifCfgBox"></div><div class="card" id="contaBox"></div></div>
       </div>
 
       <div class="hist-acc cfg-acc" id="cfgAvaliacoes" style="display:none">
@@ -1365,7 +1369,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.1 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.2 &middot; <span style="color:var(--violet)">Beta</span></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1503,7 +1507,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.1</div>
+      <div class="nov-versao">Finance Drive v3.29.2</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1511,6 +1515,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128274; Conta mais segura</strong>
+          <span>Ao criar conta, passas a confirmar o teu email com um link. Quem j&aacute; tem conta v&ecirc; um aviso para confirmar: os registos n&atilde;o mudam, e o PRO fica ativo depois de confirmar. Refor&ccedil;&aacute;mos tamb&eacute;m a prote&ccedil;&atilde;o da app e dos lembretes.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1723,7 +1734,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.1';
+var APP_VERSION='3.29.2';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3641,9 +3652,10 @@ function iniciarNuvem(){
       var soLocal=null; try{ soLocal=localStorage.getItem(LOCAL_ONLY_KEY); }catch(e){}
       if(soLocal!=='1')mostrarLogin();
     }
-    atualizarContaUI();
+    atualizarContaUI(); renderVerif();
   });
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&fbUser&&_syncPronto&&Date.now()-_ultimoPull>30000)puxarNuvem(); });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&fbUser&&!fbUser.emailVerified)verifConfirmar(true); });
   window.addEventListener('online',function(){ if(fbUser&&_syncPronto)enviarAlteracoes(); });
 }
 
@@ -3679,9 +3691,10 @@ function submeterLogin(){
   }
   btn.disabled=true; btn.style.opacity='.6';
   var p=criar?fbAuth.createUserWithEmailAndPassword(email,senha):fbAuth.signInWithEmailAndPassword(email,senha);
-  p.then(function(){
+  p.then(function(cred){
     document.getElementById('lgSenha').value=''; document.getElementById('lgSenha2').value='';
-    toast(criar?'Conta criada! Os teus registos já estão na nuvem.':'Sessão iniciada','ok');
+    if(criar&&cred&&cred.user){ try{ cred.user.sendEmailVerification().then(function(){ _verifEnviadoEm=Date.now(); try{ localStorage.setItem('fd_verif_env_'+cred.user.uid,'1'); }catch(e){} renderVerif(); }).catch(function(){}); }catch(e){} }
+    toast(criar?'Conta criada! Enviámos-te um email para confirmares o endereço.':'Sessão iniciada','ok');
     trackEvent(criar?'criar_conta':'entrar_conta',{});
   }).catch(function(e){ erro.textContent=erroAuth(e); })
     .then(function(){ btn.disabled=false; btn.style.opacity=''; });
@@ -4493,13 +4506,41 @@ var PRECOS_PRO={mensal:'€3,99',anual:'€29,99'};
 var SUPORTE_EMAIL='help.financedrive@proton.me';
 var PLANO_CACHE_KEY='fd_plano_cache';
 var _plano=null,_acessos=null,_acOrigem='oferta',_acPrazo='sempre';
+// ══ v3.29.2: confirmação do email ══
+var _verifEnviadoEm=0,_verifACorrer=false;
+function renderVerif(){
+  var mostrar=!!(fbUser&&fbUser.email&&!fbUser.emailVerified);
+  var env=false; try{ env=!!_verifEnviadoEm||localStorage.getItem('fd_verif_env_'+(fbUser&&fbUser.uid))==='1'; }catch(e){}
+  var h=mostrar?'<div class="verif-card" id="verifCard"><b>&#9993;&#65039; Confirma o teu email</b><small>'+(env?'Enviámos um link para ':'Toca em <b style="display:inline;font-size:inherit">Enviar email</b> e abre o link que chega a ')+'<b style="display:inline;font-size:inherit">'+escHtml(fbUser.email)+'</b>. Confirmar protege a tua conta e é necessário para usar o PRO. Os teus registos continuam guardados.'+(env?' Não encontras? Vê no spam.':'')+'</small><div class="verif-bts">'+(env?'<button type="button" class="vb1" onclick="verifConfirmar(false)">Já confirmei</button><button type="button" class="vb2" id="verifReenviarBtn" onclick="verifReenviar()">Reenviar email</button>':'<button type="button" class="vb1" id="verifReenviarBtn" onclick="verifReenviar()">Enviar email</button><button type="button" class="vb2" onclick="verifConfirmar(false)">Já confirmei</button>')+'</div></div>':'';
+  ['verifBox','verifCfgBox'].forEach(function(id){ var b=document.getElementById(id); if(b)b.innerHTML=h; });
+}
+function verifReenviar(){
+  if(!fbUser)return;
+  if(Date.now()-_verifEnviadoEm<60000){ toast('Já enviámos há pouco. Espera 1 minuto e vê também no spam.','er'); return; }
+  fbUser.sendEmailVerification().then(function(){ _verifEnviadoEm=Date.now(); try{ localStorage.setItem('fd_verif_env_'+fbUser.uid,'1'); }catch(e){} renderVerif(); toast('Email enviado para '+fbUser.email+'. Vê também no spam.','ok'); trackEvent('verif_reenviar',{}); })
+    .catch(function(e){ toast((e&&e.code)==='auth/too-many-requests'?'Muitos pedidos seguidos. Tenta daqui a uns minutos.':'Não foi possível enviar ('+((e&&e.code)||'erro')+').','er'); });
+}
+function verifConfirmar(silencioso){
+  if(!fbUser||_verifACorrer)return; _verifACorrer=true; var u=fbUser;
+  u.reload().then(function(){
+    var cur=(fbAuth&&fbAuth.currentUser)||u;
+    if(cur.emailVerified){
+      fbUser=cur;
+      return cur.getIdToken(true).then(function(){ renderVerif(); planoAoMudarConta(); atualizarContaUI(); toast('Email confirmado ✓','ok'); trackEvent('verif_confirmado',{}); });
+    }
+    if(!silencioso)toast('Ainda não está confirmado. Abre o link no email e volta aqui.','er');
+  }).catch(function(){ if(!silencioso)toast('Sem ligação. Tenta outra vez.','er'); })
+    .then(function(){ _verifACorrer=false; });
+}
 function emailAtual(){ return fbUser&&fbUser.email?String(fbUser.email).trim().toLowerCase():''; }
-function isAdmin(){ return emailAtual()===PLANO_ADMIN; }
+// v3.29.2: PRO e administrador só com o email confirmado (as regras do Firebase exigem o mesmo)
+function emailConfirmado(){ return !!(fbUser&&fbUser.emailVerified); }
+function isAdmin(){ return emailConfirmado()&&emailAtual()===PLANO_ADMIN; }
 function planoAtivo(p){ return !!(p&&p.pro&&(!p.ate||p.ate>Date.now())); }
 function isPro(){ return isAdmin()||planoAtivo(_plano); }
 function planoAoMudarConta(){
   _plano=null; _acessos=null;
-  if(fbUser){ try{ var c=JSON.parse(localStorage.getItem(PLANO_CACHE_KEY)||'null'); if(c&&c.uid===fbUser.uid)_plano=c.dados||null; }catch(e){} carregarPlano();
+  if(fbUser){ try{ var c=JSON.parse(localStorage.getItem(PLANO_CACHE_KEY)||'null'); if(c&&c.uid===fbUser.uid&&emailConfirmado())_plano=c.dados||null; }catch(e){} carregarPlano();
     if(_proDepoisDeEntrar){ _proDepoisDeEntrar=false; setTimeout(function(){ abrirPro('depois_entrar'); },400); } }
   renderPlanoUI();
   if(fbUser&&typeof avAgendarVerificacao==='function')avAgendarVerificacao();
@@ -4507,6 +4548,7 @@ function planoAoMudarConta(){
 function carregarPlano(){
   if(!fbDB||!fbUser)return Promise.resolve(null);
   var uid=fbUser.uid,em=emailAtual(); if(!em)return Promise.resolve(null);
+  if(!emailConfirmado()){ _plano=null; renderPlanoUI(); return Promise.resolve(null); }
   return fbDB.collection('planos').doc(em).get().then(function(snap){
     if(!fbUser||fbUser.uid!==uid)return null;
     var antes=planoAtivo(_plano)||isAdmin();
