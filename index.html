@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.pt; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.firebaseapp.com https://fd-lembretes.leonardospinasse.workers.dev; frame-src https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.pt; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.firebaseapp.com https://fd-lembretes.leonardospinasse.workers.dev https://www.google.com https://www.recaptcha.net; frame-src https://*.firebaseapp.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -324,6 +324,7 @@ body.on-hoje .savebar{display:flex}
 .tut-bar{height:4px;border-radius:4px;background:rgba(127,127,127,.25);margin:-2px 0 10px;overflow:hidden}.tut-bar i{display:block;height:100%;background:var(--green);border-radius:4px}
 .tut-nav{display:flex;justify-content:space-between;align-items:center}.tut-nav button{background:none;border:0;font-size:13px;color:var(--muted);padding:6px;cursor:pointer}
 .tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
+.grecaptcha-badge{visibility:hidden!important}
 .verif-card{background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:20px;padding:14px;margin:0 0 10px;color:#5A3B00}.verif-card b{display:block;font-size:15px;margin-bottom:3px}.verif-card small{display:block;font-size:12.5px;line-height:1.4}.verif-card .verif-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.verif-card button{flex:1;min-width:130px;border:0;border-radius:12px;padding:10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.verif-card .vb1{background:#0B1F3A;color:#fff}.verif-card .vb2{background:#fff;color:#0B1F3A;border:1px solid #E2C48A}
 .lemb-card{display:flex;gap:12px;align-items:center;background:var(--surface,#fff);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
 .lemb-sino{width:46px;height:46px;border-radius:50%;background:#e6f4ec;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
@@ -1369,7 +1370,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.2 &middot; <span style="color:var(--violet)">Beta</span></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.3 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1507,7 +1508,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.2</div>
+      <div class="nov-versao">Finance Drive v3.29.3</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1515,6 +1516,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128737;&#65039; Prote&ccedil;&atilde;o contra acessos autom&aacute;ticos</strong>
+          <span>A app passa a provar ao servidor que &eacute; mesmo o Finance Drive, para bloquear programas que tentem usar a nuvem por fora. N&atilde;o precisas de fazer nada.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1730,11 +1738,12 @@ body.on-hoje .tn-dockbar{display:none!important}
 
 <!-- Firebase (login e nuvem) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.2';
+var APP_VERSION='3.29.3';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3627,10 +3636,21 @@ function redesenharDepoisDaNuvem(mudouTipo){
   atualizarContaUI();
 }
 
+// ══ v3.29.3: App Check (Fraud Defense / reCAPTCHA Enterprise) — só o site verdadeiro consegue falar com o Firebase ══
+var APPCHECK_SITE_KEY='6Ldrb0IuAAAAAD_i9GDC8uGfsXvZ5LObIsZ2v5ZC', _appCheckAtivo=false;
+function ativarAppCheck(){
+  try{
+    if(location.protocol!=='https:'||!APPCHECK_SITE_KEY||!firebase.appCheck)return false;
+    // reCAPTCHA clássico foi descontinuado pela Google: usa o Fraud Defense (reCAPTCHA Enterprise)
+    var prov=firebase.appCheck.ReCaptchaEnterpriseProvider?new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY):APPCHECK_SITE_KEY;
+    firebase.appCheck().activate(prov,true); _appCheckAtivo=true; return true;
+  }catch(e){ console.warn('appcheck:',e); return false; }
+}
 function iniciarNuvem(){
   if(!nuvemConfigurada()){ atualizarContaUI(); return; }
   try{
     firebase.initializeApp(FIREBASE_CONFIG);
+    ativarAppCheck();
     fbAuth=firebase.auth(); fbAuth.languageCode='pt';
     fbDB=firebase.firestore();
     fbDB.enablePersistence({synchronizeTabs:true}).catch(function(){});
