@@ -962,6 +962,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 
     <!-- HOJE -->
     <div class="pg on" id="pg-hoje">
+      <div id="trajAvisoBox"></div>
       <div id="verifBox"></div>
       <div id="lembCardBox"></div>
       <div id="turnoBox"></div>
@@ -1370,7 +1371,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.3 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.4 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1508,7 +1509,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.3</div>
+      <div class="nov-versao">Finance Drive v3.29.4</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1516,6 +1517,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128279; Liga&ccedil;&atilde;o ao Trajeto mais clara</strong>
+          <span>Se a sess&atilde;o do Trajeto cair neste aparelho, aparece um aviso no ecr&atilde; Hoje com o bot&atilde;o para entrares outra vez. O &laquo;Sincronizar agora&raquo; da conta passa a dizer tamb&eacute;m quantos servi&ccedil;os novos vieram do Trajeto.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1743,7 +1751,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.3';
+var APP_VERSION='3.29.4';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3672,7 +3680,7 @@ function iniciarNuvem(){
       var soLocal=null; try{ soLocal=localStorage.getItem(LOCAL_ONLY_KEY); }catch(e){}
       if(soLocal!=='1')mostrarLogin();
     }
-    atualizarContaUI(); renderVerif();
+    atualizarContaUI(); renderVerif(); renderTrajetoAviso();
   });
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&fbUser&&_syncPronto&&Date.now()-_ultimoPull>30000)puxarNuvem(); });
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&fbUser&&!fbUser.emailVerified)verifConfirmar(true); });
@@ -3745,7 +3753,17 @@ function atualizarContaUI(){
     '<button class="btn btn-outline" type="button" onclick="terminarSessao()" style="margin-top:8px">Terminar sessão</button>'+
     '<button class="conta-apagar" type="button" onclick="apagarConta()">Apagar conta e dados da nuvem</button>';
 }
-function sincronizarAgora(){ if(!fbUser)return; toast('A sincronizar…','ok'); puxarNuvem().then(function(ok){ if(ok)toast('Tudo sincronizado','ok'); }); }
+function sincronizarAgora(){ if(!fbUser)return; toast('A sincronizar…','ok'); var t0=Date.now(); puxarNuvem().then(function(ok){
+  if(!ok)return;
+  var l=trajetoLink();
+  if(!(l&&l.fdUid===fbUser.uid&&trajApp)){ toast('Tudo sincronizado','ok'); return; }
+  if(!trajetoLigadoAqui()){ toast('Tudo sincronizado · ⚠️ Trajeto desligado neste aparelho','er'); renderTrajetoAviso(); return; }
+  // a leitura do Trajeto pode já ter acabado dentro do puxarNuvem: usa esse resultado em vez de ler outra vez
+  (_trajUltimoFim>=t0&&!_trajSyncing?Promise.resolve(!_trajErro):trajetoSincronizar(false)).then(function(r){
+    if(r===false&&_trajErro){ toast('Tudo sincronizado · ⚠️ não foi possível ler o Trajeto','er'); return; }
+    toast('Tudo sincronizado · Trajeto: '+(_trajNovos?(_trajNovos===1?'1 serviço novo':_trajNovos+' serviços novos'):'sem novidades'),'ok');
+  });
+}); }
 function esperarEnvios(ms){
   if(!fbDB||!fbDB.waitForPendingWrites)return Promise.resolve(true);
   return Promise.race([fbDB.waitForPendingWrites().then(function(){ return true; }),new Promise(function(r){ setTimeout(function(){ r(false); },ms); })]);
@@ -3813,7 +3831,7 @@ var TRAJETO_FB_CONFIG={
   appId:'1:149828521686:web:255f9dd3f9056be451c377'
 };
 var TRAJ_ULTIMA_KEY='fd_trajeto_ultima';
-var trajApp=null,trajAuth=null,trajDB=null,trajUser=null,_trajSyncing=false;
+var trajApp=null,trajAuth=null,trajDB=null,trajUser=null,_trajSyncing=false,_trajPromessa=null,_trajAuthPronto=false,_trajNovos=0,_trajErro=false,_trajUltimoFim=0;
 var _trajMostrarCampos=false;   // v3.14.1: só mostra os campos de palavra-passe depois de tocar no botão (evita o aviso de login do iPhone)
 function trajetoMostrarCampos(){ _trajMostrarCampos=true; renderTrajetoCfg(); setTimeout(function(){ var e=document.getElementById('trajEmail')||document.getElementById('trajSenha'); if(e)e.focus(); },50); }
 function trajetoLink(){ var l=CFG.trajetoLink; return (l&&typeof l==='object'&&l.trajetoUid&&l.desde)?l:null; }
@@ -3823,7 +3841,7 @@ function trajetoIniciar(){
   try{
     trajApp=firebase.initializeApp(TRAJETO_FB_CONFIG,'trajeto');
     trajAuth=trajApp.auth(); trajDB=trajApp.firestore();
-    trajAuth.onAuthStateChanged(function(u){ trajUser=u||null; renderTrajetoCfg(); if(u)trajetoSincronizar(false); });
+    trajAuth.onAuthStateChanged(function(u){ trajUser=u||null; _trajAuthPronto=true; renderTrajetoCfg(); if(u)trajetoSincronizar(false); });
   }catch(e){ console.warn('trajeto:',e); trajApp=null; trajAuth=null; trajDB=null; }
   renderTrajetoCfg();
 }
@@ -3872,16 +3890,20 @@ function trajetoRedesenhar(){
   }catch(e){ console.warn(e); }
   renderTrajetoCfg();
 }
+function trajetoIdsAuto(){ var ids={}; Object.keys(DB).forEach(function(d){ var t=DB[d]&&DB[d].trajetoAuto; if(t&&t.itens)t.itens.forEach(function(i){ ids[i.id+'|'+d]=1; }); }); return ids; }
 function trajetoSincronizar(avisar){
+  if(_trajSyncing&&_trajPromessa&&!avisar)return _trajPromessa;
   if(_trajSyncing||!trajDB||!trajetoLigadoAqui()||!_syncPronto)return Promise.resolve(false);
   _trajSyncing=true;
-  var l=trajetoLink();
-  return trajDB.collection('trajeto_utilizadores').doc(trajUser.uid).get().then(function(snap){
+  var l=trajetoLink(),antes=trajetoIdsAuto();
+  _trajPromessa=trajDB.collection('trajeto_utilizadores').doc(trajUser.uid).get().then(function(snap){
     _trajSyncing=false;
     if(!trajetoLigadoAqui())return false;               // a conta mudou entretanto: não mexe em nada
     var dados=snap.exists?(snap.data()||{}):{};
     var mapa=trajetoCalcularMapa(dados.agendamentos,l.desde);
     var mudou=trajetoAplicar(mapa);
+    _trajNovos=0; Object.keys(mapa).forEach(function(d){ mapa[d].itens.forEach(function(i){ if(!antes[i.id+'|'+d])_trajNovos++; }); });
+    _trajErro=false; _trajUltimoFim=Date.now();
     var n=Object.keys(mapa).reduce(function(s,d){ return s+mapa[d].itens.length; },0);
     try{ localStorage.setItem(TRAJ_ULTIMA_KEY,JSON.stringify({ts:Date.now(),n:n,uid:fbUser.uid})); }catch(e){}
     trajetoGravarRecibo(mapa);
@@ -3890,10 +3912,11 @@ function trajetoSincronizar(avisar){
     if(avisar)toast(mudou?'Trajeto sincronizado':'Trajeto: sem novidades','ok');
     return true;
   }).catch(function(e){
-    _trajSyncing=false; console.warn('trajeto sync:',e);
+    _trajSyncing=false; _trajErro=true; _trajUltimoFim=Date.now(); console.warn('trajeto sync:',e);
     if(avisar)toast('Não foi possível ler o Trajeto agora.','er');
     return false;
   });
+  return _trajPromessa;
 }
 // v3.14: deixa no Trajeto um "recibo" desta leitura, para o Trajeto mostrar que está ligado (trajeto_ligacoes/{uid}).
 // Não mexe nos agendamentos do Trajeto. Se a regra do Firebase ainda não existir, falha em silêncio.
@@ -3917,7 +3940,21 @@ function renderTrajetoAutoHoje(){
   el.innerHTML=htmlTrajetoAuto(DB[hoje()],'Recebidos hoje no app Trajeto');
 }
 function fmtDataCurta(iso){ var p=String(iso||'').split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''; }
+// v3.29.4: a ligação ao Trajeto existe mas a sessão caiu neste aparelho → aviso no Hoje (antes ficava calado)
+function trajetoSessaoCaiu(){ var l=trajetoLink(); return !!(trajApp&&_trajAuthPronto&&fbUser&&l&&l.fdUid===fbUser.uid&&!trajetoLigadoAqui()); }
+function renderTrajetoAviso(){
+  var b=document.getElementById('trajAvisoBox'); if(!b)return;
+  b.innerHTML=trajetoSessaoCaiu()?'<div class="verif-card" id="trajAviso"><b>&#9888;&#65039; Trajeto desligado neste aparelho</b><small>Os servi&ccedil;os que marcas como recebidos no Trajeto n&atilde;o est&atilde;o a entrar aqui. Entra outra vez no Trajeto: nada se perde, entram todos.</small><div class="verif-bts"><button type="button" class="vb1" onclick="trajetoAbrirEntrar()">Entrar no Trajeto</button></div></div>':'';
+}
+function trajetoAbrirEntrar(){
+  try{ navTo('cfg'); }catch(e){}
+  var a=document.getElementById('cfgTrajeto'); if(a)a.classList.add('open');
+  _trajMostrarCampos=true; renderTrajetoCfg();
+  setTimeout(function(){ if(a)a.scrollIntoView({behavior:'smooth',block:'center'}); var i=document.getElementById('trajSenha'); if(i)i.focus(); },120);
+  trackEvent('traj_aviso_entrar',{});
+}
 function renderTrajetoCfg(){
+  renderTrajetoAviso();
   var box=document.getElementById('trajetoBox'),acc=document.getElementById('cfgTrajeto'); if(!box||!acc)return;
   acc.style.display=trajApp?'':'none';
   if(!trajApp)return;
@@ -3988,7 +4025,7 @@ function trajetoEntrarAqui(){
   if(!senha){ if(erro)erro.textContent='Escreve a palavra-passe do Trajeto.'; return; }
   trajAuth.signInWithEmailAndPassword(l.email,senha).then(function(cred){
     if(cred.user.uid!==l.trajetoUid){ trajAuth.signOut(); if(erro)erro.textContent='Esta não é a conta do Trajeto que foi ligada.'; return; }
-    _trajMostrarCampos=false; toast('Entraste no Trajeto','ok');
+    _trajMostrarCampos=false; toast('Entraste no Trajeto · a buscar os serviços…','ok'); renderTrajetoAviso();
   }).catch(function(e){ if(erro)erro.textContent=erroAuth(e); });
 }
 function trajetoRemoverAutomaticos(){
