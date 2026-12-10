@@ -325,6 +325,8 @@ body.on-hoje .savebar{display:flex}
 .tut-nav{display:flex;justify-content:space-between;align-items:center}.tut-nav button{background:none;border:0;font-size:13px;color:var(--muted);padding:6px;cursor:pointer}
 .tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
 .grecaptcha-badge{visibility:hidden!important}
+.imp-estado{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);font:600 12.5px inherit;font-family:inherit;color:var(--text);text-align:left;cursor:pointer}.imp-estado b{font-weight:800}.imp-estado.on{background:#EAF6EE;border-color:#BFE3CB;color:#1E6B3A}.imp-estado.off{background:#F3F4F6;color:#4B5563}.imp-estado .ie-t{flex:1;min-width:0}.imp-estado span.seta{margin-left:auto;opacity:.6}
+.ds-tf{display:block;font-size:9px;line-height:1;margin-top:1px}
 .verif-card{background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:20px;padding:14px;margin:0 0 10px;color:#5A3B00}.verif-card b{display:block;font-size:15px;margin-bottom:3px}.verif-card small{display:block;font-size:12.5px;line-height:1.4}.verif-card .verif-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.verif-card button{flex:1;min-width:130px;border:0;border-radius:12px;padding:10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.verif-card .vb1{background:#0B1F3A;color:#fff}.verif-card .vb2{background:#fff;color:#0B1F3A;border:1px solid #E2C48A}
 .lemb-card{display:flex;gap:12px;align-items:center;background:var(--surface,#fff);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
 .lemb-sino{width:46px;height:46px;border-radius:50%;background:#e6f4ec;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
@@ -1052,6 +1054,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <!-- SEMANA -->
     <div class="pg" id="pg-semana">
       <div class="stit">Esta semana</div>
+      <div id="impEstadoSem"></div>
       <div class="wk" id="weekRow"></div>
       <div id="metaSemanalBox"></div>
       <div class="stit">Por plataforma</div>
@@ -1371,7 +1374,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.4 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.5 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1509,7 +1512,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.4</div>
+      <div class="nov-versao">Finance Drive v3.29.5</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1517,6 +1520,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#129534; Impostos e meta: corre&ccedil;&atilde;o</strong>
+          <span>Com os impostos desligados, um dia com Transfer tribut&aacute;vel descontava impostos tamb&eacute;m sobre a Uber e a Bolt. Agora s&oacute; o Transfer paga, e ligar ou desligar os impostos muda a meta como deve. Na Semana passa a aparecer se os impostos est&atilde;o ligados, e o &#129534; marca os dias com Transfer tribut&aacute;vel. E esta janela de novidades passa a aparecer s&oacute; uma vez por atualiza&ccedil;&atilde;o, em todos os teus aparelhos.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1751,7 +1761,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.4';
+var APP_VERSION='3.29.5';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -1784,7 +1794,7 @@ var DB={},CFG={aluguel:280,precoKwh:0.41,taxaOperador:0,moeda:'EUR',pais:'PT',me
   salvarLocal();
   var primeiraVez=!localStorage.getItem(VER_KEY);
   if(primeiraVez){ setTimeout(function(){ mostrarOnboarding(); },600); }
-  else { var versaoVista=localStorage.getItem(VER_KEY); if(versaoVista!==APP_VERSION){ setTimeout(function(){ mostrarNovidades(); },800); } }
+  else { var versaoVista=localStorage.getItem(VER_KEY); if(versaoVista!==APP_VERSION){ setTimeout(function(){ novAgendar(); },800); } }
 })();
 
 function normalizarListaFolgas(lista){
@@ -2387,7 +2397,9 @@ function calcImpostos(r,iso){
   var taxa=taxaIRSef(),tSS=taxaSSef()/100,tIVA=ivaFator();
   var usarSS=CFG.impostos.ativo&&CFG.impostos.usarSS,usarIRS=CFG.impostos.ativo&&CFG.impostos.usarIRS,usarIVA=CFG.impostos.ativo&&CFG.impostos.usarIVA;
   var ss=usarSS?baseSS*tSS:0,irs=usarIRS?baseIRS*(taxa/100):0,iva=usarIVA?baseIVA*tIVA:0;
-  if(!CFG.impostos.ativo){ ss=transferTemImposto(r,'SS')?baseSS*tSS:0; irs=transferTemImposto(r,'IRS')?baseIRS*(taxa/100):0; iva=transferTemImposto(r,'IVA')?baseIVA*tIVA:0; }
+  // v3.29.5: impostos desligados → só o Transfer marcado como tributável paga, e só sobre o próprio Transfer.
+  // (antes usava a base do dia inteiro e cobrava também sobre Uber/Bolt, por isso ligar/desligar quase não mudava nada)
+  if(!CFG.impostos.ativo){ baseSS=transferBaseFiscalPorImposto(r,'SS',iso); baseIRS=transferBaseFiscalPorImposto(r,'IRS',iso); baseIVA=transferBaseFiscalPorImposto(r,'IVA',iso); ss=baseSS*tSS; irs=baseIRS*(taxa/100); iva=baseIVA*tIVA; }
   ss=r2(ss); irs=r2(irs); iva=r2(iva);
   var total=r2(ss+irs+iva),sl=saldo(r,iso),bolso=gastosBolso(r);
   return{ss:ss,irs:irs,iva:iva,total:total,real:r2(sl)-total-r2(bolso),taxaIRS:taxa,base:Math.max(baseSS,baseIRS,baseIVA),baseSS:baseSS,baseIRS:baseIRS,baseIVA:baseIVA,saldo:sl,bolso:bolso,recuperarEnergia:energiaDinheiro(r),usarSS:ss>0,usarIRS:irs>0,usarIVA:iva>0};
@@ -2642,7 +2654,7 @@ function renderKPIs(){
     kpi('euro','Ganhos hoje',moeda(g),'')+
     kpi('timer','Lucro/hora',gph>0?moeda(gph):'-','')+
     kpi('clock','Turno',horas>0?fmtHoras(horas):'-','')+
-    kpi('cal','Ganhos semana',moeda(tg),'');
+    kpi('cal','Ganhos brutos semana',moeda(tg),'');
   // Notas da meta diária (taxa do operador e energia do bolso), como antes.
   var notaMeta=(taxaOperadorValor(r,h)>0?'Taxa operador de '+taxaOperadorPercentual().toFixed(2)+'%'+(taxaOperadorModo()==='liquido'?' (sobre o líquido)':'')+' descontada antes dos impostos. ':'')+(energiaDinheiro(r)>0?'Energia do bolso descontada uma única vez antes de contar para a meta: '+moeda(energiaDinheiro(r))+'.':'');
   document.getElementById('metaDiariaBox').innerHTML=(meta>0&&notaMeta)?'<div class="hero-nota">'+notaMeta+'</div>':'';
@@ -2856,8 +2868,20 @@ function infoBarra(i){
   if(!DB[d]){ toast(diaNome(d)+': sem registo','er'); return; }
   toast(diaNome(d)+' · ganhos '+moeda(v.g)+' · gastos '+moeda(v.gs+v.gd),'ok');
 }
+function renderImpEstadoSem(){
+  var b=document.getElementById('impEstadoSem'); if(!b)return;
+  if(CFG.pais!=='PT'){ b.innerHTML=''; return; }
+  normalizarImpostosCfg(); var on=!!CFG.impostos.ativo;
+  b.innerHTML='<button type="button" class="imp-estado '+(on?'on':'off')+'" onclick="abrirImpostosCfg()">'+'<span class="ie-t">'+(on?'&#129534; <b>Impostos ligados</b> · valores j&aacute; descontados':'&#129534; <b>Impostos desligados</b> · valores antes de impostos')+'</span><span class="seta">&#8250;</span></button>';
+}
+function abrirImpostosCfg(){
+  try{ navTo('cfg'); }catch(e){}
+  var a=document.getElementById('cfgFin'); if(a)a.classList.add('open');
+  setTimeout(function(){ var c=document.getElementById('impostosCard'); if(c)c.scrollIntoView({behavior:'smooth',block:'center'}); },120);
+  trackEvent('imp_estado_abrir',{ativo:!!(CFG.impostos&&CFG.impostos.ativo)});
+}
 function renderSemana(){
-      renderComparativo();
+      renderComparativo(); renderImpEstadoSem();
       var h=hoje(),seg=segunda(h),ds=diasSemana(seg),wHTML='';
       ds.forEach(function(d){
         var r=DB[d]||{},isTod=d===h,isFut=d>h;
@@ -2865,7 +2889,8 @@ function renderSemana(){
         var cls=isFut&&!DB[d]?'ft':(DB[d]?(slW>=0?'pos':'neg'):'');
         if(isTod)cls+=' td';
         var slTxt=DB[d]?(slW>=0?'+':'')+Math.round(slW):'';
-        wHTML+='<div class="dc '+cls+'"><div class="dn">'+diaNome(d)+'</div>'+(DB[d]?'<div class="ds '+(slW>=0?'p':'n')+'">'+slTxt+'</div>':'<div class="ds z">'+(isFolgaISO(d)?'folga':(isFut?'&nbsp;':'-'))+'</div>')+'<div class="dd '+(DB[d]?'h':'e')+'"></div>'+(DB[d]&&isTrajetoTransfer(DB[d])?'<div style="font-size:11px;margin-top:2px"></div>':'')+'</div>';
+        var tfImp=DB[d]&&CFG.pais==='PT'&&(DB[d].outroG||0)>0&&transferImpostosSelecionados(DB[d]).length>0;
+        wHTML+='<div class="dc '+cls+'"><div class="dn">'+diaNome(d)+'</div>'+(DB[d]?'<div class="ds '+(slW>=0?'p':'n')+'">'+slTxt+(tfImp?'<span class="ds-tf" title="Transfer com impostos pr&oacute;prios">&#129534;</span>':'')+'</div>':'<div class="ds z">'+(isFolgaISO(d)?'folga':(isFut?'&nbsp;':'-'))+'</div>')+'<div class="dd '+(DB[d]?'h':'e')+'"></div>'+(DB[d]&&isTrajetoTransfer(DB[d])?'<div style="font-size:11px;margin-top:2px"></div>':'')+'</div>';
       });
       document.getElementById('weekRow').innerHTML=wHTML;
       var reais=ds.filter(function(d){ return d<=h&&DB[d]; });
@@ -3432,9 +3457,24 @@ function limpar(){
 }
 function mostrarOnboarding(){ trackEvent('mostrar_onboarding'); obAbrir(1); }
 function fecharOnboarding(irConfig){ trackEvent('fechar_onboarding',{ir_config:!!irConfig}); document.getElementById('onboardOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); if(irConfig)navTo('cfg'); }
-function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); try{ var dsp=typeof tnDisponivel==='function'&&tnDisponivel(); document.querySelectorAll('#novidadesOverlay .nov-tn').forEach(function(e){ e.style.display=dsp?'':'none'; }); document.querySelectorAll('#novidadesOverlay .nov-sem-tn').forEach(function(e){ e.style.display=dsp?'none':''; }); }catch(e){} try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
+// v3.29.5: novidades só UMA vez por versão, e contam para todos os aparelhos da mesma conta.
+// Fica marcado como visto logo que aparece (mesmo que a app seja fechada sem tocar em Fechar).
+var _novDecidido=false;
+function novPrecisa(){ var l=null; try{ l=localStorage.getItem(VER_KEY); }catch(e){} return l!==APP_VERSION&&CFG.novVista!==APP_VERSION; }
+function novMarcarVista(){ try{ localStorage.setItem(VER_KEY,APP_VERSION); }catch(e){} if(CFG.novVista!==APP_VERSION){ CFG.novVista=APP_VERSION; if(_syncPronto)saveData(); else { try{ localStorage.setItem(CFG_KEY,JSON.stringify(CFG)); }catch(e){} } } }
+function novAgendar(){
+  var t0=Date.now();
+  (function tentar(){
+    if(_novDecidido)return;
+    // com conta: espera pela nuvem (até 2,5 s) para saber se já viste noutro aparelho
+    if(fbUser&&!_syncPronto&&Date.now()-t0<2500){ setTimeout(tentar,250); return; }
+    _novDecidido=true;
+    if(novPrecisa())mostrarNovidades(); else { try{ localStorage.setItem(VER_KEY,APP_VERSION); }catch(e){} }
+  })();
+}
+function mostrarNovidades(){ trackEvent('mostrar_novidades',{version:APP_VERSION}); novMarcarVista(); try{ var dsp=typeof tnDisponivel==='function'&&tnDisponivel(); document.querySelectorAll('#novidadesOverlay .nov-tn').forEach(function(e){ e.style.display=dsp?'':'none'; }); document.querySelectorAll('#novidadesOverlay .nov-sem-tn').forEach(function(e){ e.style.display=dsp?'none':''; }); }catch(e){} try{ document.querySelectorAll('#novidadesOverlay .nov-pt').forEach(function(e){ e.style.display=CFG.pais==='BR'?'none':''; }); document.querySelectorAll('#novidadesOverlay .nov-br').forEach(function(e){ e.style.display=CFG.pais==='BR'?'':'none'; }); }catch(e){} document.getElementById('novidadesOverlay').classList.add('show'); }
 function novVerTutorial(){ trackEvent('novidades_ver_tutorial',{version:APP_VERSION}); fecharNovidades(); setTimeout(function(){ tutIniciar(true); },350); }
-function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); localStorage.setItem(VER_KEY,APP_VERSION); try{ lembConviteDepois(); }catch(e){} }
+function fecharNovidades(){ trackEvent('fechar_novidades',{version:APP_VERSION}); document.getElementById('novidadesOverlay').classList.remove('show'); novMarcarVista(); try{ lembConviteDepois(); }catch(e){} }
 
 // ── Confirmação no estilo da app (substitui confirm/prompt) ───────────
 var _confResolve=null,_confOpts={};
