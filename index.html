@@ -326,7 +326,8 @@ body.on-hoje .savebar{display:flex}
 .tut-nav button.on{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
 .grecaptcha-badge{visibility:hidden!important}
 .imp-estado{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);font:600 12.5px inherit;font-family:inherit;color:var(--text);text-align:left;cursor:pointer}.imp-estado b{font-weight:800}.imp-estado.on{background:#EAF6EE;border-color:#BFE3CB;color:#1E6B3A}.imp-estado.off{background:#F3F4F6;color:#4B5563}.imp-estado .ie-t{flex:1;min-width:0}.imp-estado span.seta{margin-left:auto;opacity:.6}
-.ds-tf{display:block;font-size:9px;line-height:1;margin-top:1px}
+.ds-tf{display:block;font-size:9px;line-height:1;margin-top:2px;letter-spacing:-1px}
+.leg-tf{font-size:11px;color:var(--muted);text-align:center;margin:-4px 0 10px}.leg-tf:empty{display:none}
 .verif-card{background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:20px;padding:14px;margin:0 0 10px;color:#5A3B00}.verif-card b{display:block;font-size:15px;margin-bottom:3px}.verif-card small{display:block;font-size:12.5px;line-height:1.4}.verif-card .verif-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.verif-card button{flex:1;min-width:130px;border:0;border-radius:12px;padding:10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.verif-card .vb1{background:#0B1F3A;color:#fff}.verif-card .vb2{background:#fff;color:#0B1F3A;border:1px solid #E2C48A}
 .lemb-card{display:flex;gap:12px;align-items:center;background:var(--surface,#fff);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
 .lemb-sino{width:46px;height:46px;border-radius:50%;background:#e6f4ec;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
@@ -1056,6 +1057,7 @@ body.on-hoje .tn-dockbar{display:none!important}
       <div class="stit">Esta semana</div>
       <div id="impEstadoSem"></div>
       <div class="wk" id="weekRow"></div>
+      <div class="leg-tf" id="legTfSem"></div>
       <div id="metaSemanalBox"></div>
       <div class="stit">Por plataforma</div>
       <div class="plat-g" id="platGrid"></div>
@@ -1524,7 +1526,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
           <strong>&#129534; Impostos e meta: corre&ccedil;&atilde;o</strong>
-          <span>Com os impostos desligados, um dia com Transfer tribut&aacute;vel descontava impostos tamb&eacute;m sobre a Uber e a Bolt. Agora s&oacute; o Transfer paga, e ligar ou desligar os impostos muda a meta como deve. Na Semana passa a aparecer se os impostos est&atilde;o ligados, e o &#129534; marca os dias com Transfer tribut&aacute;vel. E esta janela de novidades passa a aparecer s&oacute; uma vez por atualiza&ccedil;&atilde;o, em todos os teus aparelhos.</span>
+          <span>Com os impostos desligados, um dia com Transfer tribut&aacute;vel descontava impostos tamb&eacute;m sobre a Uber e a Bolt. Agora s&oacute; o Transfer paga, e ligar ou desligar os impostos muda a meta como deve. Na Semana passa a aparecer se os impostos est&atilde;o ligados; &#128663; marca os dias com Transfer e &#128663;&#129534; os Transfers com impostos. E esta janela de novidades passa a aparecer s&oacute; uma vez por atualiza&ccedil;&atilde;o, em todos os teus aparelhos.</span>
         </div>
       </div>
       <div class="nov-item">
@@ -2868,6 +2870,7 @@ function infoBarra(i){
   if(!DB[d]){ toast(diaNome(d)+': sem registo','er'); return; }
   toast(diaNome(d)+' · ganhos '+moeda(v.g)+' · gastos '+moeda(v.gs+v.gd),'ok');
 }
+var _semTemTf=false;
 function renderImpEstadoSem(){
   var b=document.getElementById('impEstadoSem'); if(!b)return;
   if(CFG.pais!=='PT'){ b.innerHTML=''; return; }
@@ -2882,17 +2885,21 @@ function abrirImpostosCfg(){
 }
 function renderSemana(){
       renderComparativo(); renderImpEstadoSem();
-      var h=hoje(),seg=segunda(h),ds=diasSemana(seg),wHTML='';
+      var h=hoje(),seg=segunda(h),ds=diasSemana(seg),wHTML=''; _semTemTf=false;
       ds.forEach(function(d){
         var r=DB[d]||{},isTod=d===h,isFut=d>h;
         var slW=DB[d]?saldoReal(DB[d],d):null;
         var cls=isFut&&!DB[d]?'ft':(DB[d]?(slW>=0?'pos':'neg'):'');
         if(isTod)cls+=' td';
         var slTxt=DB[d]?(slW>=0?'+':'')+Math.round(slW):'';
-        var tfImp=DB[d]&&CFG.pais==='PT'&&(DB[d].outroG||0)>0&&transferImpostosSelecionados(DB[d]).length>0;
-        wHTML+='<div class="dc '+cls+'"><div class="dn">'+diaNome(d)+'</div>'+(DB[d]?'<div class="ds '+(slW>=0?'p':'n')+'">'+slTxt+(tfImp?'<span class="ds-tf" title="Transfer com impostos pr&oacute;prios">&#129534;</span>':'')+'</div>':'<div class="ds z">'+(isFolgaISO(d)?'folga':(isFut?'&nbsp;':'-'))+'</div>')+'<div class="dd '+(DB[d]?'h':'e')+'"></div>'+(DB[d]&&isTrajetoTransfer(DB[d])?'<div style="font-size:11px;margin-top:2px"></div>':'')+'</div>';
+        // 🚗 = teve Transfer (manual ou do Trajeto) · 🚗🧾 = Transfer com impostos próprios
+        var temTf=!!(DB[d]&&(((DB[d].outroG||0)>0)||trajetoAutoValor(DB[d])>0));
+        var tfImp=temTf&&CFG.pais==='PT'&&(DB[d].outroG||0)>0&&transferImpostosSelecionados(DB[d]).length>0;
+        if(temTf)_semTemTf=true;
+        wHTML+='<div class="dc '+cls+'"><div class="dn">'+diaNome(d)+'</div>'+(DB[d]?'<div class="ds '+(slW>=0?'p':'n')+'">'+slTxt+(temTf?'<span class="ds-tf" title="'+(tfImp?'Transfer com impostos':'Transfer')+'">&#128663;'+(tfImp?'&#129534;':'')+'</span>':'')+'</div>':'<div class="ds z">'+(isFolgaISO(d)?'folga':(isFut?'&nbsp;':'-'))+'</div>')+'<div class="dd '+(DB[d]?'h':'e')+'"></div>'+(DB[d]&&isTrajetoTransfer(DB[d])?'<div style="font-size:11px;margin-top:2px"></div>':'')+'</div>';
       });
       document.getElementById('weekRow').innerHTML=wHTML;
+      var lgT=document.getElementById('legTfSem'); if(lgT)lgT.innerHTML=_semTemTf?'&#128663; Transfer &nbsp;·&nbsp; &#128663;&#129534; Transfer com impostos':'';
       var reais=ds.filter(function(d){ return d<=h&&DB[d]; });
       var tu=reais.reduce(function(a,d){ return a+(DB[d].uber||0); },0),tb=reais.reduce(function(a,d){ return a+(DB[d].bolt||0); },0),to=reais.reduce(function(a,d){ return a+(DB[d].outroG||0)+trajetoAutoValor(DB[d]); },0);
       var trajSem=somaTrajeto(reais);
