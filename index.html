@@ -1384,7 +1384,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.6 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.7 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1448,6 +1448,7 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button class="modal-close" id="modalClose" aria-label="Fechar">&#10005;</button>
     </div>
     <div class="modal-date" id="modalDate"></div>
+    <div id="mParadoBox"></div>
     <div class="plat-inputs">
       <div class="plat-in plat-uber">
         <div class="fld-lbl">Uber</div>
@@ -1522,7 +1523,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.6</div>
+      <div class="nov-versao">Finance Drive v3.29.7</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1530,6 +1531,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128295; Carro parado no Hist&oacute;rico</strong>
+          <span>Agora tamb&eacute;m marcas o carro parado ao editar um dia no Hist&oacute;rico e em Configura&ccedil;&otilde;es &rsaquo; Registar dia anterior. Os dias marcados mostram &#128295; na lista. Corrigido: editar um dia j&aacute; n&atilde;o apaga a marca&ccedil;&atilde;o de carro parado.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1779,7 +1787,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.6';
+var APP_VERSION='3.29.7';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -2937,6 +2945,7 @@ function scGuardar(){
   if(Object.keys(r).length)DB[iso]=r; else delete DB[iso];
   saveData(); scFechar();
   try{ renderAll(); }catch(e){ try{ renderSemana(); renderHoje(); }catch(e2){} }
+  try{ if(editingISO===iso){ renderMParado(); } renderHist(); renderHeader(); }catch(e3){}
   toast(_scEsc?'Carro parado: aluguer do dia não conta':'Dia normal: aluguer volta a contar','ok');
   trackEvent('carro_parado_guardar',{motivo:_scEsc||'nenhum'});
 }
@@ -3120,7 +3129,17 @@ function abrirModal(iso){
     }
   },50);
   var mta=document.getElementById('mTrajetoAuto'); if(mta)mta.innerHTML=htmlTrajetoAuto(r,'Recebidos neste dia no app Trajeto · muda-se no Trajeto');
+  renderMParado();
   document.getElementById('modalOverlay').classList.add('show');
+}
+// v3.29.7: carro parado também no Editar dia (Histórico e Registar dia anterior)
+function renderMParado(){
+  var b=document.getElementById('mParadoBox'),iso=editingISO; if(!b)return; if(!iso){ b.innerHTML=''; return; }
+  var k=DB[iso]&&DB[iso].semCarro;
+  if(k&&SC_OPS[k]){
+    var dsc=descontoParado(iso),alT=alDia(iso),txt=isFolgaISO(iso)?'dia de folga':(dsc>=alT-0.005?'aluguer deste dia n&atilde;o conta':'aluguer: '+moeda(alT-dsc)+' (desconto de '+moeda(dsc)+')');
+    b.innerHTML='<div class="parado-card" style="margin:4px 0 12px"><span style="font-size:24px">'+SC_OPS[k].ic+'</span><span><b>Carro parado</b>'+SC_OPS[k].t+' · '+txt+'</span><button type="button" onclick="scAbrir(editingISO)">Alterar</button></div>';
+  } else b.innerHTML='<button type="button" class="btn-parado" id="mBtnParado" style="margin:0 auto 12px" onclick="scAbrir(editingISO)">&#128295; O carro ficou parado neste dia?</button>';
 }
 function fecharModal(){ document.getElementById('modalOverlay').classList.remove('show'); editingISO=''; }
 function salvarModal(){
@@ -3128,6 +3147,7 @@ function salvarModal(){
   var u=pf(document.getElementById('mUber').value),b=pf(document.getElementById('mBolt').value),og=pf(document.getElementById('mOutroG').value),c=pf(document.getElementById('mComida').value),o2=pf(document.getElementById('mOutroG2').value),kms=pf(document.getElementById('mKms').value);
   var ini=document.getElementById('mHoraInicio').value,fim=document.getElementById('mHoraFim').value;
   var mAlm2=document.getElementById('mAlmoco'); var almoco2=mAlm2?mAlm2.checked:false;
+  if(!u&&!b&&!og&&!c&&!o2&&DB[editingISO]&&DB[editingISO].semCarro&&!pf((document.getElementById('mEnergia')||{}).value)&&!pf((document.getElementById('mEnergiaKwh')||{}).value)&&!pf((document.getElementById('mCombustivel')||{}).value)){ var o0=DB[editingISO],r0={semCarro:o0.semCarro}; if(typeof o0.semCarroDesc==='number')r0.semCarroDesc=o0.semCarroDesc; if(o0.trajetoAuto)r0.trajetoAuto=o0.trajetoAuto; var i0=editingISO; DB[i0]=r0; salvarLocal(); fecharModal(); renderHist(); renderHeader(); if(i0===hoje()){ renderKPIs(); renderResumoDia(); } toast('Carro parado guardado','ok'); return; }
   var tm=lerTransferMeta('m');
   var rec={uber:u,bolt:b,outroG:og,comida:c,outroG2:o2,kms:kms,horaInicio:ini,horaFim:fim,almoco:almoco2,transferTomador:tm.tomador,transferTomadorOutro:tm.tomadorOutro,transferOperador:tm.operador,transferImpostos:tm.impostos};
   if(isEletrico()){
@@ -3140,6 +3160,7 @@ function salvarModal(){
   if(!u&&!b&&!og&&!(rec.energia||0)&&!(rec.energiaKwh||0)&&!(rec.combustivel||0)&&!c&&!o2){ trackEvent('erro_guardar_dia',{motivo:'sem_valores'}); toast('Insere pelo menos um valor!','er'); return; }
   var isoEditado=editingISO;
   if(DB[isoEditado]&&DB[isoEditado].trajetoAuto)rec.trajetoAuto=DB[isoEditado].trajetoAuto;
+  if(DB[isoEditado]&&DB[isoEditado].semCarro){ rec.semCarro=DB[isoEditado].semCarro; if(typeof DB[isoEditado].semCarroDesc==='number')rec.semCarroDesc=DB[isoEditado].semCarroDesc; }
   DB[isoEditado]=rec; salvarLocal();
   trackEvent('salvar_edicao_dia',{
     pais:CFG.pais,
@@ -3309,6 +3330,7 @@ function renderHist(){
             '<div class="hi-dt">'+diaNome(iso)+', '+fmtData(iso)+'</div>'+
             '<div class="hi-g">Ganhos: '+moeda(g)+' \u00b7 Frota: '+moeda(eT)+(eDin>0?' \u00b7 Bolso: '+moeda(eDin):'')+'</div>'+
             (parts.length||extra?'<div class="hi-pl">'+parts.join(' \u00b7 ')+extra+'</div>':'')+
+            (r.semCarro&&SC_OPS[r.semCarro]?'<div class="hi-pl" style="color:#9A6400;font-weight:600">'+SC_OPS[r.semCarro].ic+' Carro parado · '+SC_OPS[r.semCarro].t+'</div>':'')+
           '</div>'+
           '<div class="hi-r"><div class="hi-sl '+(pos2?'p':'n')+'">'+moeda(sl2)+'</div>'+(traj>0?'<div style="font-size:11px;color:var(--muted);margin-top:2px">frota '+moeda(sl2-traj)+' + <span style="color:var(--green)"> '+moeda(traj)+'</span></div>':'')+'<div class="hi-edit">editar</div></div>'+
         '</div>';
