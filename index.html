@@ -327,6 +327,12 @@ body.on-hoje .savebar{display:flex}
 .grecaptcha-badge{visibility:hidden!important}
 .imp-estado{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);font:600 12.5px inherit;font-family:inherit;color:var(--text);text-align:left;cursor:pointer}.imp-estado b{font-weight:800}.imp-estado.on{background:#EAF6EE;border-color:#BFE3CB;color:#1E6B3A}.imp-estado.off{background:#F3F4F6;color:#4B5563}.imp-estado .ie-t{flex:1;min-width:0}.imp-estado span.seta{margin-left:auto;opacity:.6}
 .ds-tf{display:block;font-size:9px;line-height:1;margin-top:2px;letter-spacing:-1px}
+.dc-tap{cursor:pointer}
+.sc-op{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin:0 0 8px;border:1.5px solid var(--border,#e5e7eb);border-radius:14px;background:var(--card,#fff);font-family:inherit;font-size:15px;font-weight:600;color:var(--text);text-align:left;cursor:pointer}.sc-op small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}.sc-op.on{border-color:var(--green);background:#EAF6EE}.sc-op .ic{font-size:22px}
+.sc-modos{display:flex;gap:6px;margin:0 0 10px}.sc-modos button{flex:1;border:1.5px solid var(--border,#e5e7eb);background:var(--card,#fff);border-radius:12px;padding:9px 4px;font-family:inherit;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}.sc-modos button small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}.sc-modos button.on{border-color:var(--green);background:#EAF6EE}
+.sc-al{display:flex;justify-content:space-between;align-items:center;background:#FFF7E6;border:1px solid #F5C26B;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:4px 0 12px;color:#5A3B00}
+.parado-card{display:flex;align-items:center;gap:10px;background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:18px;padding:12px 14px;margin:10px 0;color:#5A3B00;font-size:13.5px}.parado-card b{display:block;font-size:15px}.parado-card button{margin-left:auto;border:0;background:#fff;border:1px solid #E2C48A;border-radius:10px;padding:8px 10px;font-family:inherit;font-weight:700;font-size:12.5px;color:#0B1F3A;cursor:pointer}
+.btn-parado{display:block;margin:2px auto 12px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:underline;cursor:pointer}
 .leg-tf{font-size:11px;color:var(--muted);text-align:center;margin:-4px 0 10px}.leg-tf:empty{display:none}
 .verif-card{background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:20px;padding:14px;margin:0 0 10px;color:#5A3B00}.verif-card b{display:block;font-size:15px;margin-bottom:3px}.verif-card small{display:block;font-size:12.5px;line-height:1.4}.verif-card .verif-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.verif-card button{flex:1;min-width:130px;border:0;border-radius:12px;padding:10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.verif-card .vb1{background:#0B1F3A;color:#fff}.verif-card .vb2{background:#fff;color:#0B1F3A;border:1px solid #E2C48A}
 .lemb-card{display:flex;gap:12px;align-items:center;background:var(--surface,#fff);border-radius:20px;padding:14px;margin:0 0 6px;box-shadow:0 1px 2px rgba(11,31,58,.05)}
@@ -970,6 +976,8 @@ body.on-hoje .tn-dockbar{display:none!important}
       <div id="lembCardBox"></div>
       <div id="turnoBox"></div>
       <div id="kpiGrid"></div>
+      <div id="paradoHojeBox"></div>
+      <button type="button" class="btn-parado" id="btnParadoHoje" onclick="scAbrir(hoje())">&#128295; O carro ficou parado hoje?</button>
       <div id="metaDiariaBox"></div>
       <div id="cofreHoje"></div>
       <div class="kpi-g" id="kpiMini"></div>
@@ -1376,7 +1384,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.5 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.6 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1514,7 +1522,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.5</div>
+      <div class="nov-versao">Finance Drive v3.29.6</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1522,6 +1530,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128295; Carro parado</strong>
+          <span>Se o carro for para a oficina (ou ficar parado por outro motivo), marca o dia e o aluguer desse dia deixa de contar: o dia inteiro (por defeito), meio dia ou o valor que a frota descontar. No Hoje toca em &laquo;O carro ficou parado hoje?&raquo;; para outro dia, toca no dia na Semana. A folga, a meta e os outros dias n&atilde;o mudam.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1730,6 +1745,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <div class="tut-ov" id="tutOverlay"><div class="tut-hole" id="tutHole"></div><div class="tut-tip" id="tutTip"></div></div>
 
 <!-- Entrar / criar conta (v3.12) -->
+<div class="lemb-ov" id="scOverlay" onclick="if(event.target===this)scFechar()"><div class="lemb-sheet" id="scSheet"></div></div>
 <div class="lemb-ov" id="lembOverlay" onclick="if(event.target===this)fecharLembConvite()"><div class="lemb-sheet" id="lembSheet"></div></div>
 <div class="login-overlay" id="loginOverlay">
   <div class="login-box">
@@ -1763,7 +1779,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.5';
+var APP_VERSION='3.29.6';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -2020,7 +2036,12 @@ function isFolgaISO(iso){
   if(!iso)return false;
   return folgasDaSemana(iso).indexOf(diaSemanaISO(iso))>=0;
 }
-function alDiaISO(iso){ return isFolgaISO(iso)?0:alDia(iso); }
+// v3.29.6: dia com o carro parado (oficina, avaria…) não paga aluguer. Os outros dias não mudam.
+function carroParado(iso){ return !!(iso&&DB[iso]&&DB[iso].semCarro); }
+function diaTrabalhado(r){ return !!(r&&temRegistoManual(r)&&!(r.semCarro&&!((r.uber||0)+(r.bolt||0)+(r.outroG||0)))); }
+// desconto: por defeito o dia inteiro; pode ser meio dia ou outro valor (semCarroDesc, em €)
+function descontoParado(iso){ if(!carroParado(iso)||isFolgaISO(iso))return 0; var a=alDia(iso),d=DB[iso].semCarroDesc; if(typeof d!=='number'||isNaN(d))return a; return Math.max(0,Math.min(a,d)); }
+function alDiaISO(iso){ if(isFolgaISO(iso))return 0; return Math.max(0,alDia(iso)-descontoParado(iso)); }
 function aluguelRegisto(iso){ return (iso&&DB[iso])?alDiaISO(iso):0; }
 function kwhParaEuro(kwh){ return (kwh||0)*CFG.precoKwh; }
 function calcEnergia(eE,eK){ return (eE||0)+kwhParaEuro(eK||0); }
@@ -2057,7 +2078,7 @@ var MESES_S=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','
 function diaNome(iso){ return DIAS[new Date(iso+'T12:00:00').getDay()]; }
 // v3.13: r.trajetoAuto = serviços recebidos no app Trajeto Transfer (preenchido pela ligação; sem taxa do operador e sem impostos)
 function trajetoAutoValor(r){ var t=r&&r.trajetoAuto; var v=t?parseFloat(t.total):0; return (isNaN(v)||v<0)?0:v; }
-function temRegistoManual(r){ if(!r)return false; return Object.keys(r).some(function(k){ return k!=='trajetoAuto'; }); }
+function temRegistoManual(r){ if(!r)return false; return Object.keys(r).some(function(k){ return k!=='trajetoAuto'&&k!=='semCarro'; })||!!r.semCarro; }
 function ganhos(r){ if(!r)return 0; return (r.uber||0)+(r.bolt||0)+(r.outroG||0)+trajetoAutoValor(r); }
 function taxaOperadorPercentual(){ var v=parseFloat(CFG.taxaOperador); return (isNaN(v)||v<0)?0:Math.min(100,v); }
 function transferOperadorAplicavel(r){ return !r||typeof r.transferOperador==='undefined'?true:!!r.transferOperador; }
@@ -2601,7 +2622,7 @@ function semanaDoAno(d){
 function renderHeader(){
   var now=new Date();
   document.getElementById('hdrDate').textContent=DIAS_FULL[now.getDay()]+', '+now.getDate()+' '+MESES_S[now.getMonth()];
-  var regs=diasSemana(segunda(hoje())).filter(function(d){ return DB[d]&&temRegistoManual(DB[d]); }).length;
+  var regs=diasSemana(segunda(hoje())).filter(function(d){ return DB[d]&&diaTrabalhado(DB[d]); }).length;
   document.getElementById('hdrWeek').textContent='Semana '+semanaDoAno(now)+' · '+regs+'/'+diasTrabalhoMeta()+' dias';
   document.getElementById('chipAl').textContent=sim()+alDia().toFixed(2)+'/dia';
   var pkb=document.getElementById('precoKwhBadge'); if(pkb)pkb.textContent=sim()+CFG.precoKwh.toFixed(2)+'/kWh';
@@ -2679,7 +2700,7 @@ function atualizarHorasTotal(){
 }
 
 function renderResumoDia(){
-      var h=hoje(),r=DB[h]||{},g=ganhos(r),eT=energiaGastos(r),sl=saldo(r,h),al=alDiaISO(h),pos=sl>=0;
+      var h=hoje(),r=DB[h]||{},g=ganhos(r),eT=energiaGastos(r),sl=saldo(r,h),al=alDiaISO(h),pos=sl>=0; try{ renderParadoHoje(); }catch(e){}
       var horas=r.horaInicio&&r.horaFim?calcHoras(r.horaInicio,r.horaFim,r.almoco||false):0;
       var imp=calcImpostos(r,h);
       var slRealFinal=saldoReal(r,h);
@@ -2829,7 +2850,7 @@ function guardar(){
   }
   if(!u&&!b&&!og&&!(rec.energia||0)&&!(rec.energiaKwh||0)&&!(rec.combustivel||0)&&!c&&!o2){ trackEvent('erro_guardar_dia',{motivo:'sem_valores'}); toast('Insere pelo menos um valor!','er'); return; }
   var hojeKey=hoje();
-  if(DB[hojeKey]&&temRegistoManual(DB[hojeKey])){
+  if(DB[hojeKey]&&temRegistoManual(DB[hojeKey])&&diaTrabalhado(DB[hojeKey])){
     confirmSheet({titulo:'Substituir o registo de hoje?',msg:'Já existe um registo guardado para hoje. Se continuares, ele é substituído pelos valores que acabaste de inserir.',ok:'Substituir'}).then(function(ok){
       if(!ok){ toast('Ação cancelada. O registo de hoje foi mantido.','er'); return; }
       concluirGuardar(hojeKey,rec);
@@ -2840,6 +2861,7 @@ function guardar(){
 }
 function concluirGuardar(hojeKey,rec){
   if(DB[hojeKey]&&DB[hojeKey].trajetoAuto)rec.trajetoAuto=DB[hojeKey].trajetoAuto;
+  if(DB[hojeKey]&&DB[hojeKey].semCarro){ rec.semCarro=DB[hojeKey].semCarro; if(typeof DB[hojeKey].semCarroDesc==='number')rec.semCarroDesc=DB[hojeKey].semCarroDesc; }
   DB[hojeKey]=rec;
   salvarLocal();
   var dadosEventoDia={
@@ -2870,7 +2892,61 @@ function infoBarra(i){
   if(!DB[d]){ toast(diaNome(d)+': sem registo','er'); return; }
   toast(diaNome(d)+' · ganhos '+moeda(v.g)+' · gastos '+moeda(v.gs+v.gd),'ok');
 }
-var _semTemTf=false;
+var _semTemTf=false,_semTemParado=false;
+// ══ v3.29.6: carro parado (oficina / avaria / sem carro) ══
+var _scDia=null,_scEsc='',_scModo='dia',_scValor='';
+var SC_OPS={oficina:{ic:'&#128295;',t:'Oficina / manuten&ccedil;&atilde;o',s:'O carro foi para revis&atilde;o ou repara&ccedil;&atilde;o'},avaria:{ic:'&#9888;&#65039;',t:'Avaria / acidente',s:'O carro ficou parado por um problema'},outro:{ic:'&#128683;',t:'Sem carro (outro motivo)',s:'Ex.: a frota n&atilde;o entregou o carro'}};
+function scAbrir(iso){
+  _scDia=iso; _scEsc=(DB[iso]&&DB[iso].semCarro)||'';
+  var dd=DB[iso]&&DB[iso].semCarroDesc,a=alDia(iso);
+  if(typeof dd!=='number'){ _scModo='dia'; _scValor=''; } else if(Math.abs(dd-a/2)<0.005){ _scModo='meio'; _scValor=''; } else { _scModo='valor'; _scValor=String(dd).replace('.',','); }
+  scRender(); var o=document.getElementById('scOverlay'); if(o)o.classList.add('show');
+  trackEvent('carro_parado_abrir',{});
+}
+function scFechar(){ var o=document.getElementById('scOverlay'); if(o)o.classList.remove('show'); }
+function scEscolher(k){ _scEsc=(_scEsc===k?'':k); scRender(); }
+function scModo(m){ _scModo=m; scRender(); if(m==='valor'){ setTimeout(function(){ var i=document.getElementById('scValor'); if(i)i.focus(); },50); } }
+function scDescEscolhido(iso){ var a=alDia(iso); if(_scModo==='meio')return a/2; if(_scModo==='valor'){ var v=pf(_scValor); return Math.max(0,Math.min(a,isNaN(v)?0:v)); } return a; }
+function scValorInput(el){ _scValor=el.value; var b=document.getElementById('scAlTxt'); if(b)b.innerHTML=scAlHtml(); }
+function scAlHtml(){ var iso=_scDia,a=alDia(iso); if(!_scEsc)return moeda(a); var d=scDescEscolhido(iso); return '<s style="opacity:.6">'+moeda(a)+'</s> &rarr; '+moeda(Math.max(0,a-d)); }
+function scDataTxt(iso){ var d=new Date(iso+'T12:00:00'); return (iso===hoje()?'Hoje · ':'')+DIAS_FULL[d.getDay()]+', '+d.getDate()+' '+MESES_S[d.getMonth()]; }
+function scRender(){
+  var iso=_scDia,b=document.getElementById('scSheet'); if(!b||!iso)return;
+  var folga=isFolgaISO(iso),al=folga?0:alDia(iso);
+  var h='<div style="font-size:12.5px;color:var(--muted);font-weight:600">'+scDataTxt(iso)+'</div><div style="font-size:20px;font-weight:800;margin:2px 0 6px">O carro ficou parado?</div>'+
+    '<p style="font-size:13.5px;color:var(--muted);margin:0 0 12px">Marca o motivo e o aluguer deste dia deixa de contar (todo, meio dia ou o valor que escolheres). A folga, a meta e os outros dias n&atilde;o mudam.</p>';
+  if(folga){ h+='<div class="sc-al">Este dia j&aacute; &eacute; folga: n&atilde;o paga aluguer.</div>'; }
+  else h+='<div class="sc-al"><span>Aluguer deste dia</span><b id="scAlTxt">'+scAlHtml()+'</b></div>';
+  Object.keys(SC_OPS).forEach(function(k){ var o=SC_OPS[k]; h+='<button type="button" class="sc-op'+(_scEsc===k?' on':'')+'" onclick="scEscolher(\''+k+'\')"><span class="ic">'+o.ic+'</span><span>'+o.t+'<small>'+o.s+'</small></span></button>'; });
+  if(_scEsc&&!folga){
+    h+='<div style="font-size:13px;font-weight:700;margin:6px 0 6px">Quanto a frota desconta?</div><div class="sc-modos">'+
+      '<button type="button" class="'+(_scModo==='dia'?'on':'')+'" onclick="scModo(\'dia\')">Dia inteiro<small>'+moeda(al)+'</small></button>'+
+      '<button type="button" class="'+(_scModo==='meio'?'on':'')+'" onclick="scModo(\'meio\')">Meio dia<small>'+moeda(al/2)+'</small></button>'+
+      '<button type="button" class="'+(_scModo==='valor'?'on':'')+'" onclick="scModo(\'valor\')">Outro valor<small>&#9998;</small></button></div>';
+    if(_scModo==='valor')h+='<div class="iw" style="margin:0 0 10px"><input type="text" inputmode="decimal" id="scValor" placeholder="Valor descontado (m&aacute;x. '+moeda(al)+')" value="'+escHtml(_scValor)+'" oninput="scValorInput(this)" style="padding:11px 12px"></div>';
+  }
+  h+='<div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="btn btn-outline" style="flex:1" onclick="scFechar()">Cancelar</button><button type="button" class="btn btn-green" style="flex:1" onclick="scGuardar()">Guardar</button></div>';
+  if(DB[iso]&&DB[iso].semCarro)h+='<button type="button" class="btn-parado" onclick="_scEsc=\'\';scGuardar()">O carro n&atilde;o ficou parado (desfazer)</button>';
+  b.innerHTML=h;
+}
+function scGuardar(){
+  var iso=_scDia; if(!iso)return;
+  var r=DB[iso]?Object.assign({},DB[iso]):{};
+  if(_scEsc){ r.semCarro=_scEsc; if(_scModo==='dia'||isFolgaISO(iso))delete r.semCarroDesc; else r.semCarroDesc=Math.round(scDescEscolhido(iso)*100)/100; }
+  else { delete r.semCarro; delete r.semCarroDesc; }
+  if(Object.keys(r).length)DB[iso]=r; else delete DB[iso];
+  saveData(); scFechar();
+  try{ renderAll(); }catch(e){ try{ renderSemana(); renderHoje(); }catch(e2){} }
+  toast(_scEsc?'Carro parado: aluguer do dia não conta':'Dia normal: aluguer volta a contar','ok');
+  trackEvent('carro_parado_guardar',{motivo:_scEsc||'nenhum'});
+}
+function renderParadoHoje(){
+  var b=document.getElementById('paradoHojeBox'),bt=document.getElementById('btnParadoHoje'),h=hoje(); if(!b)return;
+  var k=DB[h]&&DB[h].semCarro;
+  var dsc=descontoParado(h),alT=alDia(h),txtD=isFolgaISO(h)?'dia de folga':(dsc>=alT-0.005?'aluguer de hoje n&atilde;o conta':'aluguer de hoje: '+moeda(alT-dsc)+' (desconto de '+moeda(dsc)+')');
+  b.innerHTML=k?'<div class="parado-card"><span style="font-size:24px">'+SC_OPS[k].ic+'</span><span><b>Carro parado hoje</b>'+SC_OPS[k].t+' · '+txtD+'</span><button type="button" onclick="scAbrir(hoje())">Alterar</button></div>':'';
+  if(bt)bt.style.display=k?'none':'';
+}
 function renderImpEstadoSem(){
   var b=document.getElementById('impEstadoSem'); if(!b)return;
   if(CFG.pais!=='PT'){ b.innerHTML=''; return; }
@@ -2885,7 +2961,7 @@ function abrirImpostosCfg(){
 }
 function renderSemana(){
       renderComparativo(); renderImpEstadoSem();
-      var h=hoje(),seg=segunda(h),ds=diasSemana(seg),wHTML=''; _semTemTf=false;
+      var h=hoje(),seg=segunda(h),ds=diasSemana(seg),wHTML=''; _semTemTf=false; _semTemParado=false;
       ds.forEach(function(d){
         var r=DB[d]||{},isTod=d===h,isFut=d>h;
         var slW=DB[d]?saldoReal(DB[d],d):null;
@@ -2894,12 +2970,14 @@ function renderSemana(){
         var slTxt=DB[d]?(slW>=0?'+':'')+Math.round(slW):'';
         // 🚗 = teve Transfer (manual ou do Trajeto) · 🚗🧾 = Transfer com impostos próprios
         var temTf=!!(DB[d]&&(((DB[d].outroG||0)>0)||trajetoAutoValor(DB[d])>0));
+        var parado=carroParado(d)&&!ganhos(DB[d]); if(carroParado(d))_semTemParado=true;
+        if(parado)slTxt='&#128295;';
         var tfImp=temTf&&CFG.pais==='PT'&&(DB[d].outroG||0)>0&&transferImpostosSelecionados(DB[d]).length>0;
         if(temTf)_semTemTf=true;
-        wHTML+='<div class="dc '+cls+'"><div class="dn">'+diaNome(d)+'</div>'+(DB[d]?'<div class="ds '+(slW>=0?'p':'n')+'">'+slTxt+(temTf?'<span class="ds-tf" title="'+(tfImp?'Transfer com impostos':'Transfer')+'">&#128663;'+(tfImp?'&#129534;':'')+'</span>':'')+'</div>':'<div class="ds z">'+(isFolgaISO(d)?'folga':(isFut?'&nbsp;':'-'))+'</div>')+'<div class="dd '+(DB[d]?'h':'e')+'"></div>'+(DB[d]&&isTrajetoTransfer(DB[d])?'<div style="font-size:11px;margin-top:2px"></div>':'')+'</div>';
+        wHTML+='<div class="dc '+cls+(d<=h?' dc-tap" onclick="scAbrir(\''+d+'\')':'')+'"><div class="dn">'+diaNome(d)+'</div>'+(DB[d]?'<div class="ds '+(slW>=0?'p':'n')+'">'+slTxt+(temTf||(carroParado(d)&&!parado)?'<span class="ds-tf">'+(temTf?'&#128663;'+(tfImp?'&#129534;':''):'')+(carroParado(d)&&!parado?'&#128295;':'')+'</span>':'')+'</div>':'<div class="ds z">'+(isFolgaISO(d)?'folga':(isFut?'&nbsp;':'-'))+'</div>')+'<div class="dd '+(DB[d]?'h':'e')+'"></div>'+(DB[d]&&isTrajetoTransfer(DB[d])?'<div style="font-size:11px;margin-top:2px"></div>':'')+'</div>';
       });
       document.getElementById('weekRow').innerHTML=wHTML;
-      var lgT=document.getElementById('legTfSem'); if(lgT)lgT.innerHTML=_semTemTf?'&#128663; Transfer &nbsp;·&nbsp; &#128663;&#129534; Transfer com impostos':'';
+      var lgT=document.getElementById('legTfSem'); if(lgT){ var lg=[]; if(_semTemTf)lg.push('&#128663; Transfer','&#128663;&#129534; Transfer com impostos'); if(_semTemParado)lg.push('&#128295; Carro parado (sem aluguer)'); lgT.innerHTML=lg.join(' &nbsp;·&nbsp; '); }
       var reais=ds.filter(function(d){ return d<=h&&DB[d]; });
       var tu=reais.reduce(function(a,d){ return a+(DB[d].uber||0); },0),tb=reais.reduce(function(a,d){ return a+(DB[d].bolt||0); },0),to=reais.reduce(function(a,d){ return a+(DB[d].outroG||0)+trajetoAutoValor(DB[d]); },0);
       var trajSem=somaTrajeto(reais);
