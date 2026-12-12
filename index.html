@@ -522,6 +522,15 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .nb-ic{display:flex;font-size:inherit}
 .nb-t{display:none}
 .nb.on .nb-t{display:inline}
+/* v3.30.0: ícones novos do menu (com nome por baixo) */
+.nb svg .fl{fill:currentColor;fill-opacity:0}
+.nb svg .f{fill:currentColor;stroke:none}
+.nb.on svg .fl{fill:#5BC48A;fill-opacity:.35}
+.nav{padding:7px 8px;gap:2px}
+.nb:not(.on){flex-direction:column;gap:2px;width:58px;height:54px}
+.nb:not(.on) .nb-t{display:block;font-size:10px;font-weight:500;line-height:1}
+.nb.on{height:54px;border-radius:22px}
+@media (max-width:360px){ .nb:not(.on){width:50px} .nb.on{padding:0 13px} }
 
 /* Cartões, títulos e campos */
 .card{background:#fff;border:none;border-radius:24px;padding:16px;box-shadow:0 1px 2px rgba(11,31,58,.04)}
@@ -689,6 +698,78 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .login-overlay{position:fixed;inset:0;background:var(--bg);z-index:800;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-top) + 20px) 20px calc(var(--safe-bot) + 20px);overflow-y:auto}
 .login-overlay.show{display:flex;animation:lgEntra .25s ease}
 @keyframes lgEntra{from{opacity:0}to{opacity:1}}
+/* v3.30.0: novo ecrã de entrada (computador e telemóvel) */
+.login-overlay{padding:0;align-items:stretch;justify-content:stretch;background:#F3F4F6}
+.login-overlay.show{display:block}
+.lg-split{min-height:100%;display:flex;flex-direction:column}
+.lg-hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:calc(var(--safe-top) + 26px) 24px 52px}
+.lg-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 40px);pointer-events:none}
+.lg-road{position:absolute;left:-30px;right:-30px;bottom:34px;height:2px;background:repeating-linear-gradient(90deg,rgba(217,166,48,.6) 0 22px,transparent 22px 40px);transform:rotate(-7deg)}
+.lg-brand{position:relative;display:flex;align-items:center;gap:10px}
+.lg-brand img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover}
+.lg-brand b{font-family:var(--fd-head);font-size:17px;font-weight:700}
+.lg-brand em{display:none;font-style:normal;font-size:11px;padding:3px 9px;border:1px solid rgba(255,255,255,.25);border-radius:20px;opacity:.8}
+.lg-h1{position:relative;font-family:var(--fd-head);font-weight:700;font-size:27px;line-height:1.15;letter-spacing:-.025em;margin:22px 0 0;text-wrap:balance}
+.lg-h1 span{color:#5BC48A}
+.lg-hsub{position:relative;font-size:13px;line-height:1.5;opacity:.72;margin:10px 0 0;max-width:440px}
+.lg-pts{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.lg-pts div{display:flex;align-items:center;gap:6px;font-size:11px;background:rgba(91,196,138,.13);color:#7FD6A5;border-radius:20px;padding:5px 10px}
+.lg-pts i{font-style:normal;font-weight:700}
+.lg-pts .d{display:none}
+.lg-ph,.lg-foot,.lg-pais span{display:none}
+.lg-main{position:relative;flex:1;background:#F3F4F6;margin-top:-26px;border-radius:28px 28px 0 0;padding:26px 22px calc(var(--safe-bot) + 22px);display:flex;flex-direction:column}
+.lg-main .login-box{max-width:440px;margin:0 auto;text-align:left}
+.lg-main .login-titulo{font-size:21px}
+.lg-main .login-sub{margin:3px 0 16px;font-size:12.5px;line-height:1.5}
+.lg-main .login-tabs{background:#E9ECF0;border-radius:12px}
+.lg-main .login-tabs button{border-radius:9px;padding:10px}
+.lg-main .login-tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lg-main .fld{margin-bottom:12px}
+.lg-main .fld-lbl{margin-bottom:6px}
+.lg-main .iw{background:#fff;border:1.5px solid #E3E6EB;border-radius:14px;height:52px;padding:0 6px 0 14px;gap:4px}
+.lg-main .iw:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(46,139,87,.12)}
+.lg-main .iw input{font-weight:500;font-size:16px;padding:10px 6px}
+.lg-ic{flex:none;color:#9AA2AE}
+.lg-eye{flex:none;border:none;background:none;color:#9AA2AE;padding:8px;cursor:pointer;display:flex}
+.lg-eye.on{color:var(--green)}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 4px}
+.lg-row .login-link{width:auto;padding:8px 0;font-size:12.5px}
+.lg-manter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);cursor:pointer}
+.lg-manter input{width:18px;height:18px;accent-color:var(--green)}
+.lg-btn{width:100%;height:54px;border-radius:14px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px -8px rgba(46,139,87,.6)}
+.lg-ghost{margin-top:12px;height:50px;border-radius:14px!important;border:1.5px solid #E3E6EB!important;background:#fff!important;color:var(--sub)!important;font-size:13.5px!important;padding:0!important}
+.lg-trust{display:flex;gap:16px;justify-content:center;margin-top:18px;font-size:12px;color:var(--muted)}
+.lg-trust span{display:flex;align-items:center;gap:5px}
+.lg-pais{order:3;display:flex;justify-content:center;gap:6px;margin-top:14px}
+.lg-pais button{border:1.5px solid transparent;background:none;border-radius:20px;padding:5px 11px;font-family:var(--fd-head);font-size:12.5px;color:var(--muted);cursor:pointer}
+.lg-pais button.on{border-color:#E3E6EB;background:#fff;color:var(--navy);font-weight:600}
+.lg-foot2{order:4;text-align:center;font-size:10.5px;color:#9AA2AE;margin-top:auto;padding-top:18px}
+@media (min-width:900px){
+ .lg-split{flex-direction:row;min-height:100vh}
+ .lg-hero{width:46%;max-width:700px;padding:48px 56px;min-height:100vh}
+ .lg-hero::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px)}
+ .lg-road{bottom:120px;transform:rotate(-8deg)}
+ .lg-brand{gap:12px}.lg-brand img{width:44px;height:44px}.lg-brand b{font-size:19px}.lg-brand em{display:inline-block}
+ .lg-h1{font-size:44px;line-height:1.1;margin-top:70px;max-width:520px}
+ .lg-hsub{font-size:16px;line-height:1.55;margin-top:16px}
+ .lg-pts{flex-direction:column;flex-wrap:nowrap;gap:12px;margin-top:30px}
+ .lg-pts div{background:none;color:#fff;padding:0;font-size:14px;gap:10px;opacity:.9}
+ .lg-pts i{width:24px;height:24px;border-radius:7px;background:rgba(91,196,138,.15);color:#5BC48A;display:flex;align-items:center;justify-content:center;font-size:13px}
+ .lg-pts .m{display:none} .lg-pts .d{display:inline}
+ .lg-ph{display:block;position:absolute;right:-30px;bottom:-60px;width:290px;height:560px;background:#0E1626;border-radius:44px;padding:10px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-6deg)}
+ .lg-phn{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000}
+ .lg-phs{background:#F3F4F6;color:var(--navy);border-radius:36px;height:100%;padding:52px 16px 16px;font-family:var(--fd-head)}
+ .lg-phd{font-size:10px;color:#6B7380}.lg-pht{font-weight:700;font-size:17px;margin:2px 0 10px}
+ .lg-phsr{background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px}.lg-phsr small{display:block;font-size:9px;opacity:.7}.lg-phsr b{font-size:24px}
+ .lg-phbar{height:5px;background:rgba(255,255,255,.15);border-radius:4px;margin:8px 0 5px}.lg-phbar i{display:block;width:62%;height:100%;background:#3FA56C;border-radius:4px}
+ .lg-phg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.lg-phg div{background:#fff;border-radius:11px;padding:8px 10px}.lg-phg small{display:block;font-size:9px;color:#6B7380}.lg-phg b{font-size:14px}.lg-phg .r{color:#C0392B}.lg-phg .o{color:#B8860B}.lg-phg .gd{background:#FBF3DF}.lg-phg .gd b{color:#9A6400}
+ .lg-foot{display:block;position:absolute;left:56px;bottom:36px;font-size:11px;opacity:.5;max-width:330px;line-height:1.5}
+ .lg-main{margin:0;border-radius:0;justify-content:center;padding:48px}
+ .lg-main .login-titulo{font-size:30px}.lg-main .login-sub{font-size:14.5px;margin:6px 0 26px}
+ .lg-pais{order:0;position:absolute;top:36px;right:48px;margin:0;align-items:center}.lg-pais span{display:inline;color:#9AA2AE}
+ .lg-foot2{display:none}
+}
+
 .login-box{width:100%;max-width:420px;text-align:center;margin:auto 0}
 .login-titulo{font-family:var(--fd-head);font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.02em}
 .login-sub{font-size:13px;color:var(--muted);line-height:1.6;margin:6px 0 18px}
@@ -1384,7 +1465,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.29.7 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.30.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1399,11 +1480,11 @@ body.on-hoje .tn-dockbar{display:none!important}
     </div>
     <div id="turnoBar" class="tn-dockbar" style="display:none"></div>
     <nav class="nav" id="navBar">
-      <button class="nb on" id="nb-hoje" type="button" aria-label="Hoje"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nb-t">Hoje</span></button>
-      <button class="nb" id="nb-semana" type="button" aria-label="Semana"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="nb-t">Semana</span></button>
-      <button class="nb" id="nb-hist" type="button" aria-label="Hist&oacute;rico"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="nb-t">Hist&oacute;rico</span></button>
-      <button class="nb" id="nb-cofre" type="button" aria-label="Cofre dos impostos"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V7M12 17v-1.8M15.2 12H17M7 12h1.8M7 20v1.5M17 20v1.5"/></svg></span><span class="nb-t">Cofre</span></button>
-      <button class="nb" id="nb-cfg" type="button" aria-label="Configura&ccedil;&otilde;es"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="nb-t">Config</span></button>
+      <button class="nb on" id="nb-hoje" type="button" aria-label="Hoje"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 13.2 15.6 9.4"/><circle cx="12" cy="13.5" r="1.6" class="f"/><path d="M7.2 19.5h9.6"/></svg></span><span class="nb-t">Hoje</span></button>
+      <button class="nb" id="nb-semana" type="button" aria-label="Semana"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3.5" class="fl"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="7.5" cy="13.5" r=".9" class="f"/><circle cx="12" cy="13.5" r=".9" class="f"/><circle cx="16.5" cy="13.5" r=".9" class="f"/><circle cx="7.5" cy="16.8" r=".9" class="f"/><circle cx="12" cy="16.8" r=".9" class="f"/></svg></span><span class="nb-t">Semana</span></button>
+      <button class="nb" id="nb-hist" type="button" aria-label="Hist&oacute;rico"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="13" width="3" height="5" rx="1" class="fl"/><rect x="10.5" y="10" width="3" height="8" rx="1" class="fl"/><rect x="15.5" y="7" width="3" height="11" rx="1" class="fl"/><path d="m5 9.5 5-4 4 2.5 5-4"/></svg></span><span class="nb-t">Hist&oacute;rico</span></button>
+      <button class="nb" id="nb-cofre" type="button" aria-label="Cofre dos impostos"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="15" rx="3" class="fl"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v1.9l1.3.9"/><path d="M6.5 19v1.5M17.5 19v1.5"/></svg></span><span class="nb-t">Cofre</span></button>
+      <button class="nb" id="nb-cfg" type="button" aria-label="Configura&ccedil;&otilde;es"><span class="nb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2" class="fl"/><circle cx="9" cy="17" r="2.2" class="fl"/></svg></span><span class="nb-t">Ajustes</span></button>
     </nav>
   </div>
 </div>
@@ -1523,7 +1604,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.29.7</div>
+      <div class="nov-versao">Finance Drive v3.30.0</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1531,6 +1612,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#10024; Visual novo</strong>
+          <span>Ecr&atilde; de entrada renovado (no telem&oacute;vel e no computador), com op&ccedil;&atilde;o &laquo;Manter sess&atilde;o&raquo; e bot&atilde;o para ver a palavra-passe. &Iacute;cones novos no menu de baixo, agora com o nome de cada aba. &laquo;Config&raquo; passou a chamar-se &laquo;Ajustes&raquo;.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1756,20 +1844,39 @@ body.on-hoje .tn-dockbar{display:none!important}
 <div class="lemb-ov" id="scOverlay" onclick="if(event.target===this)scFechar()"><div class="lemb-sheet" id="scSheet"></div></div>
 <div class="lemb-ov" id="lembOverlay" onclick="if(event.target===this)fecharLembConvite()"><div class="lemb-sheet" id="lembSheet"></div></div>
 <div class="login-overlay" id="loginOverlay">
-  <div class="login-box">
-    <img class="onboard-logo" src="icon.png" alt="Finance Drive" onerror="this.style.display='none'">
-    <div class="login-titulo" id="lgTitulo">Entrar na tua conta</div>
-    <div class="login-sub">Os teus registos ficam guardados na nuvem e aparecem em qualquer telem&oacute;vel.</div>
+ <div class="lg-split">
+  <aside class="lg-hero">
+   <div class="lg-road"></div>
+   <div class="lg-brand"><img src="icon.png" alt="" onerror="this.style.visibility='hidden'"><b>Finance Drive</b><em>TVDE &middot; Transfer</em></div>
+   <h1 class="lg-h1">Quanto levas <span>mesmo</span> para casa, todos os dias.</h1>
+   <p class="lg-hsub">Ganhos da Uber, Bolt e transfers, menos aluguer, energia e impostos. Num ecr&atilde;.</p>
+   <div class="lg-pts"><div><i>&euro;</i><span class="m">Saldo real</span><span class="d">Saldo real depois de todos os custos</span></div><div><i>%</i><span class="m">Guardar p/ impostos</span><span class="d">Quanto guardar para SS, IRS e IVA</span></div><div><i>&#10003;</i><span class="m">Meta da semana</span><span class="d">Meta da semana, folgas e carro parado</span></div></div>
+   <div class="lg-ph" aria-hidden="true"><div class="lg-phn"></div><div class="lg-phs">
+    <div class="lg-phd">S&aacute;bado, 12 Dez &middot; Semana 50</div><div class="lg-pht">Hoje</div>
+    <div class="lg-phsr"><small>Saldo real</small><b>&euro;77,06</b><div class="lg-phbar"><i></i></div><small>62% da meta de &euro;125</small></div>
+    <div class="lg-phg"><div><small>Ganhos</small><b>&euro;180,00</b></div><div><small>Aluguer</small><b class="r">&minus;&euro;46,67</b></div><div><small>Lucro/hora</small><b class="o">&euro;8,11</b></div><div class="gd"><small>Guardar p/ impostos</small><b>&euro;42,27</b></div></div>
+   </div></div>
+   <div class="lg-foot">App em desenvolvimento. N&atilde;o substitui o teu contabilista. Exemplo ilustrativo.</div>
+  </aside>
+  <main class="lg-main">
+   <div class="lg-pais" role="group" aria-label="Pa&iacute;s"><button type="button" id="lgPaisPT" onclick="lgPais('PT')">&#127477;&#127481; Portugal</button><span>&middot;</span><button type="button" id="lgPaisBR" onclick="lgPais('BR')">&#127463;&#127479; Brasil</button></div>
+   <div class="login-box">
+    <div class="login-titulo" id="lgTitulo">Bem-vindo de volta</div>
+    <div class="login-sub" id="lgSubT">Entra para veres os teus registos em qualquer dispositivo.</div>
     <div class="login-tabs"><button type="button" id="lgTabEntrar" class="on">Entrar</button><button type="button" id="lgTabCriar">Criar conta</button></div>
-    <div class="fld"><div class="fld-lbl">Email</div><div class="iw"><input type="email" id="lgEmail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="o.teu@email.com"></div></div>
-    <div class="fld"><div class="fld-lbl">Palavra-passe</div><div class="iw"><input type="password" id="lgSenha" autocomplete="current-password" placeholder="m&iacute;nimo 6 caracteres"></div></div>
-    <div class="fld" id="lgSenha2Wrap" style="display:none"><div class="fld-lbl">Repetir palavra-passe</div><div class="iw"><input type="password" id="lgSenha2" autocomplete="new-password"></div></div>
+    <div class="fld"><div class="fld-lbl">Email</div><div class="iw"><svg class="lg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input type="email" id="lgEmail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="o.teu@email.com"></div></div>
+    <div class="fld"><div class="fld-lbl">Palavra-passe</div><div class="iw"><svg class="lg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="lgSenha" autocomplete="current-password" placeholder="m&iacute;nimo 6 caracteres"><button type="button" class="lg-eye" id="lgEye" aria-label="Mostrar palavra-passe" onclick="lgVerSenha()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div class="fld" id="lgSenha2Wrap" style="display:none"><div class="fld-lbl">Repetir palavra-passe</div><div class="iw"><svg class="lg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="lgSenha2" autocomplete="new-password"></div></div>
     <label class="login-check" id="lgTermosWrap" style="display:none"><input type="checkbox" id="lgTermos"><span>Li e aceito a <a href="privacidade.html" target="_blank">Pol&iacute;tica de Privacidade</a></span></label>
+    <div class="lg-row"><label class="lg-manter"><input type="checkbox" id="lgManter" checked><span>Manter sess&atilde;o</span></label><button class="login-link" type="button" id="lgEsqueci">Esqueci-me da palavra-passe</button></div>
     <div class="login-erro" id="lgErro"></div>
-    <button class="btn btn-green" type="button" id="lgBtn">Entrar</button>
-    <button class="login-link" type="button" id="lgEsqueci">Esqueci-me da palavra-passe</button>
-    <button class="login-link sec" type="button" id="lgSemConta">Continuar sem conta (s&oacute; neste telem&oacute;vel)</button>
-  </div>
+    <button class="btn btn-green lg-btn" type="button" id="lgBtn">Entrar</button>
+    <button class="login-link sec lg-ghost" type="button" id="lgSemConta">Continuar sem conta &middot; s&oacute; neste telem&oacute;vel</button>
+    <div class="lg-trust"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg> Liga&ccedil;&atilde;o segura</span><span>Exportas em CSV</span></div>
+   </div>
+   <div class="lg-foot2">App em desenvolvimento &middot; n&atilde;o substitui o contabilista</div>
+  </main>
+ </div>
 </div>
 
 <!-- Aviso de estatísticas (cookies) -->
@@ -1787,7 +1894,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.29.7';
+var APP_VERSION='3.30.0';
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -3835,6 +3942,10 @@ function iniciarNuvem(){
 }
 
 // ── Ecrã de entrada ──
+// v3.30.0: ecrã de entrada novo
+function lgVerSenha(){ var i=document.getElementById('lgSenha'),b=document.getElementById('lgEye'); if(!i)return; var v=i.type==='password'; i.type=v?'text':'password'; ['lgSenha2'].forEach(function(id){ var e=document.getElementById(id); if(e)e.type=i.type; }); if(b){ b.classList.toggle('on',v); b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe'); } }
+function lgPaisMarcar(){ var p=CFG.pais==='BR'?'BR':'PT'; ['PT','BR'].forEach(function(x){ var b=document.getElementById('lgPais'+x); if(b)b.classList.toggle('on',x===p); }); var hs=document.querySelector('.lg-hsub'); if(hs)hs.textContent=p==='BR'?'Ganhos da Uber, 99 e outros apps, menos aluguel, combustível e impostos. Numa tela.':'Ganhos da Uber, Bolt e transfers, menos aluguer, energia e impostos. Num ecrã.'; }
+function lgPais(p){ if(p!=='PT'&&p!=='BR')return; if(CFG.pais!==p){ try{ selecionarPais(p); }catch(e){ CFG.pais=p; try{ salvarLocal(); }catch(e2){} } } lgPaisMarcar(); }
 function mostrarLogin(){ var o=document.getElementById('loginOverlay'); if(!o||!fbAuth)return; definirModoLogin(_lgModo); o.classList.add('show'); }
 function fecharLogin(){ var o=document.getElementById('loginOverlay'); if(o)o.classList.remove('show'); }
 function definirModoLogin(m){
@@ -3844,8 +3955,10 @@ function definirModoLogin(m){
   document.getElementById('lgSenha2Wrap').style.display=criar?'':'none';
   document.getElementById('lgTermosWrap').style.display=criar?'':'none';
   document.getElementById('lgEsqueci').style.display=criar?'none':'';
-  document.getElementById('lgBtn').textContent=criar?'Criar conta':'Entrar';
-  document.getElementById('lgTitulo').textContent=criar?'Criar a tua conta':'Entrar na tua conta';
+  document.getElementById('lgBtn').innerHTML=(criar?'Criar conta':'Entrar')+' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  document.getElementById('lgTitulo').textContent=criar?'Criar a tua conta':'Bem-vindo de volta';
+  var lsb=document.getElementById('lgSubT'); if(lsb)lsb.textContent=criar?'Os teus registos ficam guardados na nuvem e aparecem em qualquer dispositivo.':'Entra para veres os teus registos em qualquer dispositivo.';
+  lgPaisMarcar();
   document.getElementById('lgSenha').setAttribute('autocomplete',criar?'new-password':'current-password');
   document.getElementById('lgErro').textContent='';
 }
@@ -3865,7 +3978,10 @@ function submeterLogin(){
     if(!document.getElementById('lgTermos').checked){ erro.textContent='Para criar conta, aceita a Política de Privacidade.'; return; }
   }
   btn.disabled=true; btn.style.opacity='.6';
-  var p=criar?fbAuth.createUserWithEmailAndPassword(email,senha):fbAuth.signInWithEmailAndPassword(email,senha);
+  var manter=(document.getElementById('lgManter')||{}).checked!==false, pre=Promise.resolve();
+  try{ if(fbAuth.setPersistence&&window.firebase&&firebase.auth&&firebase.auth.Auth&&firebase.auth.Auth.Persistence){ pre=fbAuth.setPersistence(manter?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).catch(function(){}); } }catch(e){}
+  try{ localStorage.setItem('fd_manter_sessao',manter?'1':'0'); }catch(e){}
+  var p=pre.then(function(){ return criar?fbAuth.createUserWithEmailAndPassword(email,senha):fbAuth.signInWithEmailAndPassword(email,senha); });
   p.then(function(cred){
     document.getElementById('lgSenha').value=''; document.getElementById('lgSenha2').value='';
     if(criar&&cred&&cred.user){ try{ cred.user.sendEmailVerification().then(function(){ _verifEnviadoEm=Date.now(); try{ localStorage.setItem('fd_verif_env_'+cred.user.uid,'1'); }catch(e){} renderVerif(); }).catch(function(){}); }catch(e){} }
