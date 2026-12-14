@@ -522,7 +522,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .nb-ic{display:flex;font-size:inherit}
 .nb-t{display:none}
 .nb.on .nb-t{display:inline}
-/* v3.30.0: ícones novos do menu (com nome por baixo) */
+/* v3.31.0: ícones novos do menu (com nome por baixo) */
 .nb svg .fl{fill:currentColor;fill-opacity:0}
 .nb svg .f{fill:currentColor;stroke:none}
 .nb.on svg .fl{fill:#5BC48A;fill-opacity:.35}
@@ -531,6 +531,77 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .nb:not(.on) .nb-t{display:block;font-size:10px;font-weight:500;line-height:1}
 .nb.on{height:54px;border-radius:22px}
 @media (max-width:360px){ .nb:not(.on){width:50px} .nb.on{padding:0 13px} }
+
+
+/* ══ v3.31.0: computador e tablet ══ */
+.hj-top,.hj-kpi,.hj-form,.hj-res{display:contents}
+.hj-sem{display:none}
+.sb-brand,.sb-foot{display:none}
+.cfg-srch{display:flex;align-items:center;gap:8px;height:46px;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:0 6px 0 14px;margin:2px 0 12px;color:#9AA2AE}
+.cfg-srch:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(46,139,87,.12)}
+.cfg-srch input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 15px var(--fd-head);color:var(--navy);-webkit-appearance:none}
+.cfg-srch input::-webkit-search-cancel-button{display:none}
+.cfg-srch button{display:none;width:34px;height:34px;border:0;border-radius:10px;background:#F3F4F6;color:#6B7380;font-size:20px;align-items:center;justify-content:center;cursor:pointer}
+.cfg-vazio{display:none;text-align:center;font-size:13px;color:var(--muted);padding:14px 0}
+#pg-cfg.cfg-busca .cfg-acc.cfg-miss{display:none!important}
+#pg-cfg.cfg-busca .cfg-tut{display:none}
+.imp-repor{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:0;background:none;color:var(--green);font:600 12.5px var(--fd-head);padding:4px 0;cursor:pointer}
+@media (min-width:768px){
+ .content{padding:16px 24px 24px}
+ #pg-hoje.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}
+ #pg-hoje .hj-top,#pg-hoje .hj-kpi{display:block;grid-column:1/-1}
+ #pg-hoje .hj-sem{display:block;grid-column:1/-1;margin-bottom:6px}
+ #pg-hoje .hj-form{display:block;grid-column:1}
+ #pg-hoje .hj-res{display:block;grid-column:2}
+ .hjs-card{padding:18px 20px}
+ .hjs-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+ .hjs-h b{font-family:var(--fd-head);font-size:15px;color:var(--navy)}
+ .hjs-h button{border:0;background:none;color:var(--green);font:600 13px var(--fd-head);cursor:pointer}
+ .hjs-card svg text{font-family:var(--fd-head)}
+ .hjs-f{display:flex;gap:22px;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
+ .hjs-f b{color:var(--navy);font-family:var(--fd-head)}
+ .hjs-p{margin-left:auto;font:700 12.5px var(--fd-head);background:#E6F2EB;color:#1F6B43;border-radius:10px;padding:6px 10px}
+ .hjs-p.ok{background:#2E8B57;color:#fff}
+ .modal,.novidades-modal{border-radius:24px}
+}
+@media (min-width:1024px){
+ #pg-hoje .hj-kpi{grid-column:1;grid-row:2}
+ #pg-hoje .hj-sem{grid-column:2;grid-row:2;margin-top:0}
+ #pg-hoje .hj-form{grid-column:1;grid-row:3}
+ #pg-hoje .hj-res{grid-column:2;grid-row:3}
+}
+@media (min-width:1024px){
+ .app{padding-left:236px}
+ .hdr .hdr-logo-img,.hdr .hdr-logo-txt{display:none}
+ .hdr{padding-left:30px;padding-right:30px}
+ .veiculo-bar{padding-left:30px}
+ .content{padding:16px 30px 28px}
+ .content>.pg{max-width:1240px;margin-left:auto;margin-right:auto}
+ .dock{padding-left:30px;padding-right:30px;background:transparent}
+ .dock .savebar{max-width:520px;margin-left:auto}
+ #navBar{position:fixed;left:0;top:0;bottom:0;width:236px;max-width:none;margin:0;border-radius:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:96px 16px 90px;background:#0B1B33;box-shadow:none;z-index:300;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 40px)}
+ #navBar .nb,#navBar .nb:not(.on),#navBar .nb.on{flex-direction:row;justify-content:flex-start;gap:12px;width:auto;height:46px;padding:0 14px;border-radius:14px;color:#AAB4C3;background:none}
+ #navBar .nb .nb-t,#navBar .nb:not(.on) .nb-t{display:inline;font-size:14.5px;font-weight:500;line-height:1}
+ #navBar .nb.on{background:#2E8B57;color:#fff}
+ #navBar .nb.on .nb-t{font-weight:700}
+ #navBar .nb:not(.on):hover{background:rgba(255,255,255,.06);color:#fff}
+ .sb-brand{display:flex;position:fixed;left:0;top:0;width:236px;z-index:301;align-items:center;gap:10px;padding:26px 24px}
+ .sb-brand img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover}
+ .sb-brand b{font-family:var(--fd-head);font-size:17px;color:#fff}
+ .sb-foot{display:flex;flex-direction:column;position:fixed;left:0;bottom:0;width:236px;z-index:301;padding:20px 24px;font-size:11px;color:#6F7C92;gap:2px}
+ /* Ajustes em dois painéis */
+ #pg-cfg.on{display:grid;grid-template-columns:330px minmax(0,1fr);column-gap:20px;row-gap:0;align-items:start}
+ #pg-cfg>*{grid-column:1}
+ #pg-cfg .cfg-acc{display:contents}
+ #pg-cfg .cfg-acc>.hist-acc-btn{grid-column:1;margin:0 0 6px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,27,51,.04)}
+ #pg-cfg .cfg-acc>.hist-acc-btn .hist-acc-arrow{transform:rotate(-90deg)}
+ #pg-cfg .cfg-acc.cfg-sel>.hist-acc-btn{background:#0B1B33;color:#fff}
+ #pg-cfg .cfg-acc>.hist-acc-body{display:none!important;grid-column:2;grid-row:1/span 80;max-height:none!important;overflow:visible!important}
+ #pg-cfg .cfg-acc.cfg-sel>.hist-acc-body{display:block!important;position:sticky;top:0;align-self:start;max-height:calc(100vh - 210px);overflow-y:auto!important;padding-right:6px;overscroll-behavior:contain}
+ #pg-cfg.cfg-busca .cfg-acc.cfg-miss{display:none!important}
+ #pg-cfg .cfg-vazio{grid-column:1}
+}
 
 /* Cartões, títulos e campos */
 .card{background:#fff;border:none;border-radius:24px;padding:16px;box-shadow:0 1px 2px rgba(11,31,58,.04)}
@@ -698,7 +769,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .login-overlay{position:fixed;inset:0;background:var(--bg);z-index:800;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-top) + 20px) 20px calc(var(--safe-bot) + 20px);overflow-y:auto}
 .login-overlay.show{display:flex;animation:lgEntra .25s ease}
 @keyframes lgEntra{from{opacity:0}to{opacity:1}}
-/* v3.30.0: novo ecrã de entrada (computador e telemóvel) */
+/* v3.31.0: novo ecrã de entrada (computador e telemóvel) */
 .login-overlay{padding:0;align-items:stretch;justify-content:stretch;background:#F3F4F6}
 .login-overlay.show{display:block}
 .lg-split{min-height:100%;display:flex;flex-direction:column}
@@ -1052,16 +1123,22 @@ body.on-hoje .tn-dockbar{display:none!important}
 
     <!-- HOJE -->
     <div class="pg on" id="pg-hoje">
+      <div class="hj-top">
       <div id="trajAvisoBox"></div>
       <div id="verifBox"></div>
       <div id="lembCardBox"></div>
       <div id="turnoBox"></div>
+      </div>
+      <div class="hj-kpi">
       <div id="kpiGrid"></div>
       <div id="paradoHojeBox"></div>
       <button type="button" class="btn-parado" id="btnParadoHoje" onclick="scAbrir(hoje())">&#128295; O carro ficou parado hoje?</button>
       <div id="metaDiariaBox"></div>
       <div id="cofreHoje"></div>
       <div class="kpi-g" id="kpiMini"></div>
+      </div>
+      <div class="hj-sem" id="hjSemana"></div>
+      <div class="hj-form">
       <div class="stit">Horas de trabalho</div>
       <div class="card">
         <div class="card-top ct-cyan"></div>
@@ -1137,8 +1214,11 @@ body.on-hoje .tn-dockbar{display:none!important}
           <span style="font-size:11px;color:var(--muted)">autom&aacute;tico</span>
         </div>
       </div>
+      </div>
+      <div class="hj-res">
       <div class="stit">Resumo do dia</div>
       <div class="card" id="resumoDia"></div>
+      </div>
     </div>
 
     <!-- SEMANA -->
@@ -1204,6 +1284,8 @@ body.on-hoje .tn-dockbar{display:none!important}
     <!-- CONFIG -->
     <div class="pg" id="pg-cfg">
       <div class="stit">Configura&ccedil;&otilde;es</div>
+      <div class="cfg-srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg><input type="search" id="cfgBusca" placeholder="Procurar ajuste (ex.: IVA, aluguer, folga)" autocomplete="off" oninput="cfgProcurar(this.value)"><button type="button" id="cfgBuscaX" onclick="cfgProcurar('',true)" aria-label="Limpar">&times;</button></div>
+      <div class="cfg-vazio" id="cfgBuscaVazio">Nenhum ajuste encontrado. Experimenta outra palavra.</div>
       <button type="button" class="cfg-tut cfg-tut-on" onclick="tutIniciar(true)">&#127891; Ver o tutorial da app <span>passo a passo &rsaquo;</span></button>
 
       <div class="hist-acc cfg-acc" id="cfgPainel" style="display:none">
@@ -1291,7 +1373,7 @@ body.on-hoje .tn-dockbar{display:none!important}
                 <div class="seg"><label class="seg-opt"><input type="radio" name="impModoSS" id="impModoSSauto" onchange="salvarImpostosCfg()"> Autom&aacute;tico &middot; 15%</label><label class="seg-opt"><input type="radio" name="impModoSS" id="impModoSSman" onchange="salvarImpostosCfg()"> &#9998; Personalizar <span class="pro-tag" id="impProSS" style="font-size:9px;padding:1px 5px">PRO</span></label></div>
                 <div class="imp-man" id="impManSS">
                   <div class="iw"><div class="ipfx">%</div><input type="text" inputmode="decimal" autocomplete="off" id="iSsManual" placeholder="ex.: 11,2" oninput="salvarImpostosCfg()" onchange="salvarImpostosCfg(true)"></div>
-                  <div class="imp-dica" id="impDicaSS">A percentagem que pagas de facto. Se est&aacute;s isento, p&otilde;e 0.</div>
+                  <div class="imp-dica" id="impDicaSS">A percentagem que pagas de facto. Se est&aacute;s isento, p&otilde;e 0.</div><button type="button" class="imp-repor" onclick="impRepor('SS')">&#8634; Repor autom&aacute;tico</button>
                 </div>
                 <div class="imp-info"><b>Como funciona:</b> pagas 21,4% sobre 70% do que faturas (sem IVA), o que d&aacute; cerca de 15%. No 1.&ordm; ano de atividade est&aacute;s isento.<span class="imp-lei">C&oacute;digo Contributivo, art. 162.&ordm; e 168.&ordm;</span></div>
               </div>
@@ -1312,7 +1394,7 @@ body.on-hoje .tn-dockbar{display:none!important}
                 <div class="seg"><label class="seg-opt"><input type="radio" name="impModoIRS" id="impModoIRSauto" onchange="salvarImpostosCfg()"> Autom&aacute;tico &middot; <span id="impIrsAutoTxt">escal&atilde;o</span></label><label class="seg-opt"><input type="radio" name="impModoIRS" id="impModoIRSman" onchange="salvarImpostosCfg()"> &#9998; Personalizar <span class="pro-tag" id="impProIRS" style="font-size:9px;padding:1px 5px">PRO</span></label></div>
                 <div class="imp-man" id="impManIRS">
                   <div class="iw"><div class="ipfx">%</div><input type="text" inputmode="decimal" autocomplete="off" id="iIrsManual" placeholder="ex.: 23" oninput="salvarImpostosCfg()" onchange="salvarImpostosCfg(true)"></div>
-                  <div class="imp-dica" id="impDicaIRS">A taxa que o teu contabilista indicou (conta com rendimentos de outros anos que a app n&atilde;o conhece).</div>
+                  <div class="imp-dica" id="impDicaIRS">A taxa que o teu contabilista indicou (conta com rendimentos de outros anos que a app n&atilde;o conhece).</div><button type="button" class="imp-repor" onclick="impRepor('IRS')">&#8634; Repor autom&aacute;tico</button>
                   <div class="imp-escaloes"><div class="imp-dica" style="margin:8px 0 4px">Ou toca no teu escal&atilde;o:</div><div class="imp-chips" id="impIrsChips"></div></div>
                 </div>
                 <div class="imp-info"><b>Como funciona:</b> a app estima o teu escal&atilde;o pelo que j&aacute; ganhaste este ano (tabela de 2026).<span class="imp-lei">CIRS, art. 68.&ordm;</span></div>
@@ -1324,7 +1406,7 @@ body.on-hoje .tn-dockbar{display:none!important}
                 <div class="seg"><label class="seg-opt"><input type="radio" name="impModoIVA" id="impModoIVAauto" onchange="salvarImpostosCfg()"> Autom&aacute;tico &middot; 6%</label><label class="seg-opt"><input type="radio" name="impModoIVA" id="impModoIVAman" onchange="salvarImpostosCfg()"> &#9998; Personalizar <span class="pro-tag" id="impProIVA" style="font-size:9px;padding:1px 5px">PRO</span></label></div>
                 <div class="imp-man" id="impManIVA">
                   <div class="iw"><div class="ipfx">%</div><input type="text" inputmode="decimal" autocomplete="off" id="iIvaManual" placeholder="ex.: 6" oninput="salvarImpostosCfg()" onchange="salvarImpostosCfg(true)"></div>
-                  <div class="imp-dica" id="impDicaIVA">A taxa que cobras nas tuas faturas.</div>
+                  <div class="imp-dica" id="impDicaIVA">A taxa que cobras nas tuas faturas.</div><button type="button" class="imp-repor" onclick="impRepor('IVA')">&#8634; Repor autom&aacute;tico</button>
                 </div>
                 <div class="imp-info"><b>Como funciona:</b> o transporte de passageiros paga 6%. Se faturaste at&eacute; 15.000 &euro; no ano passado podes estar isento.<span class="imp-lei">CIVA, Lista I, verba 2.14 &middot; art. 53.&ordm;</span></div>
               </div>
@@ -1465,7 +1547,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.30.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.31.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1474,6 +1556,8 @@ body.on-hoje .tn-dockbar{display:none!important}
     </div>
   </div>
 
+  <div class="sb-brand" aria-hidden="true"><img src="icon.png" alt="" onerror="this.style.visibility='hidden'"><b>Finance Drive</b></div>
+  <div class="sb-foot" id="sbFoot" aria-hidden="true"></div>
   <div class="dock">
     <div class="savebar" id="saveBar">
       <button class="btn-save" id="btnGuardar" type="button"><span>Guardar dia</span><span class="save-total" id="gTotal">&euro;0,00</span></button>
@@ -1604,7 +1688,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.30.0</div>
+      <div class="nov-versao">Finance Drive v3.31.0</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1612,6 +1696,20 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128187; Finance Drive no computador e no tablet</strong>
+          <span>No computador o menu passa para o lado esquerdo e o ecr&atilde; Hoje mostra tudo de uma vez: n&uacute;meros do dia, gr&aacute;fico da semana, registo e resumo lado a lado. Os Ajustes abrem em dois pain&eacute;is. No tablet o ecr&atilde; aproveita a largura em duas colunas. No telem&oacute;vel fica tudo igual.</span>
+        </div>
+      </div>
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128269; Procurar nos Ajustes</strong>
+          <span>Escreve &laquo;IVA&raquo;, &laquo;aluguer&raquo; ou &laquo;folga&raquo; e vais direto ao ajuste certo. Nos impostos personalizados h&aacute; agora &laquo;&#8634; Repor autom&aacute;tico&raquo; para voltar ao valor por defeito.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1894,7 +1992,8 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.30.0';
+var APP_VERSION='3.31.0';
+try{ document.addEventListener('DOMContentLoaded',function(){ try{ sbFootRender(); }catch(e){} }); }catch(e){}
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
 function saveData(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(DB));localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){console.warn('saveData:',e);} agendarSync(); }
@@ -2720,7 +2819,78 @@ function refreshAtual(){
 
 // ── Navega\u00e7\u00e3o ─────────────────────────────────────────────────────────
 var pages=['hoje','semana','hist','cofre','cfg'];
-function navTo(p){ trackEvent('abrir_aba',{aba:p}); pages.forEach(function(x){ document.getElementById('pg-'+x).classList.remove('on'); document.getElementById('nb-'+x).classList.remove('on'); }); document.getElementById('pg-'+p).classList.add('on'); document.getElementById('nb-'+p).classList.add('on'); document.body.classList.toggle('on-hoje',p==='hoje'); document.getElementById('mainContent').scrollTop=0; if(p==='hoje')renderHoje(); if(p==='semana')renderSemana(); if(p==='hist')renderHist(); if(p==='cofre')cofreRender(); if(p==='cfg'){ fecharSeccoesCfg(); renderCfg(); } }
+
+// ══ v3.31.0: computador e tablet ══
+function ecraLargo(){ return (window.innerWidth||0)>=768; }
+function ecraPC(){ return (window.innerWidth||0)>=1024; }
+function renderHjSemana(){
+  var el=document.getElementById('hjSemana'); if(!el)return;
+  if(!ecraLargo()){ el.innerHTML=''; return; }
+  var dias=diasSemana(segunda(hoje())),h=hoje(),N=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],vals=[],tot=0,mx=0;
+  dias.forEach(function(iso,i){
+    var r=DB[iso],v=null,fol=isFolgaISO(iso),par=carroParado(iso);
+    if(r&&iso<=h){ try{ v=saldoParaMeta(r,iso); }catch(e){ v=null; } }
+    if(v!==null){ tot+=v; mx=Math.max(mx,Math.abs(v)); }
+    var md=0; try{ md=metaDiariaEfetiva(iso)||0; }catch(e){}
+    mx=Math.max(mx,md);
+    vals.push({iso:iso,n:N[i],v:v,fol:fol&&!r,par:par,hoje:iso===h,fut:iso>h,md:md,tr:!!(r&&((r.outroG||0)>0||(typeof trajetoValor==='function'&&trajetoValor(r)>0)))});
+  });
+  if(mx<=0)mx=1; mx*=1.15;
+  var W=Math.max(420,Math.round((el.clientWidth||700)-40)),H=150,bw=W/7,md0=vals.length?vals[0].md:0,svg='<svg viewBox="0 -22 '+W+' '+(H+56)+'" width="100%" style="display:block" role="img" aria-label="Saldo real por dia desta semana">';
+  [0,.25,.5,.75,1].forEach(function(g){ var y=H-H*g; svg+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#EDF0F3"/>'; });
+  vals.forEach(function(d,i){
+    var x=i*bw+bw*.2,w=bw*.6;
+    if(d.fol){ svg+='<rect x="'+x+'" y="'+(H-26)+'" width="'+w+'" height="26" rx="8" fill="none" stroke="#C9D0D9" stroke-dasharray="4 4"/><text x="'+(x+w/2)+'" y="'+(H-9)+'" text-anchor="middle" font-size="11" fill="#9AA2AE">folga</text>'; }
+    else if(d.v!==null){
+      var v=Math.max(0,d.v),bh=Math.max(4,H*v/mx),cor=d.v>=d.md&&d.md>0?'#2E8B57':'#9FD2B5';
+      if(d.hoje)cor='url(#hjG)';
+      svg+='<rect x="'+x+'" y="'+(H-bh)+'" width="'+w+'" height="'+bh+'" rx="9" fill="'+cor+'"/>';
+      svg+='<text x="'+(x+w/2)+'" y="'+(H-bh-8)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(d.v<0?'#C0392B':'#0B1B33')+'">'+moeda(d.v).replace(/,\d\d$/,'')+'</text>';
+      var ic=(d.par?'🔧':'')+(d.tr?'🚗':''); if(ic)svg+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="13">'+ic+'</text>';
+    } else if(d.par){ svg+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="15">🔧</text>'; }
+    svg+='<text x="'+(x+w/2)+'" y="'+(H+22)+'" text-anchor="middle" font-size="12" font-weight="'+(d.hoje?700:500)+'" fill="'+(d.hoje?'#0B1B33':(d.fut?'#B5BCC6':'#6B7380'))+'">'+d.n+(d.hoje?' · hoje':'')+'</text>';
+  });
+  if(md0>0){ var ym=H-H*md0/mx; svg+='<line x1="0" x2="'+W+'" y1="'+ym+'" y2="'+ym+'" stroke="#D9A630" stroke-width="2" stroke-dasharray="6 5"/><rect x="'+(W-120)+'" y="'+(ym-22)+'" width="120" height="18" rx="9" fill="#FBF3DF"/><text x="'+(W-60)+'" y="'+(ym-9)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A6400">meta/dia '+moeda(md0)+'</text>'; }
+  svg+='<defs><linearGradient id="hjG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8B57"/><stop offset="1" stop-color="#2E8B57" stop-opacity=".35"/></linearGradient></defs></svg>';
+  var ms=CFG.metaSem>0?CFG.metaSem:0,pct=ms?Math.round(tot/ms*100):null;
+  el.innerHTML='<div class="card hjs-card"><div class="hjs-h"><b>Semana · saldo real por dia</b><button type="button" onclick="navTo(\'semana\')">ver semana &rsaquo;</button></div>'+svg+
+    '<div class="hjs-f"><span>Saldo da semana <b>'+moeda(tot)+'</b></span>'+(ms?'<span>Meta <b>'+moeda(ms)+'</b></span><span class="hjs-p'+(pct>=100?' ok':'')+'">'+pct+'% da meta</span>':'')+'</div></div>';
+}
+function impRepor(t){ var au=document.getElementById('impModo'+t+'auto'); if(!au)return; au.checked=true; salvarImpostosCfg(true); try{ renderImpostosCfg&&renderImpostosCfg(); }catch(e){} toast('Voltou ao valor automático','ok'); }
+function _cfgNorm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function cfgGrupos(){ return Array.prototype.slice.call(document.querySelectorAll('#pg-cfg .cfg-acc')).filter(function(g){ return g.style.display!=='none'; }); }
+function cfgSelecionar(g){ if(!g)return; cfgGrupos().forEach(function(x){ x.classList.toggle('cfg-sel',x===g); }); if(!g.classList.contains('open'))g.classList.add('open'); }
+function cfgPCInit(){
+  if(!ecraPC())return;
+  var sel=document.querySelector('#pg-cfg .cfg-acc.cfg-sel');
+  if(!sel||sel.style.display==='none'){ var gs=cfgGrupos(),c=document.getElementById('cfgConta'); cfgSelecionar(c&&c.style.display!=='none'?c:gs[0]); }
+}
+document.addEventListener('click',function(e){
+  if(!ecraPC())return;
+  var b=e.target&&e.target.closest?e.target.closest('#pg-cfg .cfg-acc > .hist-acc-btn'):null; if(!b)return;
+  var g=b.parentNode; setTimeout(function(){ cfgSelecionar(g); },0);
+},true);
+function cfgProcurar(q,limpar){
+  var inp=document.getElementById('cfgBusca'),pg=document.getElementById('pg-cfg'); if(!pg)return;
+  if(limpar&&inp){ inp.value=''; q=''; }
+  q=_cfgNorm(q).trim();
+  var gs=cfgGrupos(),prim=null,n=0;
+  pg.classList.toggle('cfg-busca',q.length>=2);
+  gs.forEach(function(g){
+    var hit=q.length<2||_cfgNorm(g.textContent).indexOf(q)>=0;
+    g.classList.toggle('cfg-miss',!hit);
+    if(hit&&q.length>=2){ n++; if(!prim)prim=g; if(!ecraPC())g.classList.add('open'); }
+  });
+  var vz=document.getElementById('cfgBuscaVazio'); if(vz)vz.style.display=(q.length>=2&&!n)?'block':'none';
+  var x=document.getElementById('cfgBuscaX'); if(x)x.style.display=q?'flex':'none';
+  if(ecraPC()&&prim)cfgSelecionar(prim);
+}
+function sbFootRender(){ var f=document.getElementById('sbFoot'); if(!f)return; f.innerHTML='<span>v'+APP_VERSION+'</span><span>em desenvolvimento</span>'; }
+var _largoTO=null;
+window.addEventListener('resize',function(){ clearTimeout(_largoTO); _largoTO=setTimeout(function(){ try{ renderHjSemana(); cfgPCInit(); }catch(e){} },150); });
+
+function navTo(p){ if(p==='cfg')setTimeout(cfgPCInit,0);
+ trackEvent('abrir_aba',{aba:p}); pages.forEach(function(x){ document.getElementById('pg-'+x).classList.remove('on'); document.getElementById('nb-'+x).classList.remove('on'); }); document.getElementById('pg-'+p).classList.add('on'); document.getElementById('nb-'+p).classList.add('on'); document.body.classList.toggle('on-hoje',p==='hoje'); document.getElementById('mainContent').scrollTop=0; if(p==='hoje')renderHoje(); if(p==='semana')renderSemana(); if(p==='hist')renderHist(); if(p==='cofre')cofreRender(); if(p==='cfg'){ fecharSeccoesCfg(); renderCfg(); } }
 
 function atualizarBadgeVeiculo(){
   var bar=document.getElementById('veiculoBar'),txt=document.getElementById('veiculoBarTxt');
@@ -2997,7 +3167,7 @@ function concluirGuardar(hojeKey,rec){
   document.getElementById('mainContent').scrollTop=0;
   verificarConquistas(hojeKey);
 }
-function renderHoje(){ renderHeader(); renderEnergiaSection(); renderMEnergiaSection(); renderKPIs(); renderResumoDia(); atualizarPlat2Labels(); try{ renderCofreHoje(); }catch(e){ console.warn('cofre',e); } }
+function renderHoje(){ try{ setTimeout(renderHjSemana,0); }catch(e){} renderHeader(); renderEnergiaSection(); renderMEnergiaSection(); renderKPIs(); renderResumoDia(); atualizarPlat2Labels(); try{ renderCofreHoje(); }catch(e){ console.warn('cofre',e); } }
 
 // ── Semana ────────────────────────────────────────────────────────────
 var _semInfo=null;
@@ -3942,7 +4112,7 @@ function iniciarNuvem(){
 }
 
 // ── Ecrã de entrada ──
-// v3.30.0: ecrã de entrada novo
+// v3.31.0: ecrã de entrada novo
 function lgVerSenha(){ var i=document.getElementById('lgSenha'),b=document.getElementById('lgEye'); if(!i)return; var v=i.type==='password'; i.type=v?'text':'password'; ['lgSenha2'].forEach(function(id){ var e=document.getElementById(id); if(e)e.type=i.type; }); if(b){ b.classList.toggle('on',v); b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe'); } }
 function lgPaisMarcar(){ var p=CFG.pais==='BR'?'BR':'PT'; ['PT','BR'].forEach(function(x){ var b=document.getElementById('lgPais'+x); if(b)b.classList.toggle('on',x===p); }); var hs=document.querySelector('.lg-hsub'); if(hs)hs.textContent=p==='BR'?'Ganhos da Uber, 99 e outros apps, menos aluguel, combustível e impostos. Numa tela.':'Ganhos da Uber, Bolt e transfers, menos aluguer, energia e impostos. Num ecrã.'; }
 function lgPais(p){ if(p!=='PT'&&p!=='BR')return; if(CFG.pais!==p){ try{ selecionarPais(p); }catch(e){ CFG.pais=p; try{ salvarLocal(); }catch(e2){} } } lgPaisMarcar(); }
