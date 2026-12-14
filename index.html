@@ -522,7 +522,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .nb-ic{display:flex;font-size:inherit}
 .nb-t{display:none}
 .nb.on .nb-t{display:inline}
-/* v3.31.0: ícones novos do menu (com nome por baixo) */
+/* v3.31.1: ícones novos do menu (com nome por baixo) */
 .nb svg .fl{fill:currentColor;fill-opacity:0}
 .nb svg .f{fill:currentColor;stroke:none}
 .nb.on svg .fl{fill:#5BC48A;fill-opacity:.35}
@@ -533,7 +533,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 @media (max-width:360px){ .nb:not(.on){width:50px} .nb.on{padding:0 13px} }
 
 
-/* ══ v3.31.0: computador e tablet ══ */
+/* ══ v3.31.1: computador e tablet ══ */
 .hj-top,.hj-kpi,.hj-form,.hj-res{display:contents}
 .hj-sem{display:none}
 .sb-brand,.sb-foot{display:none}
@@ -769,7 +769,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .login-overlay{position:fixed;inset:0;background:var(--bg);z-index:800;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-top) + 20px) 20px calc(var(--safe-bot) + 20px);overflow-y:auto}
 .login-overlay.show{display:flex;animation:lgEntra .25s ease}
 @keyframes lgEntra{from{opacity:0}to{opacity:1}}
-/* v3.31.0: novo ecrã de entrada (computador e telemóvel) */
+/* v3.31.1: novo ecrã de entrada (computador e telemóvel) */
 .login-overlay{padding:0;align-items:stretch;justify-content:stretch;background:#F3F4F6}
 .login-overlay.show{display:block}
 .lg-split{min-height:100%;display:flex;flex-direction:column}
@@ -922,6 +922,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 .tn-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tn-chip{border:1.5px solid var(--border);background:transparent;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
 .tn-chip.on{background:var(--navy,#0B1F3A);border-color:var(--navy,#0B1F3A);color:#fff}
+.tn-falta{border:1px solid #F0D98A}.tn-falta .btn{width:100%}
 .tn-aviso{background:#FFF3CD;color:#5a3c00;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:10px 0}
 .tn-aviso-r{background:#fde2e0;color:#7a1f1f}
 .tn-det{margin:10px 0;font-size:13px;color:var(--sub)}.tn-det summary{cursor:pointer;font-weight:600}
@@ -1293,8 +1294,8 @@ body.on-hoje .tn-dockbar{display:none!important}
         <div class="hist-acc-body"><div class="card" id="flagsBox"></div><div class="card" id="painelBox"></div></div>
       </div>
 
-      <div class="hist-acc cfg-acc open" id="cfgConta" style="display:none">
-        <button class="hist-acc-btn acc-fixo" type="button" tabindex="-1"><span>Conta e sincroniza&ccedil;&atilde;o</span><span class="hist-acc-arrow">&#8964;</span></button>
+      <div class="hist-acc cfg-acc" id="cfgConta" style="display:none">
+        <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgConta')"><span>Conta e sincroniza&ccedil;&atilde;o</span><span class="hist-acc-arrow">&#8964;</span></button>
         <div class="hist-acc-body"><div id="verifCfgBox"></div><div class="card" id="contaBox"></div></div>
       </div>
 
@@ -1423,6 +1424,11 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
+      <div class="hist-acc cfg-acc" id="cfgMot" style="display:none">
+        <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgMot')"><span>Os meus dados (motorista)</span><span class="hist-acc-arrow">&#8964;</span></button>
+        <div class="hist-acc-body"><div class="card" id="cfgMotBox"></div></div>
+      </div>
+
       <div class="hist-acc cfg-acc" id="cfgVeic">
         <button class="hist-acc-btn" type="button" onclick="toggleHistAcc('cfgVeic')"><span>O meu ve&iacute;culo</span><span class="hist-acc-arrow">&#8964;</span></button>
         <div class="hist-acc-body">
@@ -1547,7 +1553,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.31.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.31.1 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1688,7 +1694,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.31.0</div>
+      <div class="nov-versao">Finance Drive v3.31.1</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1696,6 +1702,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128110; Dados para a fiscaliza&ccedil;&atilde;o mais f&aacute;ceis de encontrar</strong>
+          <span>Nome, certificado TVDE e operador t&ecirc;m agora uma sec&ccedil;&atilde;o pr&oacute;pria nos Ajustes (&laquo;Os meus dados (motorista)&raquo;). Se faltar algum, o modo fiscaliza&ccedil;&atilde;o e o PDF avisam e levam-te a preencher. &laquo;Conta e sincroniza&ccedil;&atilde;o&raquo; passa a abrir e fechar como as outras sec&ccedil;&otilde;es.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -1992,7 +2005,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.31.0';
+var APP_VERSION='3.31.1';
 try{ document.addEventListener('DOMContentLoaded',function(){ try{ sbFootRender(); }catch(e){} }); }catch(e){}
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
@@ -2820,7 +2833,7 @@ function refreshAtual(){
 // ── Navega\u00e7\u00e3o ─────────────────────────────────────────────────────────
 var pages=['hoje','semana','hist','cofre','cfg'];
 
-// ══ v3.31.0: computador e tablet ══
+// ══ v3.31.1: computador e tablet ══
 function ecraLargo(){ return (window.innerWidth||0)>=768; }
 function ecraPC(){ return (window.innerWidth||0)>=1024; }
 function renderHjSemana(){
@@ -3493,7 +3506,7 @@ function renderAnaliseConsumo(chaves){
 
 function toggleHistAcc(id){
       var el=document.getElementById(id);
-      if(!el||id==='cfgConta')return;
+      if(!el)return;
       el.classList.toggle('open');
     }
 function histAcc(id,titulo,conteudo,aberto){
@@ -3651,7 +3664,7 @@ function renderHist(){
 
 // ── Config ────────────────────────────────────────────────────────────
 function fecharSeccoesCfg(){
-  document.querySelectorAll('#pg-cfg .cfg-acc').forEach(function(el){ el.classList.toggle('open',el.id==='cfgConta'); });
+  document.querySelectorAll('#pg-cfg .cfg-acc').forEach(function(el){ el.classList.remove('open'); });
 }
 function atualizarNotaTaxaModo(){
   var n=document.getElementById('notaTaxaModo'); if(!n)return;
@@ -3659,7 +3672,27 @@ function atualizarNotaTaxaModo(){
   n.innerHTML=liq?'Sobre o <b>l&iacute;quido</b>: (Uber + '+escHtml(plat2())+' + Transfer) &minus; aluguer &minus; energia descontada pela frota. Os impostos n&atilde;o entram. A taxa &eacute; descontada antes dos impostos.'
                  :'Sobre o <b>bruto</b>: Uber + '+escHtml(plat2())+' + Transfer, antes de qualquer desconto. A taxa &eacute; descontada antes dos impostos.';
 }
+
+// v3.31.1: dados do motorista (registo de condução) também nos Ajustes
+function tnFaltam(){ var c=(_tn&&_tn.cfg)||{},f=[]; if(!String(c.nome||'').trim())f.push('Nome'); if(!String(c.cert||'').trim())f.push('Certificado TVDE'); if(!String(c.operador||'').trim())f.push('Operador'); if(!tnMatricula())f.push('Matrícula'); return f; }
+function renderCfgMot(){
+  var acc=document.getElementById('cfgMot'),box=document.getElementById('cfgMotBox'); if(!acc||!box)return;
+  var ok=false; try{ ok=tnDisponivel(); }catch(e){}
+  if(!ok){ acc.style.display='none'; return; }
+  acc.style.display=''; if(!_tn)_tn=tnLer(); var c=_tn.cfg||{};
+  box.innerHTML='<div class="card-top ct-green"></div><p class="import-info" style="margin-top:0">Aparecem no <b>modo fiscalização</b> e no <b>PDF do registo de condução</b>. Ficam só na tua conta.</p>'+
+    [['cmNome','Nome','nome','O teu nome completo'],['cmCert','N.º do certificado de motorista TVDE','cert','Ex.: 12345'],['cmOper','Operador (empresa da frota)','operador','Ex.: LisbonFleet']].map(function(f){ return '<div class="fld"><div class="fld-lbl">'+f[1]+'</div><div class="iw"><input type="text" id="'+f[0]+'" value="'+escHtml(c[f[2]]||'')+'" placeholder="'+f[3]+'"></div></div>'; }).join('')+
+    '<div class="import-info" style="margin:-2px 0 12px">Matrícula: <b>'+escHtml(tnMatricula()||'—')+'</b> · muda em O meu veículo.</div>'+
+    '<button type="button" class="btn btn-green" onclick="cfgMotGuardar()">Guardar os meus dados</button>';
+}
+function cfgMotGuardar(){ if(!_tn)_tn=tnLer(); var v=function(id){ return String((document.getElementById(id)||{}).value||'').trim(); };
+  _tn.cfg=_tn.cfg||{}; _tn.cfg.nome=v('cmNome'); _tn.cfg.cert=v('cmCert'); _tn.cfg.operador=v('cmOper'); tnGravar(); toast('Os teus dados foram guardados','ok'); renderCfgMot(); }
+function tnAvisoFaltam(){ var f=tnFaltam(); if(!f.length)return '';
+  return '<div class="tn-aviso tn-falta"><b>&#9888;&#65039; Faltam dados para a fiscalização:</b> '+f.join(', ')+'.<button type="button" class="btn btn-green" style="margin-top:8px" onclick="'+(f.length===1&&f[0]==='Matrícula'?'tnFecharModal();navTo(\'cfg\');setTimeout(function(){var e=document.getElementById(\'cfgVeic\');if(e){e.classList.add(\'open\');try{cfgSelecionar(e)}catch(x){}e.scrollIntoView&&e.scrollIntoView({block:\'start\'})}},80)':'tnAbrir(\'dados\')')+'">Preencher agora</button></div>'; }
+function tnPDFAviso(){ if(!tnAtivo()){ abrirPro('turno'); return; } if(tnFaltam().length){ tnAbrir('pdfaviso'); return; } tnPDF(); }
+
 function renderCfg(){
+  try{ renderCfgMot(); }catch(e){}
   document.getElementById('iAluguer').value=CFG.aluguel;
   document.getElementById('iPrecoKwh').value=CFG.precoKwh;
   var taxaOp=document.getElementById('iTaxaOperador'); if(taxaOp)taxaOp.value=taxaOperadorPercentual()||'';
@@ -4112,7 +4145,7 @@ function iniciarNuvem(){
 }
 
 // ── Ecrã de entrada ──
-// v3.31.0: ecrã de entrada novo
+// v3.31.1: ecrã de entrada novo
 function lgVerSenha(){ var i=document.getElementById('lgSenha'),b=document.getElementById('lgEye'); if(!i)return; var v=i.type==='password'; i.type=v?'text':'password'; ['lgSenha2'].forEach(function(id){ var e=document.getElementById(id); if(e)e.type=i.type; }); if(b){ b.classList.toggle('on',v); b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe'); } }
 function lgPaisMarcar(){ var p=CFG.pais==='BR'?'BR':'PT'; ['PT','BR'].forEach(function(x){ var b=document.getElementById('lgPais'+x); if(b)b.classList.toggle('on',x===p); }); var hs=document.querySelector('.lg-hsub'); if(hs)hs.textContent=p==='BR'?'Ganhos da Uber, 99 e outros apps, menos aluguel, combustível e impostos. Numa tela.':'Ganhos da Uber, Bolt e transfers, menos aluguer, energia e impostos. Num ecrã.'; }
 function lgPais(p){ if(p!=='PT'&&p!=='BR')return; if(CFG.pais!==p){ try{ selecionarPais(p); }catch(e){ CFG.pais=p; try{ salvarLocal(); }catch(e2){} } } lgPaisMarcar(); }
@@ -4876,7 +4909,7 @@ function tnAbrir(modo,arg){
       '<div class="tn-res"><div><b>'+tnDur(tot7)+'</b><span>últimos 7 dias</span></div><div><b style="color:'+(exc?'var(--red)':'var(--green)')+'">'+exc+'</b><span>vezes &gt; 10 h (28 dias)</span></div></div>'+
       ult7.map(function(x){ return '<div class="tn-r" onclick="tnAbrir(\'folha\',\''+x[0]+'\')"><span>'+tnDiaTxt(x[0])+'</span><b>'+(x[2]?tnDur(x[1])+' &rsaquo;':'<span style="color:var(--muted);font-weight:500">sem turno</span>')+'</b></div>'; }).join('')+
       '<button type="button" class="btn btn-green" style="margin-top:12px" onclick="tnAbrir(\'fisc\')">&#128110; Modo fiscalização</button>'+
-      '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnPDF()">&#128196; PDF dos últimos 28 dias</button>'+
+      '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnPDFAviso()">&#128196; PDF dos últimos 28 dias</button>'+
       '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnAbrir(\'dados\')">Os meus dados para o relatório</button>'+
       '<div class="tn-aviso" style="margin-top:12px"><b>Registo pessoal.</b> O registo oficial dos tempos é o das plataformas (art. 20.º da Lei 45/2018). App em desenvolvimento.</div>';
   } else if(modo==='folha'){
@@ -4899,6 +4932,11 @@ function tnAbrir(modo,arg){
     h=cab('&#9998; Corrigir hora')+'<div class="tn-sub" style="margin-bottom:10px">Usa só quando te esqueceste de carregar no botão. A correção fica marcada no registo e no PDF, com a hora original.</div>'+
       '<div class="fld"><div class="fld-lbl">Nova hora</div><div class="iw"><input type="datetime-local" id="tnCorrT" value="'+v+'"></div></div>'+
       '<button type="button" class="btn btn-green" onclick="tnCorrigir(\''+e.id+'\')">Guardar correção</button><button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnAbrir(\'folha\',\''+tnIsoDia(e.t)+'\')">Cancelar</button>';
+  } else if(modo==='pdfaviso'){
+    var fl=tnFaltam();
+    h=cab('&#128196; Antes de gerar o PDF')+'<div class="tn-aviso tn-falta" style="margin-top:0"><b>Faltam estes dados:</b> '+fl.join(', ')+'.<br>No PDF vão aparecer como &laquo;&mdash;&raquo;. Numa fiscalização convém estarem preenchidos.</div>'+
+      '<button type="button" class="btn btn-green" style="margin-top:4px" onclick="'+(fl.length===1&&fl[0]==='Matrícula'?'tnFecharModal();navTo(\'cfg\')':'tnAbrir(\'dados\')')+'">Preencher agora</button>'+
+      '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="tnFecharModal();tnPDF()">Gerar assim mesmo</button>';
   } else if(modo==='dados'){
     h=cab('Os meus dados')+'<div class="tn-sub" style="margin-bottom:10px">Aparecem no modo fiscalização e no PDF. Ficam só na tua conta.</div>'+
       [['tnNome','Nome','nome',''],['tnCert','N.º do certificado de motorista TVDE','cert',''],['tnOper','Operador (empresa da frota)','operador','']].map(function(f){ return '<div class="fld"><div class="fld-lbl">'+f[1]+'</div><div class="iw"><input type="text" id="'+f[0]+'" value="'+escHtml(cfg[f[2]]||'')+'" placeholder="'+f[3]+'"></div></div>'; }).join('')+
@@ -4907,15 +4945,15 @@ function tnAbrir(modo,arg){
     var ts3=tnTurnos(_tn.ev,agora),dias3={}; ts3.forEach(function(t){ var d=tnIsoDia(t.ini); dias3[d]=(dias3[d]||0)+t.cond; });
     var ld=c.descanso&&c.descanso[0]>-Infinity?c.descanso:null;
     h=cab('Registo de condução')+'<div class="tn-fk">'+[['Motorista',cfg.nome],['Certificado TVDE',cfg.cert?'n.º '+cfg.cert:''],['Viatura',tnMatricula()],['Operador',cfg.operador]].map(function(x){ return '<i>'+x[0]+'</i><b>'+escHtml(x[1]||'—')+'</b>'; }).join('')+'</div>'+
-      '<div class="tn-fisc"><span>Condução desde o último descanso de 6 h</span><b>'+tnDur(c.acc)+'</b><span>limite 10 h'+(ld?' · último descanso '+tnDur(ld[1]-ld[0])+' ('+tnDiaTxt(tnIsoDia(ld[0])).slice(4)+' '+tnHH(ld[0])+' &rarr; '+tnHH(ld[1])+')':'')+'</span></div>'+
+      tnAvisoFaltam()+'<div class="tn-fisc"><span>Condução desde o último descanso de 6 h</span><b>'+tnDur(c.acc)+'</b><span>limite 10 h'+(ld?' · último descanso '+tnDur(ld[1]-ld[0])+' ('+tnDiaTxt(tnIsoDia(ld[0])).slice(4)+' '+tnHH(ld[0])+' &rarr; '+tnHH(ld[1])+')':'')+'</span></div>'+
       [1,2,3,4,5,6].map(function(i){ var dd=tnIsoDia(agora-i*86400000); return '<div class="tn-r tn-r-g"><span>'+tnDiaTxt(dd)+'</span><b>'+(dias3[dd]?tnDur(dias3[dd]):'—')+'</b></div>'; }).join('')+
-      '<button type="button" class="btn btn-green" style="margin-top:12px" onclick="tnPDF()">&#128196; Enviar PDF (últimos 28 dias)</button>'+
+      '<button type="button" class="btn btn-green" style="margin-top:12px" onclick="tnPDFAviso()">&#128196; Enviar PDF (últimos 28 dias)</button>'+
       '<div class="tn-sub" style="margin-top:10px;font-size:11px">Registo pessoal feito pelo motorista. O registo oficial é o da plataforma (art. 20.º Lei 45/2018). Finance Drive em desenvolvimento.</div>';
   }
   m.innerHTML=h; document.getElementById('tnOverlay').classList.add('show');
 }
 function tnGuardarDados(){ var v=function(id){ return String((document.getElementById(id)||{}).value||'').trim(); };
-  _tn.cfg.nome=v('tnNome'); _tn.cfg.cert=v('tnCert'); _tn.cfg.operador=v('tnOper'); tnGravar(); toast('Guardado','ok'); tnAbrir('registo'); }
+  _tn.cfg.nome=v('tnNome'); _tn.cfg.cert=v('tnCert'); _tn.cfg.operador=v('tnOper'); tnGravar(); toast('Guardado','ok'); try{ renderCfgMot(); }catch(e){} tnAbrir('registo'); }
 // disco de 24 h (tipo tacógrafo)
 function tnDisco(c,d0,d1,cond){
   var R=78,arc=function(a,b,cor){ a=Math.max(a,d0); b=Math.min(b,d1); if(b<=a)return ''; var f=function(t){ return (t-d0)/86400000*2*Math.PI-Math.PI/2; },a1=f(a),a2=f(b),la=(b-a)>43200000?1:0;
@@ -5112,7 +5150,7 @@ function proIrParaConta(){
   _proDepoisDeEntrar=true; fecharPro();
   if(fbAuth&&typeof mostrarLogin==='function'){ if(typeof definirModoLogin==='function')_lgModo='criar'; mostrarLogin(); return; }
   navTo('cfg');
-  setTimeout(function(){ var c=document.getElementById('cfgConta'); if(c&&c.scrollIntoView)c.scrollIntoView({block:'start',behavior:'smooth'}); },60);
+  setTimeout(function(){ var c=document.getElementById('cfgConta'); if(c){ c.classList.add('open'); try{ cfgSelecionar(c); }catch(e){} if(c.scrollIntoView)c.scrollIntoView({block:'start',behavior:'smooth'}); } },60);
 }
 function proAbrirPeloLink(){
   var q; try{ q=new URLSearchParams(location.search); }catch(e){ return; }
