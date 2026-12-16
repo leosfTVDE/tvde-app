@@ -922,6 +922,32 @@ body.on-hoje .tn-dockbar{display:none!important}
 .tn-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tn-chip{border:1.5px solid var(--border);background:transparent;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
 .tn-chip.on{background:var(--navy,#0B1F3A);border-color:var(--navy,#0B1F3A);color:#fff}
+/* v3.32.0: histórico de aluguer / taxa */
+.ah-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 12px 10px;margin-top:12px}
+.ah-t{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.ah-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+.ah-t+.ah-r{border-top:0}
+.ah-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ah-m{flex:1;min-width:0}.ah-m b{display:block;font-size:13px;color:var(--text)}.ah-m small{font-size:11px;color:var(--muted)}
+.ah-v{font-size:14px;font-weight:700;color:var(--text);text-align:right;white-space:nowrap}.ah-v small{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.ah-ed{border:1px solid var(--border);background:transparent;color:var(--cyan);border-radius:8px;padding:5px 8px;font-size:11px;font-family:inherit;flex:none}
+.ah-add{width:100%;margin-top:8px;border:1.5px dashed var(--border);background:transparent;color:var(--cyan);border-radius:10px;padding:10px;font-size:13px;font-family:inherit}
+.ah-nota{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.ah-badge{font-size:10px;background:rgba(74,222,128,.15);color:var(--green);border-radius:6px;padding:2px 6px;margin-left:6px;font-weight:700;vertical-align:1px}
+.ah-vazio{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.ah-link{background:none;border:0;color:var(--cyan);font:inherit;font-weight:700;padding:0;text-decoration:underline;cursor:pointer}
+.hs-modal{max-height:90vh;overflow-y:auto}
+.hs-tit{font-family:var(--fd-head);font-size:19px;font-weight:700;margin-bottom:6px}
+.hs-lin{font-size:13px;color:var(--sub);line-height:1.6}.hs-lin b{color:var(--text)}
+.hs-q{font-size:13px;color:var(--sub);margin-top:6px}
+.hs-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-top:9px;cursor:pointer}
+.hs-opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.hs-opt.on{border-color:var(--green);background:rgba(74,222,128,.07)}
+.hs-rad{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:none;margin-top:1px}
+.hs-opt.on .hs-rad{border-color:var(--green);box-shadow:inset 0 0 0 4px var(--surface);background:var(--green)}
+.hs-opt b{font-size:14px;display:block}.hs-opt small{font-size:11.5px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+.hs-date{margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:15px;color:var(--text);background:transparent;font-family:inherit}
+.hs-car{margin-top:12px}.hs-car .fld{margin-top:8px}
 .tn-falta{border:1px solid #F0D98A}.tn-falta .btn{width:100%}
 .tn-aviso{background:#FFF3CD;color:#5a3c00;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:10px 0}
 .tn-aviso-r{background:#fde2e0;color:#7a1f1f}
@@ -1322,6 +1348,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         <div class="fld"><div class="fld-lbl">Aluguer semanal</div>
           <div class="iw"><div class="ipfx" id="pfxAluguer">&euro;</div><input type="number" inputmode="decimal" id="iAluguer" placeholder="280.00" step="0.01"></div>
         </div>
+        <div id="alHistBox"></div>
         <div class="fld" style="margin-top:12px" id="kwh-cfg-row">
           <div class="fld-lbl">Pre&ccedil;o por kWh</div>
           <div class="iw"><div class="ipfx" id="pfxKwh">&euro;/kWh</div><input type="number" inputmode="decimal" id="iPrecoKwh" placeholder="0.75" step="0.01"></div>
@@ -1337,6 +1364,7 @@ body.on-hoje .tn-dockbar{display:none!important}
           <div class="seg"><label class="seg-opt"><input type="radio" name="iTaxaModo" id="iTaxaModoBruto" value="bruto" onchange="atualizarNotaTaxaModo()"> Bruto</label><label class="seg-opt"><input type="radio" name="iTaxaModo" id="iTaxaModoLiquido" value="liquido" onchange="atualizarNotaTaxaModo()"> L&iacute;quido</label></div>
         </div>
         <div style="font-size:11px;color:var(--muted);margin:6px 0 12px;line-height:1.5" id="notaTaxaModo"></div>
+        <div id="txHistBox"></div>
         <button class="btn btn-cyan" id="btnCfg">Guardar configura&ccedil;&atilde;o</button>
       </div>
       <div class="stit">Pa&iacute;s de atua&ccedil;&atilde;o</div>
@@ -1553,7 +1581,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.31.1 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.32.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1694,7 +1722,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.31.1</div>
+      <div class="nov-versao">Finance Drive v3.32.0</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1702,6 +1730,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128663; Mudaste de carro? As contas antigas j&aacute; n&atilde;o mudam</strong>
+          <span>Ao mudar o aluguer ou a taxa do operador, a app pergunta a partir de quando vale. Cada dia usa o aluguer do carro que tinhas nesse dia. Em Ajustes &rsaquo; Financeiro aparece o hist&oacute;rico, e se j&aacute; mudaste antes desta vers&atilde;o podes corrigir os dias anteriores em &laquo;Corrigir os dias anteriores&raquo;. A matr&iacute;cula tamb&eacute;m fica por data no PDF do registo de condu&ccedil;&atilde;o.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -2005,7 +2040,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.31.1';
+var APP_VERSION='3.32.0';
 try{ document.addEventListener('DOMContentLoaded',function(){ try{ sbFootRender(); }catch(e){} }); }catch(e){}
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
@@ -2257,7 +2292,7 @@ function pad(n){ return n<10?'0'+n:''+n; }
 function pf(v){ var n=parseFloat((v||'').toString().replace(',','.')); return (isNaN(n)||n<0)?0:n; }
 function fmtData(iso){ var p=iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
 function moeda(v){ var neg=v<0,s=Math.abs(v).toFixed(2).replace('.',','); return (neg?'-':'')+sim()+s; }
-function alDia(iso){ return CFG.aluguel/diasTrabalhoMeta(iso||hoje()); }
+function alDia(iso){ var d=iso||hoje(); return aluguerEm(d)/diasTrabalhoMeta(d); }
 function diaSemanaISO(iso){ return new Date(iso+'T12:00:00').getDay(); }
 function isFolgaISO(iso){
   if(!iso)return false;
@@ -2270,6 +2305,169 @@ function diaTrabalhado(r){ return !!(r&&temRegistoManual(r)&&!(r.semCarro&&!((r.
 function descontoParado(iso){ if(!carroParado(iso)||isFolgaISO(iso))return 0; var a=alDia(iso),d=DB[iso].semCarroDesc; if(typeof d!=='number'||isNaN(d))return a; return Math.max(0,Math.min(a,d)); }
 function alDiaISO(iso){ if(isFolgaISO(iso))return 0; return Math.max(0,alDia(iso)-descontoParado(iso)); }
 function aluguelRegisto(iso){ return (iso&&DB[iso])?alDiaISO(iso):0; }
+// ══ v3.32.0: aluguer, carro e taxa do operador por data ══
+// Cada mudança fica guardada com a data em que começou. Cada dia usa os valores que estavam em vigor nesse dia.
+// Sem histórico (listas vazias), tudo funciona exatamente como antes (CFG.aluguel / CFG.taxaOperador).
+// Regra: quando há histórico, o 1.º elemento tem sempre d:'' (desde o início) e a lista está ordenada por data.
+function histOrd(a){ return (Array.isArray(a)?a:[]).slice().sort(function(x,y){ var a1=x.d||'',b1=y.d||''; return a1<b1?-1:a1>b1?1:0; }); }
+function histTem(k){ return Array.isArray(CFG[k])&&CFG[k].length>0; }
+function histEm(a,iso){ if(!Array.isArray(a)||!a.length)return null; var r=null; for(var i=0;i<a.length;i++){ if(!a[i].d||a[i].d<=iso)r=a[i]; } return r||a[0]; }
+function aluguerEm(iso){ var e=histEm(CFG.aluguelHist,iso||hoje()); return e?Math.max(0,+e.v||0):CFG.aluguel; }
+function _veicModelo(){ return (CFG.veiculo&&CFG.veiculo.modelo)||''; }
+function _veicMat(){ return String((CFG.veiculo&&CFG.veiculo.matricula)||'').toUpperCase(); }
+function matriculaEm(iso){ var a=CFG.aluguelHist,e=histEm(a,iso); var atual=(typeof tnMatricula==='function'?tnMatricula():_veicMat());
+  if(!e||e===histEm(a,hoje()))return atual; return String(e.mat||atual||'').toUpperCase(); }
+function carroEm(iso){ var a=CFG.aluguelHist,e=histEm(a,iso); if(!e||e===histEm(a,hoje()))return _veicModelo(); return e.carro||_veicModelo(); }
+function histIsoMenos(iso,n){ var t=new Date(iso+'T12:00:00'); t.setDate(t.getDate()-n); return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate()); }
+function histTemPassado(){ var h=hoje(); if(Object.keys(DB).some(function(k){ return k<h; }))return true;
+  try{ if(_tn&&Array.isArray(_tn.ev)&&_tn.ev.some(function(e){ return tnIsoDia(e.t)<h; }))return true; }catch(e){} return false; }
+// cria a base com os valores ATUAIS (antes de mudar) e fixa no período em vigor o carro atual
+function histGarantir(k){
+  if(k==='aluguelHist'){
+    if(!histTem(k))CFG.aluguelHist=[{d:'',v:CFG.aluguel,carro:_veicModelo(),mat:_veicMat()}];
+    else { var e=histEm(CFG.aluguelHist,hoje()); if(_veicModelo())e.carro=_veicModelo(); if(_veicMat())e.mat=_veicMat(); }
+  } else if(!histTem(k))CFG.taxaHist=[{d:'',v:taxaOperadorPercentual(),m:taxaOperadorModo()}];
+}
+function histSync(){
+  var a=histEm(CFG.aluguelHist,hoje()); if(a)CFG.aluguel=Math.max(0,+a.v||0);
+  var t=histEm(CFG.taxaHist,hoje()); if(t){ CFG.taxaOperador=Math.min(100,Math.max(0,+t.v||0)); CFG.taxaOperadorModo=t.m==='liquido'?'liquido':'bruto'; }
+  // um só período = igual a não ter histórico
+  if(Array.isArray(CFG.aluguelHist)&&CFG.aluguelHist.length===1)CFG.aluguelHist=[];
+  if(Array.isArray(CFG.taxaHist)&&CFG.taxaHist.length===1)CFG.taxaHist=[];
+}
+function histVeicDe(f){ if(!CFG.veiculo)CFG.veiculo={modelo:'',ano:'',tipo:'eletrico'}; if(typeof f.carro==='string')CFG.veiculo.modelo=f.carro; if(typeof f.mat==='string')CFG.veiculo.matricula=f.mat.toUpperCase(); }
+// aplica uma mudança: opt 'hoje' | 'data' (D) | 'corr' (corrigir o período atual)
+function histAplicar(k,opt,D,f){
+  var ehAl=k==='aluguelHist';
+  if(opt==='corr'){
+    if(!histTem(k)){ if(ehAl){ if('v' in f)CFG.aluguel=f.v; histVeicDe(f); } else { CFG.taxaOperador=f.v; CFG.taxaOperadorModo=f.m; } return; }
+    var e=histEm(CFG[k],hoje()); Object.keys(f).forEach(function(x){ e[x]=f[x]; }); if(ehAl)histVeicDe(f); return;
+  }
+  histGarantir(k);
+  var arr=CFG[k],ex=null; arr.forEach(function(x){ if(x.d===D)ex=x; });
+  if(!ex){ ex=JSON.parse(JSON.stringify(histEm(arr,D))); ex.d=D; arr.push(ex); }
+  Object.keys(f).forEach(function(x){ ex[x]=f[x]; });
+  CFG[k]=histOrd(arr);
+  if(ehAl&&histEm(CFG[k],hoje())===ex)histVeicDe(f);
+}
+function histFmt(iso){ return iso?fmtData(iso):''; }
+function histFecharSheet(){ var o=document.getElementById('histOverlay'); if(o)o.classList.remove('show'); if(document.activeElement)document.activeElement.blur(); }
+function histSheet(html){ var o=document.getElementById('histOverlay');
+  if(!o){ o=document.createElement('div'); o.id='histOverlay'; o.className='modal-overlay'; o.addEventListener('click',function(ev){ if(ev.target===o){ histFecharSheet(); if(_histCb){ var c=_histCb; _histCb=null; c(false); } } }); document.body.appendChild(o); }
+  o.innerHTML='<div class="modal hs-modal">'+html+'</div>'; void o.offsetWidth; o.classList.add('show'); return o; }
+var _histCb=null;
+// pergunta «a partir de quando?» — mud = {al:{de,para}, tx:{de,para,mDe,mPara}, car:{de,para}}
+function histPerguntar(mud,cb){
+  _histCb=cb; var h=hoje(),linhas=[],temHist=(mud.tx&&!mud.al&&!mud.car)?histTem('taxaHist'):histTem('aluguelHist');
+  var pct=function(v){ return String(Math.round(v*100)/100).replace('.',',')+'%'; };
+  if(mud.al)linhas.push('Aluguer: <b>'+moeda(mud.al.de)+'</b> &rarr; <b>'+moeda(mud.al.para)+'</b> por semana');
+  if(mud.tx)linhas.push('Taxa do operador: <b>'+pct(mud.tx.de)+(mud.tx.mDe==='liquido'?' s/ líquido':'')+'</b> &rarr; <b>'+pct(mud.tx.para)+(mud.tx.mPara==='liquido'?' s/ líquido':'')+'</b>');
+  if(mud.car)linhas.push('Matrícula: <b>'+escHtml(mud.car.de||'—')+'</b> &rarr; <b>'+escHtml(mud.car.para||'—')+'</b>');
+  var desdeAtual=(function(){ var k=(mud.tx&&!mud.al&&!mud.car)?'taxaHist':'aluguelHist'; var e=histEm(CFG[k],h); return e&&e.d?e.d:''; })();
+  var corrTxt=temHist?(desdeAtual?'Os dias desde '+histFmt(desdeAtual)+' passam a usar o valor novo. Os períodos anteriores não mudam.':'Os dias do período atual passam a usar o valor novo.'):'Todos os dias, também os anteriores, passam a usar o valor novo (como funcionava até agora).';
+  var opt=function(id,on,t,sub,extra){ return '<label class="hs-opt'+(on?' on':'')+'" data-o="'+id+'"><input type="radio" name="hsOpt" value="'+id+'"'+(on?' checked':'')+'><span class="hs-rad"></span><span><b>'+t+'</b><small>'+sub+'</small>'+(extra||'')+'</span></label>'; };
+  var html='<div class="hs-tit">'+(mud.car&&!mud.al?'Mudaste de carro?':(mud.al?'Mudaste o aluguer':'Mudaste a taxa do operador'))+'</div>'+
+    '<div class="hs-lin">'+linhas.join('<br>')+'</div><div class="hs-q">A partir de quando vale?</div>'+
+    opt('hoje',true,'A partir de hoje ('+DIAS[diaSemanaISO(h)].toLowerCase()+', '+histFmt(h).slice(0,5)+')','Mudei de carro ou o operador mudou o preço. Os dias até ontem ficam como estavam.')+
+    opt('data',false,'A partir de outra data','Ex.: mudei de carro na segunda e só me lembrei hoje.','<input type="date" id="hsData" class="hs-date" max="'+h+'" value="'+histIsoMenos(h,1)+'">')+
+    opt('corr',false,temHist?'Corrigir o valor atual':'Corrigir todos os dias','Enganei-me no valor. '+corrTxt);
+  if(mud.al&&!mud.car)html+='<div class="hs-car"><div class="fld"><div class="fld-lbl">Carro (opcional)</div><div class="iw"><div class="ipfx"></div><input type="text" id="hsCarro" value="'+escHtml(_veicModelo())+'" placeholder="Ex: Tesla Model 3"></div></div>'+
+    '<div class="fld"><div class="fld-lbl">Matrícula</div><div class="iw"><div class="ipfx"></div><input type="text" id="hsMat" value="'+escHtml(_veicMat())+'" placeholder="AA-00-AA" autocapitalize="characters" style="text-transform:uppercase"></div></div></div>';
+  html+='<button type="button" class="btn btn-green" style="margin-top:16px" onclick="histPerguntarOk()">Guardar</button><button type="button" class="btn btn-outline" style="margin-top:8px" onclick="histPerguntarCancelar()">Cancelar</button>';
+  var o=histSheet(html); o._mud=mud;
+  o.querySelectorAll('.hs-opt').forEach(function(l){ l.addEventListener('click',function(){ o.querySelectorAll('.hs-opt').forEach(function(x){ x.classList.remove('on'); }); l.classList.add('on'); var r=l.querySelector('input[type=radio]'); if(r)r.checked=true; }); });
+}
+function histPerguntarCancelar(){ histFecharSheet(); if(_histCb){ var c=_histCb; _histCb=null; c(false); } }
+function histPerguntarOk(){
+  var o=document.getElementById('histOverlay'),mud=o&&o._mud; if(!mud)return;
+  var sel=o.querySelector('input[name=hsOpt]:checked'),opt=sel?sel.value:'hoje',h=hoje(),D=h;
+  if(opt==='data'){ D=(document.getElementById('hsData')||{}).value||''; if(!/^\d{4}-\d{2}-\d{2}$/.test(D)){ toast('Escolhe a data.','er'); return; } if(D>h){ toast('A data não pode ser depois de hoje.','er'); return; } }
+  if(mud.al){ var f={v:mud.al.para},c=document.getElementById('hsCarro'),m=document.getElementById('hsMat'); if(c)f.carro=String(c.value||'').trim(); if(m)f.mat=String(m.value||'').trim().toUpperCase(); histAplicar('aluguelHist',opt,D,f); }
+  if(mud.car){ histAplicar('aluguelHist',opt,D,{carro:mud.car.carro,mat:mud.car.para}); }
+  if(mud.tx){ histAplicar('taxaHist',opt,D,{v:mud.tx.para,m:mud.tx.mPara}); }
+  histSync(); trackEvent('hist_mudanca',{opt:opt,al:!!mud.al,tx:!!mud.tx,car:!!mud.car});
+  histFecharSheet(); var cb=_histCb; _histCb=null; if(cb)cb(true);
+}
+// ── lista nos Ajustes ──
+function histPeriodo(arr,i){ var e=arr[i],n=arr[i+1];
+  if(!e.d&&n)return 'até '+histFmt(histIsoMenos(n.d,1));
+  if(n)return histFmt(e.d)+' a '+histFmt(histIsoMenos(n.d,1));
+  return e.d?'desde '+histFmt(e.d):'desde o início'; }
+function renderAlHist(){
+  var b=document.getElementById('alHistBox'),t=document.getElementById('txHistBox'),h=hoje();
+  if(b){
+    if(!histTem('aluguelHist')){
+      b.innerHTML=histTemPassado()?'<div class="ah-vazio">Mudaste de carro ou de aluguer e as contas dos dias anteriores mudaram? <button type="button" class="ah-link" onclick="histForm(\'antes\')">Corrigir os dias anteriores &rsaquo;</button></div>':'';
+    } else {
+      var a=CFG.aluguelHist,cur=histEm(a,h),rows='';
+      for(var i=a.length-1;i>=0;i--){ var e=a[i],at=e===cur;
+        rows+='<div class="ah-r"><span class="ah-dot" style="background:'+(at?'var(--green)':'var(--violet)')+'"></span><div class="ah-m"><b>'+escHtml(e.carro||'Carro')+(at?'<span class="ah-badge">ATUAL</span>':'')+'</b><small>'+histPeriodo(a,i)+(e.mat&&!at?' · <span style="white-space:nowrap">'+escHtml(e.mat)+'</span>':'')+'</small></div><div class="ah-v">'+moeda(+e.v||0)+'<small>/semana</small></div><button type="button" class="ah-ed" onclick="histForm(\'al\','+i+')">Editar</button></div>'; }
+      b.innerHTML='<div class="ah-card"><div class="ah-t">&#128197; Histórico do aluguer</div>'+rows+'<button type="button" class="ah-add" onclick="histForm(\'al\')">+ Acrescentar mudança de carro / aluguer</button><div class="ah-nota">Cada dia usa o aluguer do carro que tinhas <b>nesse dia</b>. Mudar o valor de hoje já não altera os dias anteriores.</div></div>';
+    }
+  }
+  if(t){
+    if(!histTem('taxaHist')){ t.innerHTML=''; }
+    else { var x=CFG.taxaHist,cx=histEm(x,h),rx='';
+      for(var j=x.length-1;j>=0;j--){ var y=x[j],ay=y===cx;
+        rx+='<div class="ah-r"><span class="ah-dot" style="background:'+(ay?'var(--green)':'var(--violet)')+'"></span><div class="ah-m"><b>'+String(Math.round((+y.v||0)*100)/100).replace('.',',')+'% '+(y.m==='liquido'?'sobre o líquido':'sobre o bruto')+(ay?'<span class="ah-badge">ATUAL</span>':'')+'</b><small>'+histPeriodo(x,j)+'</small></div><button type="button" class="ah-ed" onclick="histForm(\'tx\','+j+')">Editar</button></div>'; }
+      t.innerHTML='<div class="ah-card" style="margin:0 0 12px"><div class="ah-t">&#128197; Histórico da taxa do operador</div>'+rx+'<button type="button" class="ah-add" onclick="histForm(\'tx\')">+ Acrescentar mudança de taxa</button></div>'; }
+  }
+}
+// formulário: kind 'al' | 'tx' | 'antes'; idx = elemento a editar (vazio = novo)
+function histForm(kind,idx){
+  var h=hoje(),novo=(idx===undefined||idx===null),arr=kind==='tx'?(CFG.taxaHist||[]):(CFG.aluguelHist||[]),e=novo?null:arr[idx],base=!novo&&!e.d;
+  var campo=function(id,lbl,val,extra){ return '<div class="fld" style="margin-top:10px"><div class="fld-lbl">'+lbl+'</div><div class="iw"><div class="ipfx"></div><input id="'+id+'" value="'+escHtml(val===undefined||val===null?'':String(val))+'" '+(extra||'type="text"')+'></div></div>'; };
+  var html='';
+  if(kind==='antes'){
+    html='<div class="hs-tit">Carro anterior</div><div class="hs-lin">Diz-nos o carro que tinhas antes. Os dias até ao último dia com ele voltam a usar o aluguer dele. O carro atual (<b>'+escHtml(_veicModelo()||'sem nome')+'</b>, '+moeda(CFG.aluguel)+'/semana) fica a partir do dia seguinte.</div>'+
+      campo('hfCarro','Carro anterior','','type="text" placeholder="Ex: Mercedes EQE"')+campo('hfMat','Matrícula do carro anterior','','type="text" placeholder="AA-00-AA" autocapitalize="characters" style="text-transform:uppercase"')+
+      campo('hfV','Aluguer semanal desse carro (€)','','type="number" inputmode="decimal" step="0.01" placeholder="0.00"')+campo('hfFim','Último dia com esse carro',histIsoMenos(h,1),'type="date" max="'+histIsoMenos(h,1)+'"');
+  } else if(kind==='al'){
+    html='<div class="hs-tit">'+(novo?'Mudança de carro / aluguer':'Editar período')+'</div>'+(base?'<div class="hs-lin">Período mais antigo: vale para todos os dias '+histPeriodo(arr,idx)+'.</div>':campo('hfD','A partir de',novo?h:e.d,'type="date" max="'+h+'"'))+
+      campo('hfCarro','Carro',novo?'':e.carro,'type="text" placeholder="Ex: Tesla Model 3"')+campo('hfMat','Matrícula',novo?'':e.mat,'type="text" placeholder="AA-00-AA" autocapitalize="characters" style="text-transform:uppercase"')+
+      campo('hfV','Aluguer semanal (€)',novo?'':e.v,'type="number" inputmode="decimal" step="0.01" placeholder="0.00"');
+  } else {
+    var m=novo?taxaOperadorModo():(e.m==='liquido'?'liquido':'bruto');
+    html='<div class="hs-tit">'+(novo?'Mudança de taxa do operador':'Editar período')+'</div>'+(base?'<div class="hs-lin">Período mais antigo: vale para todos os dias '+histPeriodo(arr,idx)+'.</div>':campo('hfD','A partir de',novo?h:e.d,'type="date" max="'+h+'"'))+
+      campo('hfV','Taxa do operador (%)',novo?'':e.v,'type="number" inputmode="decimal" step="0.01" min="0" max="100"')+
+      '<div class="fld" style="margin-top:10px"><div class="fld-lbl">Calculada sobre</div><div class="seg"><label class="seg-opt"><input type="radio" name="hfM" value="bruto"'+(m==='bruto'?' checked':'')+'> Bruto</label><label class="seg-opt"><input type="radio" name="hfM" value="liquido"'+(m==='liquido'?' checked':'')+'> L&iacute;quido</label></div></div>';
+  }
+  html+='<button type="button" class="btn btn-green" style="margin-top:16px" onclick="histFormOk(\''+kind+'\','+(novo?'null':idx)+')">Guardar</button>'+
+    ((!novo&&!base)?'<button type="button" class="btn btn-outline" style="margin-top:8px;color:var(--red)" onclick="histApagar(\''+kind+'\','+idx+')">Apagar esta mudança</button>':'')+
+    '<button type="button" class="btn btn-outline" style="margin-top:8px" onclick="histFecharSheet()">Cancelar</button>';
+  histSheet(html);
+}
+function histFormOk(kind,idx){
+  var h=hoje(),val=function(id){ var x=document.getElementById(id); return x?String(x.value||'').trim():''; },v=pf(val('hfV'));
+  if(kind==='antes'){
+    var fim=val('hfFim'); if(!(v>0)){ toast('Escreve o aluguer semanal desse carro.','er'); return; }
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(fim)||fim>=h){ toast('O último dia tem de ser antes de hoje.','er'); return; }
+    CFG.aluguelHist=[{d:'',v:v,carro:val('hfCarro'),mat:val('hfMat').toUpperCase()},{d:histIsoMenos(fim,-1),v:CFG.aluguel,carro:_veicModelo(),mat:_veicMat()}];
+  } else {
+    var k=kind==='tx'?'taxaHist':'aluguelHist',novo=(idx===null),D;
+    if(kind==='al'&&!(v>0)){ toast('Aluguer inválido!','er'); return; }
+    if(kind==='tx'&&(v<0||v>100)){ toast('Taxa do operador deve estar entre 0% e 100%.','er'); return; }
+    if(novo)histGarantir(k);
+    var arr=CFG[k],e=novo?null:arr[idx],base=!novo&&!e.d;
+    if(!base){ D=val('hfD'); if(!/^\d{4}-\d{2}-\d{2}$/.test(D)){ toast('Escolhe a data.','er'); return; } if(D>h){ toast('A data não pode ser depois de hoje.','er'); return; }
+      if(arr.some(function(x){ return x!==e&&x.d===D; })){ toast('Já existe uma mudança nesse dia. Edita essa.','er'); return; } }
+    var f=kind==='tx'?{v:v,m:((document.querySelector('input[name=hfM]:checked')||{}).value==='liquido'?'liquido':'bruto')}:{v:v,carro:val('hfCarro'),mat:val('hfMat').toUpperCase()};
+    if(novo){ e=JSON.parse(JSON.stringify(histEm(arr,D))); arr.push(e); }
+    Object.keys(f).forEach(function(x){ e[x]=f[x]; }); if(!base)e.d=D;
+    CFG[k]=histOrd(arr);
+    if(kind==='al'&&histEm(CFG[k],h)===e)histVeicDe(f);
+  }
+  histSync(); salvarLocal(); trackEvent('hist_editar',{kind:kind}); histFecharSheet(); histDepois(); toast('Guardado. As contas foram atualizadas.','ok');
+}
+function histApagar(kind,idx){
+  var k=kind==='tx'?'taxaHist':'aluguelHist',arr=CFG[k]; if(!arr||!arr[idx]||!arr[idx].d)return;
+  var eraAtual=arr[idx]===histEm(arr,hoje());
+  arr.splice(idx,1); CFG[k]=histOrd(arr);
+  if(kind==='al'&&eraAtual){ var c=histEm(CFG[k],hoje()); if(c)histVeicDe({carro:c.carro||_veicModelo(),mat:c.mat||_veicMat()}); }
+  histSync(); salvarLocal(); histFecharSheet(); histDepois(); toast('Mudança apagada. As contas foram atualizadas.','ok');
+}
+function histDepois(){ try{ renderCfg(); }catch(e){} try{ renderHeader(); }catch(e){} try{ renderHoje(); }catch(e){} try{ atualizarBadgeVeiculo(); }catch(e){} }
+
 function kwhParaEuro(kwh){ return (kwh||0)*CFG.precoKwh; }
 function calcEnergia(eE,eK){ return (eE||0)+kwhParaEuro(eK||0); }
 // kWh autom\u00e1tico: se s\u00f3 h\u00e1 valor em \u20ac e nenhum kWh direto, calcula kWh = \u20ac / pre\u00e7o
@@ -2307,23 +2505,24 @@ function diaNome(iso){ return DIAS[new Date(iso+'T12:00:00').getDay()]; }
 function trajetoAutoValor(r){ var t=r&&r.trajetoAuto; var v=t?parseFloat(t.total):0; return (isNaN(v)||v<0)?0:v; }
 function temRegistoManual(r){ if(!r)return false; return Object.keys(r).some(function(k){ return k!=='trajetoAuto'&&k!=='semCarro'; })||!!r.semCarro; }
 function ganhos(r){ if(!r)return 0; return (r.uber||0)+(r.bolt||0)+(r.outroG||0)+trajetoAutoValor(r); }
-function taxaOperadorPercentual(){ var v=parseFloat(CFG.taxaOperador); return (isNaN(v)||v<0)?0:Math.min(100,v); }
+function taxaOperadorPercentual(iso){ var e=iso?histEm(CFG.taxaHist,iso):null; var v=parseFloat(e?e.v:CFG.taxaOperador); return (isNaN(v)||v<0)?0:Math.min(100,v); }
 function transferOperadorAplicavel(r){ return !r||typeof r.transferOperador==='undefined'?true:!!r.transferOperador; }
 function taxaOperadorBase(r){ if(!r)return 0; return (r.uber||0)+(r.bolt||0)+(transferOperadorAplicavel(r)?(r.outroG||0):0); }
 // v3.16: a taxa do operador pode ser cobrada sobre o bruto (como antes) ou sobre o líquido.
 // Líquido = (Uber + Bolt + Transfers com operador) − aluguer do dia − energia descontada pela frota.
 // Os impostos NÃO entram: o motorista recebe tudo e separa os impostos ele próprio.
 // Sem mínimo por dia: somado na semana dá exatamente taxa × (bruto − aluguer − energia) da semana, como o operador calcula.
-function taxaOperadorModo(){ return CFG.taxaOperadorModo==='liquido'?'liquido':'bruto'; }
+function taxaOperadorModo(iso){ var e=iso?histEm(CFG.taxaHist,iso):null; return (e?e.m:CFG.taxaOperadorModo)==='liquido'?'liquido':'bruto'; }
 function isoDoRegisto(r){ for(var k in DB){ if(DB[k]===r)return k; } return hoje(); }
 function taxaOperadorBaseCalculo(r,iso){
   if(!r)return 0;
   var b=taxaOperadorBase(r);
-  if(taxaOperadorModo()!=='liquido')return b;
-  var d=iso||isoDoRegisto(r);
+  var d0=iso||(histTem('taxaHist')?isoDoRegisto(r):null);
+  if(taxaOperadorModo(d0)!=='liquido')return b;
+  var d=d0||isoDoRegisto(r);
   return b-energiaFrota(r)-alDiaISO(d);
 }
-function taxaOperadorValor(r,iso){ if(!r)return 0; var p=taxaOperadorPercentual(); return p>0?taxaOperadorBaseCalculo(r,iso)*(p/100):0; }
+function taxaOperadorValor(r,iso){ if(!r)return 0; var d=iso||(histTem('taxaHist')?isoDoRegisto(r):null); var p=taxaOperadorPercentual(d); return p>0?taxaOperadorBaseCalculo(r,d||iso)*(p/100):0; }
 // Parte da taxa que corresponde ao Transfer (proporcional ao peso do Transfer na base do operador)
 function taxaOperadorTransfer(r,iso){
   if(!r||!((r.outroG||0)>0)||!transferOperadorAplicavel(r))return 0;
@@ -2977,7 +3176,7 @@ function renderKPIs(){
     kpi('clock','Turno',horas>0?fmtHoras(horas):'-','')+
     kpi('cal','Ganhos brutos semana',moeda(tg),'');
   // Notas da meta diária (taxa do operador e energia do bolso), como antes.
-  var notaMeta=(taxaOperadorValor(r,h)>0?'Taxa operador de '+taxaOperadorPercentual().toFixed(2)+'%'+(taxaOperadorModo()==='liquido'?' (sobre o líquido)':'')+' descontada antes dos impostos. ':'')+(energiaDinheiro(r)>0?'Energia do bolso descontada uma única vez antes de contar para a meta: '+moeda(energiaDinheiro(r))+'.':'');
+  var notaMeta=(taxaOperadorValor(r,h)>0?'Taxa operador de '+taxaOperadorPercentual(h).toFixed(2)+'%'+(taxaOperadorModo(h)==='liquido'?' (sobre o líquido)':'')+' descontada antes dos impostos. ':'')+(energiaDinheiro(r)>0?'Energia do bolso descontada uma única vez antes de contar para a meta: '+moeda(energiaDinheiro(r))+'.':'');
   document.getElementById('metaDiariaBox').innerHTML=(meta>0&&notaMeta)?'<div class="hero-nota">'+notaMeta+'</div>':'';
 }
 // v3.11: ícones de linha (SVG) em vez de emojis
@@ -3009,7 +3208,7 @@ function renderResumoDia(){
       var taxaOp=taxaOperadorValor(r,h);
       var traj=trajetoValor(r);
       var html=rl(' Total ganhos',moeda(g),'color:var(--cyan)')+
-        (taxaOp>0?rl(' Taxa operador ('+taxaOperadorPercentual().toFixed(2)+'%'+(taxaOperadorModo()==='liquido'?' s/ líquido':'')+')','-'+moeda(taxaOp),'color:var(--red)',true):'')+
+        (taxaOp>0?rl(' Taxa operador ('+taxaOperadorPercentual(h).toFixed(2)+'%'+(taxaOperadorModo(h)==='liquido'?' s/ líquido':'')+')','-'+moeda(taxaOp),'color:var(--red)',true):'')+
         rl(' Uber',moeda(r.uber||0),'',true)+
         rl(''+plat2(),moeda(r.bolt||0),'color:var(--bolt)',true)+
         rl(transferRowLabel(r),moeda(r.outroG||0),isTrajetoTransfer(r)?'color:var(--green)':'color:var(--orange)',true)+
@@ -3378,7 +3577,7 @@ function renderSemana(){
         (!reais.length?'<div class="empty"><div class="empty-ic"></div>Sem dados esta semana</div>':
         rl(' Dias registados',reais.length+'/'+diasTrabalhoMeta())+
         rl(' Ganhos totais',moeda(tg),'color:var(--cyan)')+
-        (taxaOperadorSemanal>0?rl(' Taxa operador ('+taxaOperadorPercentual().toFixed(2)+'%'+(taxaOperadorModo()==='liquido'?' s/ líquido':'')+')','-'+moeda(taxaOperadorSemanal),'color:var(--red)',true):'')+
+        (taxaOperadorSemanal>0?rl(' Taxa operador ('+taxaOperadorPercentual(h).toFixed(2)+'%'+(taxaOperadorModo(h)==='liquido'?' s/ líquido':'')+')','-'+moeda(taxaOperadorSemanal),'color:var(--red)',true):'')+
         rl(' Uber',moeda(tu),'',true)+rl(''+plat2(),moeda(tb),'color:var(--bolt)',true)+rl(' Transfer',moeda(to),'color:var(--orange)',true)+
         (trajSem>0?rl('\u21b3 Trajeto Transfer',moeda(trajSem),'color:var(--green)',true):'')+
         '<div class="div"></div>'+
@@ -3693,6 +3892,7 @@ function tnPDFAviso(){ if(!tnAtivo()){ abrirPro('turno'); return; } if(tnFaltam(
 
 function renderCfg(){
   try{ renderCfgMot(); }catch(e){}
+  try{ renderAlHist(); }catch(e){}
   document.getElementById('iAluguer').value=CFG.aluguel;
   document.getElementById('iPrecoKwh').value=CFG.precoKwh;
   var taxaOp=document.getElementById('iTaxaOperador'); if(taxaOp)taxaOp.value=taxaOperadorPercentual()||'';
@@ -3721,9 +3921,18 @@ function salvarCfg(){
   var opEl=document.getElementById('iTaxaOperador'),op=opEl?pf(opEl.value):taxaOperadorPercentual();
   if(op>100){ toast('Taxa do operador deve estar entre 0% e 100%.','er'); return; }
   if(!v||v<=0){ toast('Aluguer inv\u00e1lido!','er'); return; }
-  CFG.aluguel=v; CFG.precoKwh=k; CFG.taxaOperador=op;
-  var tmL=document.getElementById('iTaxaModoLiquido'); CFG.taxaOperadorModo=(tmL&&tmL.checked)?'liquido':'bruto';
-  salvarLocal(); trackEvent('salvar_config',{pais:CFG.pais, moeda:CFG.moeda, veiculo_tipo:CFG.veiculo&&CFG.veiculo.tipo?CFG.veiculo.tipo:''}); renderHeader(); toast('Configura\u00e7\u00e3o guardada!','ok');
+  var tmL=document.getElementById('iTaxaModoLiquido'),modo=(tmL&&tmL.checked)?'liquido':'bruto';
+  var fim=function(){ CFG.precoKwh=k; salvarLocal(); trackEvent('salvar_config',{pais:CFG.pais, moeda:CFG.moeda, veiculo_tipo:CFG.veiculo&&CFG.veiculo.tipo?CFG.veiculo.tipo:''}); renderHeader(); try{ renderAlHist(); }catch(e){} toast('Configura\u00e7\u00e3o guardada!','ok'); };
+  // v3.32.0: se o aluguer ou a taxa mudam e já há dias registados, pergunta a partir de quando vale
+  var mud={};
+  if(Math.abs(v-CFG.aluguel)>0.0001)mud.al={de:CFG.aluguel,para:v};
+  if(Math.abs(op-taxaOperadorPercentual())>0.0001||modo!==taxaOperadorModo())mud.tx={de:taxaOperadorPercentual(),para:op,mDe:taxaOperadorModo(),mPara:modo};
+  if((mud.al||mud.tx)&&(histTemPassado()||histTem('aluguelHist')||histTem('taxaHist'))){
+    histPerguntar(mud,function(ok){ if(!ok){ toast('Nada foi alterado.','er'); try{ renderCfg(); }catch(e){} return; } fim(); });
+    return;
+  }
+  CFG.aluguel=v; CFG.taxaOperador=op; CFG.taxaOperadorModo=modo;
+  fim();
 }
 function salvarMetas(){
   CFG.metaSem=pf(document.getElementById('iMetaSem').value);
@@ -3735,6 +3944,13 @@ function salvarMetas(){
   renderFolgasCfg(); renderKPIs(); renderSemana();
 }
 function salvarVeiculo(){
+  // v3.32.0: nova matrícula = mudança de carro; os dias anteriores ficam com o carro antigo
+  var mtrN=document.getElementById('iVeiculoMatricula'),matN=mtrN?String(mtrN.value||'').trim().toUpperCase():_veicMat(),modN=document.getElementById('iVeiculoModelo').value;
+  if(!salvarVeiculo._ok&&_veicMat()&&matN&&matN!==_veicMat()&&histTemPassado()){
+    histPerguntar({car:{de:_veicMat(),para:matN,carro:String(modN||'').trim()}},function(ok){ if(!ok){ toast('Nada foi alterado.','er'); try{ renderCfg(); }catch(e){} return; } salvarVeiculo._ok=true; try{ salvarVeiculo(); }finally{ salvarVeiculo._ok=false; } try{ renderAlHist(); }catch(e){} });
+    return;
+  }
+  if(!salvarVeiculo._ok&&histTem('aluguelHist')){ var eA=histEm(CFG.aluguelHist,hoje()); if(eA){ eA.carro=String(modN||'').trim(); if(matN)eA.mat=matN; } }
   CFG.veiculo.modelo=document.getElementById('iVeiculoModelo').value;
   CFG.veiculo.ano=document.getElementById('iVeiculoAno').value;
   var mtr2=document.getElementById('iVeiculoMatricula'); if(mtr2)CFG.veiculo.matricula=String(mtr2.value||'').trim().toUpperCase();
@@ -4973,7 +5189,9 @@ function tnGerarPDF(agora){
   function cab(){ P.pagina(); P.rect(0,0,P.W,34,NAVY); P.texto('Finance Drive',M,21.5,10,{b:1,cor:'#FFFFFF'}); P.texto('Registo de tempos de condução',P.W-M,21.5,8.5,{al:'r',cor:'#C8D1DC'}); y=58; }
   cab();
   P.texto('Registo de tempos de condução',M,y+6,17,{b:1}); P.texto(tnDiaTxt(deIso).slice(4)+'/'+deIso.slice(0,4)+' a '+tnDiaTxt(tnIsoDia(agora)).slice(4)+'/'+tnIsoDia(agora).slice(0,4)+' · TVDE',M,y+22,9.5,{cor:MUT}); y+=40;
-  [['Motorista',(cfg.nome||'—')+(cfg.cert?' · Certificado TVDE n.º '+cfg.cert:'')],['Viatura',((CFG.veiculo&&CFG.veiculo.modelo)?CFG.veiculo.modelo+' · ':'')+(tnMatricula()||'—')],['Operador',cfg.operador||'—'],['Conta',fbUser&&fbUser.email?fbUser.email:'—']].forEach(function(r){ P.texto(r[0],M,y,9,{cor:MUT}); P.texto(r[1],M+90,y,9,{b:1}); y+=14; });
+  var _vs=[]; ts.forEach(function(t){ var d=tnIsoDia(t.ini),mt=matriculaEm(d),cr=carroEm(d),kk=cr+'|'+mt; if(!_vs.some(function(x){ return x.k===kk; }))_vs.push({k:kk,c:cr,m:mt}); });
+  var _vTxt=_vs.length>1?_vs.map(function(x){ return (x.c?x.c+' · ':'')+(x.m||'—'); }).join('; ')+' (matrícula de cada dia nas Notas)':(((CFG.veiculo&&CFG.veiculo.modelo)?CFG.veiculo.modelo+' · ':'')+(tnMatricula()||'—'));
+  [['Motorista',(cfg.nome||'—')+(cfg.cert?' · Certificado TVDE n.º '+cfg.cert:'')],['Viatura',_vTxt],['Operador',cfg.operador||'—'],['Conta',fbUser&&fbUser.email?fbUser.email:'—']].forEach(function(r){ P.texto(r[0],M,y,9,{cor:MUT}); P.texto(r[1],M+90,y,9,{b:1}); y+=14; });
   y+=6; var cw=(CW-16)/3;
   [['Dias com turno',String(nd)],['Média por dia',nd?tnDur(totC/nd):'—'],['Vezes acima de 10 h',String(exc)]].forEach(function(k,i){ var x=M+i*(cw+8); P.rect(x,y,cw,44,'#F1F3F4',6); P.texto(k[0],x+10,y+16,8,{cor:MUT}); P.texto(k[1],x+10,y+34,13,{b:1}); });
   y+=58;
@@ -4983,7 +5201,7 @@ function tnGerarPDF(agora){
   ts.slice().reverse().forEach(function(t,i){
     if(y+15>P.H-90){ cab(); th(); }
     if(i%2===1)P.rect(M,y,CW,15,ZEB);
-    var notas=[]; if(t.ed)notas.push('* corrigida'); if(t.dr)notas.push('relógio '+Math.round(t.dr/60)+'min'); if(!t.fim)notas.push('em curso');
+    var notas=[]; if(_vs.length>1)notas.push(matriculaEm(tnIsoDia(t.ini))||'—'); if(t.ed)notas.push('* corrigida'); if(t.dr)notas.push('relógio '+Math.round(t.dr/60)+'min'); if(!t.fim)notas.push('em curso');
     var row=[tnDiaTxt(tnIsoDia(t.ini)),tnHH(t.ini),t.fim?tnHH(t.fim):'—',tnDurCurta(t.pausas),tnDur(t.cond),t.descAntes===null?'—':(t.descAntes>86400000?'> 24 h':tnDur(t.descAntes)),t.appsTxt||'—',t.km?String(t.km):'—',notas.join(' · ')];
     var x=M; cols.forEach(function(c,k){ P.texto(row[k],c[2]==='l'?x+5:x+c[1]-5,y+10.5,8,{al:c[2]==='l'?'l':'r',max:c[1]-8,b:k===4,cor:k===8?'#8A5A00':NAVY}); x+=c[1]; }); y+=15;
   });
@@ -6323,7 +6541,7 @@ function obDoResultado(){ trackEvent('onb_resultado',{regime:_ob.regime,exemplo:
 function obAplicar(){
   var g=null; try{ g=JSON.parse(localStorage.getItem(OB_KEY)||'null'); }catch(e){} if(!g)g=_ob; if(!g)return false;
   CFG.pais='PT'; CFG.moeda='EUR';
-  CFG.aluguel=Math.max(0,+g.aluguer||0);
+  CFG.aluguel=Math.max(0,+g.aluguer||0); CFG.aluguelHist=[]; CFG.taxaHist=[];
   CFG.taxaOperador=Math.min(100,Math.max(0,+g.op||0)); CFG.taxaOperadorModo='bruto';
   if(!CFG.veiculo)CFG.veiculo={modelo:'',ano:'',tipo:'eletrico'};
   CFG.veiculo.tipo=g.tipo==='combustao'?'combustao':'eletrico';
