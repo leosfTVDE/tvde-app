@@ -271,6 +271,15 @@ body.on-hoje .savebar{display:flex}
 .ob-pad{padding:calc(var(--safe-top) + 16px) 20px 10px;position:relative}
 .ob-hero{background:linear-gradient(160deg,#0B1F3A,#163a63);color:#fff;padding:calc(var(--safe-top) + 34px) 24px 36px;margin-bottom:6px}
 .ob-hero+.ob-pad{padding-top:18px}
+.ob-kick{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6FD39A;margin-top:34px}
+.ob-h1-q{margin-top:8px}.ob-h1 span{color:#6FD39A}
+.ob-esc{font-family:var(--fd-head);font-size:18px;font-weight:700;color:var(--navy);margin:2px 0 10px}
+.ob-sabe{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:9px;font-family:inherit;color:var(--navy);cursor:pointer}
+.ob-sabe b{display:block;font-size:15px}.ob-sabe small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ob-sabe-ic{width:40px;height:40px;border-radius:12px;background:#F3F5F8;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.ob-sabe.on{border:2px solid var(--green);background:var(--tint);padding:11.5px 13.5px}.ob-sabe.on .ob-sabe-ic{background:var(--green)}
+.ob-ajusta{background:#EEF4FF;border:1px solid #D5E2F7;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#3E4A59;line-height:1.5;margin:8px 0 4px}.ob-ajusta b{color:var(--navy)}
+.lg-como{display:block;margin:6px auto 0;font-weight:700}
 .ob-logo{font-weight:800;font-size:14px;letter-spacing:.06em}.ob-logo span{color:#6FD39A}
 .ob-h1{font-family:var(--fd-head);font-size:31px;font-weight:700;line-height:1.15;margin-top:44px;text-wrap:balance}
 .ob-h2{font-family:var(--fd-head);font-size:24px;font-weight:700;line-height:1.2;margin:4px 0 8px;color:var(--navy);text-wrap:balance}
@@ -1581,7 +1590,7 @@ body.on-hoje .tn-dockbar{display:none!important}
         </div>
       </div>
 
-      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.32.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
+      <div style="text-align:center;padding:18px;font-size:11px;color:var(--muted)">Finance Drive v3.33.0 &middot; <span style="color:var(--violet)">Beta</span><div class="rc-nota" style="margin-top:6px;font-size:10px;line-height:1.4">Protegido por reCAPTCHA &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:inherit">Termos</a> da Google</div></div>
       <div class="footer-ig">
         <a href="https://instagram.com/financedrive.app" target="_blank">@financedrive.app </a>
         <a href="https://instagram.com/_spinasseleonardo" target="_blank">@_spinasseleonardo</a>
@@ -1722,7 +1731,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="nov-header">
       <img class="onboard-logo" src="icon.png" alt="" onerror="this.style.display='none'">
       <div class="nov-titulo">O que h&aacute; de novo</div>
-      <div class="nov-versao">Finance Drive v3.32.0</div>
+      <div class="nov-versao">Finance Drive v3.33.0</div>
     </div>
     <div class="nov-tut">
       <div class="nov-tut-t">&#127891; Tutorial novo, campo a campo</div>
@@ -1730,6 +1739,13 @@ body.on-hoje .tn-dockbar{display:none!important}
       <button type="button" class="nov-tut-btn" id="btnNovTutorial" onclick="novVerTutorial()">Ver o novo tutorial &rsaquo;</button>
     </div>
     <div class="nov-lista">
+      <div class="nov-item">
+        <div class="nov-item-ic"><span class="nov-dot"></span></div>
+        <div class="nov-item-txt">
+          <strong>&#128075; Nova apresenta&ccedil;&atilde;o para quem chega</strong>
+          <span>Quem abre a app pela primeira vez come&ccedil;a por uma pergunta r&aacute;pida e v&ecirc; em 1 minuto quanto guardar para impostos. Agora aparece sempre a quem &eacute; novo, e no ecr&atilde; de entrada h&aacute; &laquo;Como funciona? (1 min)&raquo;. Os valores s&atilde;o aproximados: confirma sempre o teu regime com o contabilista.</span>
+        </div>
+      </div>
       <div class="nov-item">
         <div class="nov-item-ic"><span class="nov-dot"></span></div>
         <div class="nov-item-txt">
@@ -2018,6 +2034,7 @@ body.on-hoje .tn-dockbar{display:none!important}
     <div class="login-erro" id="lgErro"></div>
     <button class="btn btn-green lg-btn" type="button" id="lgBtn">Entrar</button>
     <button class="login-link sec lg-ghost" type="button" id="lgSemConta">Continuar sem conta &middot; s&oacute; neste telem&oacute;vel</button>
+    <button class="login-link lg-como" type="button" id="lgComo" onclick="obDoLogin()">&#9201; Como funciona? (1 min)</button>
     <div class="lg-trust"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg> Liga&ccedil;&atilde;o segura</span><span>Exportas em CSV</span></div>
    </div>
    <div class="lg-foot2">App em desenvolvimento &middot; n&atilde;o substitui o contabilista</div>
@@ -2040,7 +2057,7 @@ body.on-hoje .tn-dockbar{display:none!important}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-var APP_VERSION='3.32.0';
+var APP_VERSION='3.33.0';
 try{ document.addEventListener('DOMContentLoaded',function(){ try{ sbFootRender(); }catch(e){} }); }catch(e){}
 // ── Storage centralizado ──────────────────────────────────────────────
 var STORAGE_KEY='tvde_v3', CFG_KEY='tvde_cfg', VER_KEY='fd_version_seen';
@@ -2073,7 +2090,9 @@ var DB={},CFG={aluguel:280,precoKwh:0.41,taxaOperador:0,moeda:'EUR',pais:'PT',me
   migrarFolgasPorSemana();
   salvarLocal();
   var primeiraVez=!localStorage.getItem(VER_KEY);
-  if(primeiraVez){ setTimeout(function(){ mostrarOnboarding(); },600); }
+  // v3.33.0: o onboarding decide-se pela marca própria, não pela das novidades
+  if(obDeveMostrar()){ setTimeout(function(){ if(obDeveMostrar()&&!obAberto())mostrarOnboarding(); },600); }
+  else if(primeiraVez){ try{ localStorage.setItem(VER_KEY,APP_VERSION); }catch(e){} }
   else { var versaoVista=localStorage.getItem(VER_KEY); if(versaoVista!==APP_VERSION){ setTimeout(function(){ novAgendar(); },800); } }
 })();
 
@@ -4348,10 +4367,11 @@ function iniciarNuvem(){
         localStorage.setItem(SYNC_OWNER_KEY,u.uid);
       }catch(e){}
       fecharLogin();
+      obMarcarFeito(); if(obAberto()&&_ob&&_ob.passo===1)obFechar();
       puxarNuvem();
     } else {
       var soLocal=null; try{ soLocal=localStorage.getItem(LOCAL_ONLY_KEY); }catch(e){}
-      if(soLocal!=='1')mostrarLogin();
+      if(soLocal!=='1'){ if(obDeveMostrar()||obAberto()){ if(!obAberto())obAbrir(1); } else mostrarLogin(); }
     }
     atualizarContaUI(); renderVerif(); renderTrajetoAviso();
   });
@@ -6400,11 +6420,17 @@ trajetoIniciar();
 // As contas usam EXATAMENTE as regras da conta grátis da app (sem "Regime de impostos"):
 //  SS = 15% e IRS (taxa do escalão de calcEscalaoIRS) sobre o que sobra (bruto − operador − combustível − aluguer);
 //  IVA = 6% sobre a mesma base (v3.26.3: impostos só depois do aluguer, energia da frota e taxa do operador). O IRS usa o escalão do ano (semana × 52).
-var OB_KEY='fd_onb_v2',OB_PEND='fd_onb_pend',OB_TUT='fd_tut_v1';
+var OB_KEY='fd_onb_v2',OB_PEND='fd_onb_pend',OB_TUT='fd_tut_v1',OB_FEITO='fd_onb_feito';
+// v3.33.0: o onboarding tem a sua própria marca (já não depende da marca das novidades).
+// Mostra-se a quem não tem sessão iniciada, não tem dias registados e nunca o fez.
+function obFeito(){ try{ return localStorage.getItem(OB_FEITO)==='1'; }catch(e){ return false; } }
+function obMarcarFeito(){ try{ localStorage.setItem(OB_FEITO,'1'); }catch(e){} }
+function obAberto(){ var o=document.getElementById('obOverlay'); return !!(o&&o.classList.contains('show')); }
+function obDeveMostrar(){ if(obFeito())return false; if(typeof fbUser!=='undefined'&&fbUser)return false; if(Object.keys(DB).length)return false; return true; }
 var OB_TIPICO={aluguer:280,energia:60,comida:50,op:6};
 var _ob=null;
 function obNovo(){ return {passo:1,bruto:null,exemplo:false,regime:'rv',tipo:(CFG.veiculo&&CFG.veiculo.tipo==='combustao')?'combustao':'eletrico',
-  recibo:'sim',reciboValor:null,aluguer:OB_TIPICO.aluguer,energia:OB_TIPICO.energia,comida:OB_TIPICO.comida,op:OB_TIPICO.op,outros:0,teu:{},verOutros:false}; }
+  recibo:'sim',reciboValor:null,sabe:null,aluguer:OB_TIPICO.aluguer,energia:OB_TIPICO.energia,comida:OB_TIPICO.comida,op:OB_TIPICO.op,outros:0,teu:{},verOutros:false}; }
 function obEur(v,dec){ var neg=v<0,n=Math.abs(v),d=dec===0?0:2,s=n.toFixed(d).split('.'),i=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (neg?'−':'')+'€'+i+(d?','+s[1]:''); }
 function obNum(t){ var s=String(t==null?'':t).trim().replace(/\s|€|%/g,''); if(s==='')return null; if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,''); s=s.replace(',','.'); if(!/^\d*\.?\d*$/.test(s))return NaN; var v=parseFloat(s); return isNaN(v)?NaN:v; }
 function obCalc(d){
@@ -6429,14 +6455,15 @@ function obCalc(d){
 function obPassos(){ var p=[1,2,3,4]; if(fbAuth&&!fbUser)p.push(5); if(!isPro())p.push(6); return p; }
 function obAbrir(passo){
   if(!_ob){ _ob=obNovo(); try{ var g=JSON.parse(localStorage.getItem(OB_KEY)||'null'); if(g&&typeof g==='object')Object.keys(g).forEach(function(k){ if(k in _ob)_ob[k]=g[k]; }); }catch(e){} }
-  _ob.passo=passo||1; obRender(); document.getElementById('obOverlay').classList.add('show');
+  _ob.passo=passo||1; obRender(); try{ fecharLogin(); }catch(e){} document.getElementById('obOverlay').classList.add('show');
   trackEvent('onb_passo',{passo:_ob.passo});
 }
 function obGuardarRascunho(){ try{ var c={}; for(var k in _ob){ if(k!=='passo')c[k]=_ob[k]; } localStorage.setItem(OB_KEY,JSON.stringify(c)); }catch(e){} }
-function obFechar(){ document.getElementById('obOverlay').classList.remove('show'); try{ localStorage.setItem(VER_KEY,APP_VERSION); }catch(e){} }
+function obFechar(){ document.getElementById('obOverlay').classList.remove('show'); obMarcarFeito(); try{ localStorage.setItem(VER_KEY,APP_VERSION); }catch(e){} }
 function obIr(p){ _ob.passo=p; obGuardarRascunho(); obRender(); trackEvent('onb_passo',{passo:p}); var c=document.getElementById('obCorpo'); if(c)c.scrollTop=0; }
 function obSeguinte(){ var ps=obPassos(),i=ps.indexOf(_ob.passo); if(i>=0&&i<ps.length-1)obIr(ps[i+1]); else obTerminar(); }
 function obVoltar(){ var ps=obPassos(),i=ps.indexOf(_ob.passo); if(i>0)obIr(ps[i-1]); }
+function obSabe(v){ _ob.sabe=v; obGuardarRascunho(); trackEvent('onb_sabe',{resposta:v}); obRender(); }
 function obSet(k,v){ _ob[k]=v; obGuardarRascunho(); obRender(); }
 function obBar(){ var ps=obPassos().filter(function(p){ return p>1; }),i=ps.indexOf(_ob.passo); return '<div class="ob-bar">'+ps.map(function(p,j){ return '<i class="'+(j<=i?'on':'')+'"></i>'; }).join('')+'</div>'; }
 function obAvisoContab(t){ return '<div class="ob-contab">⚖️ '+t+'</div>'; }
@@ -6456,12 +6483,15 @@ function obCustoLinha(k,ic,nome,suf){
 function obRender(){
   var w=_ob,p=w.passo,h='',el=document.getElementById('obCorpo'); if(!el)return;
   if(p===1){
-    h='<div class="ob-hero"><div class="ob-logo">FINANCE <span>DRIVE</span></div><div class="ob-h1">Quanto vais pagar de impostos este ano?</div></div>'+
-      '<div class="ob-pad"><p class="ob-p ob-big">Muitos motoristas só descobrem quando chega a conta da Segurança Social, do IVA ou do IRS. E aí o dinheiro já foi gasto.</p>'+
-      '<div class="ob-dica">⏱ Em 1 minuto vês quanto guardar por semana e quanto levas mesmo para casa.</div>'+
-      '<p class="ob-nota">Feito por um motorista TVDE em Lisboa. App em desenvolvimento: não substitui o contabilista e só calcula certo com os teus dados.</p>'+
-      '<button type="button" class="ob-btn g" onclick="obIr(2)">Calcular os meus impostos</button>'+
-      '<div class="ob-links">'+(fbAuth&&!fbUser?'<button type="button" onclick="obJaTenhoConta()">Já tenho conta · Entrar</button>':'')+'<button type="button" onclick="obBrasil()">🇧🇷 Trabalho no Brasil</button></div></div>';
+    var sbOp=function(id,ic,t,sub){ return '<button type="button" class="ob-sabe'+(w.sabe===id?' on':'')+'" onclick="obSabe(\''+id+'\')"><span class="ob-sabe-ic">'+ic+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></button>'; };
+    h='<div class="ob-hero"><div class="ob-logo">FINANCE <span>DRIVE</span></div><div class="ob-kick">Pergunta rápida</div><div class="ob-h1 ob-h1-q">Sabes quanto tens de guardar para <span>impostos</span>?</div></div>'+
+      '<div class="ob-pad"><div class="ob-esc">Escolhe uma 👇</div>'+
+      sbOp('sei','😎','Sei, tenho tudo controlado','Vamos confirmar as tuas contas')+
+      sbOp('mais','🤔','Mais ou menos','A maioria dos motoristas está aqui')+
+      sbOp('nao','😬','Não faço ideia','Em 1 minuto ficas a saber')+
+      '<button type="button" class="ob-btn g" id="obBtn1" '+(w.sabe?'':'disabled')+' onclick="obIr(2)">Continuar →</button>'+
+      '<div class="ob-links">'+(fbAuth&&!fbUser?'<button type="button" onclick="obJaTenhoConta()">Já tenho conta · Entrar</button>':'')+'<button type="button" onclick="obBrasil()">🇧🇷 Trabalho no Brasil</button></div>'+
+      '<p class="ob-nota" style="text-align:center;margin-top:6px"><b>Valores aproximados.</b> O teu regime de impostos confirma-o sempre com o teu contabilista. App em desenvolvimento, feita por um motorista TVDE em Lisboa.</p></div>';
   }
   if(p===2){
     var ok=obPasso2Ok();
@@ -6512,7 +6542,8 @@ function obRender(){
       (r.comImpostos?'<div class="neg"><span>Impostos a guardar</span><b>−'+obEur(r.total)+'</b></div><div class="det"><span>SS '+fmtPct(IMP_PADRAO.SS)+'% '+obEur(r.ss)+' · IRS '+fmtPct(r.taxaIRS)+'% '+obEur(r.irs)+' · IVA '+fmtPct(IMP_PADRAO.IVA)+'% '+obEur(r.iva)+'</span></div>':'')+
       '<div class="tot"><span>Levas para casa'+(r.comImpostos?'':' (antes de impostos)')+'</span><b class="'+(r.bolso<0?'neg':'')+'">'+obEur(r.bolso)+'</b></div></div>'+
       (r.recibo!==null?'<div class="ob-contab">ℹ️ Aqui usámos o valor do recibo para perceberes a conta. Na app, os impostos são calculados sobre o que registas: o lucro depois da taxa do operador, do aluguer e da energia descontados pela frota.</div>':'')+
-      obAvisoContab('Este cálculo é feito só com os dados que inseriste. O regime e as taxas devem ser confirmados com um contabilista.')+
+      '<div class="ob-contab">⚖️ <b>Valores aproximados.</b> Calculados só com os dados que inseriste. O teu regime de impostos e as taxas devem ser confirmados com o teu contabilista.</div>'+
+      '<div class="ob-ajusta">🎛️ <b>Ajustas quase tudo</b><br>Aluguer, % da frota, energia, metas e folgas ajustas já na versão grátis. No <b>PRO</b> ajustas também o regime e as taxas de SS, IRS e IVA ao teu caso.</div>'+
       '<div class="ob-row"><button type="button" class="ob-btn o" onclick="obVoltar()">‹</button><button type="button" class="ob-btn g" onclick="obDoResultado()">Quero controlar isto</button></div></div>';
   }
   if(p===5){
@@ -6528,6 +6559,7 @@ function obRender(){
       '<div class="ob-li">✓ <span><b>Quanto guardar por dia</b> e quanto já guardaste</span></div>'+
       '<div class="ob-li">✓ <span>Datas de <b>SS, IVA e IRS</b> com aviso e calendário</span></div>'+
       '<div class="ob-li">✓ <span>Impostos da <b>semana, mês e ano</b> e relatório para o contabilista</span></div>'+
+      '<div class="ob-li">✓ <span><b>Ajustas tudo ao teu caso</b>: regime e taxas de SS, IRS e IVA</span></div>'+
       (fbUser?'<div class="ob-planos"><button type="button" class="ob-plano dest" onclick="obComprar(\'anual\')"><span><b>Anual · '+PRECOS_PRO.anual+'</b><small>€2,50/mês · poupas 37%</small></span><i>MELHOR</i></button>'+
         '<button type="button" class="ob-plano" onclick="obComprar(\'mensal\')"><span><b>Mensal · '+PRECOS_PRO.mensal+'</b><small>cancelas quando quiseres</small></span></button></div><p class="ob-nota">Pagamento seguro pela Stripe. O PRO fica ativo logo a seguir.</p>':
         '<div class="ob-nota" style="margin-top:12px">Para ativar o PRO precisas de uma conta (grátis).</div><button type="button" class="ob-btn" onclick="obFechar();proIrParaConta()">Criar conta para ativar o PRO</button>')+
@@ -6562,11 +6594,12 @@ function obAplicarPendente(contaNova){
 }
 function obConta(modo){ if(_ob)_ob.esperaConta=true; obFechar(); _lgModo=modo==='criar'?'criar':'entrar'; mostrarLogin(); trackEvent('onb_conta',{modo:modo}); }
 function obSemConta(){ continuarSemConta(); obAplicar(); trackEvent('onb_sem_conta',{}); obSeguinte(); }
+function obDoLogin(){ trackEvent('onb_do_login',{}); fecharLogin(); _ob=null; obAbrir(1); }
 function obJaTenhoConta(){ obFechar(); _lgModo='entrar'; mostrarLogin(); trackEvent('onb_ja_tenho_conta',{}); }
 function obBrasil(){ obFechar(); trackEvent('onb_brasil',{}); navTo('cfg'); }
 function obComprar(t){ trackEvent('onb_comprar',{plano:t}); try{ localStorage.setItem(OB_TUT+'_depois','1'); }catch(e){} comprarPro(t); }
 function obGratis(){ trackEvent('onb_gratis',{}); obTerminar(); }
-function obTerminar(){ obFechar(); navTo('hoje'); setTimeout(tutIniciar,500); }
+function obTerminar(){ obFechar(); navTo('hoje'); var sl=null; try{ sl=localStorage.getItem(LOCAL_ONLY_KEY); }catch(e){} if(fbAuth&&!fbUser&&sl!=='1'){ mostrarLogin(); return; } setTimeout(tutIniciar,500); }
 
 // ══ v3.28.0: Tutorial (11 balões: registo do dia campo a campo + saldo + impostos) ══
 function _tutQ(sel){ return document.querySelector(sel); }
